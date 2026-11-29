@@ -902,6 +902,13 @@ a.video{cursor:pointer}
 a.video:hover .play{transform:scale(1.08)}
 .video .play{transition:transform .15s}
 
+/* v50: phone fixes: centre the Trustpilot row under the faces, stack the proof key evenly */
+@media (max-width:640px){
+  .social{flex-direction:column;gap:.55rem;margin-top:.6rem}
+  .rate{align-items:center;text-align:center}
+  .legend{flex-direction:column;gap:.5rem}
+}
+
 dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1200px);max-height:92vh}
 dialog::backdrop{background:rgba(5,11,28,.85)}
 dialog img{display:block;max-width:100%;max-height:84vh;border-radius:8px;background:#fff;margin:0 auto}
@@ -946,7 +953,7 @@ dialog button{background:var(--white);color:var(--ink);border:0;border-radius:6p
   <div class="wrap center">
     <h1><span class="grp"><span class="l">We’ll <em>Build and Automate</em> Your Agency</span> <span class="l">to Sell Acquisition Systems</span> <span class="l">to Mid-Market Clients.</span></span></h1>
     <p class="promise">At Least <em>$150,000</em> in 180 Days. Guaranteed.</p>
-    <p class="sub">Sign clients worth <b>$50K+.</b> Get paid thousands upfront, every month and again when they bring their system in-house. <b>Make more money. Work less.</b></p>
+    <p class="sub">Sign clients worth <b>$50K+.</b> Get paid thousands upfront, every month and again when they bring their system in‑house. <b>Make more money. Work less.</b></p>
     <a class="btn light" href="https://calendly.com/seanlongden/closing-clients-system-call-email" target="_blank" rel="noopener">Apply for a Strategy Call</a>
     <a class="social" href="https://uk.trustpilot.com/review/closingclientsgroup.com" target="_blank" rel="noopener">
       <span class="faces"><img src="/assets/a1.jpg" alt=""><img src="/assets/a2.jpg" alt=""><img src="/assets/a3.jpg" alt=""><img src="/assets/a4.jpg" alt=""></span>
