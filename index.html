@@ -909,6 +909,16 @@ a.video:hover .play{transform:scale(1.08)}
   .legend{flex-direction:column;gap:.5rem}
 }
 
+/* v51: phone only: centre the button label, and centre each card's icon, label and title in the deliverable and automation stacks */
+@media (max-width:760px){
+  main a.btn.btn{justify-content:center;position:relative;padding:.75rem 3.6rem}
+  main a.btn.btn::after{position:absolute;right:.6rem;top:50%;transform:translateY(-50%)}
+}
+@media (max-width:860px){
+  .dsc .dsl{align-items:center;text-align:center}
+  .dsc .dsl p{text-wrap:balance}
+}
+
 dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1200px);max-height:92vh}
 dialog::backdrop{background:rgba(5,11,28,.85)}
 dialog img{display:block;max-width:100%;max-height:84vh;border-radius:8px;background:#fff;margin:0 auto}
