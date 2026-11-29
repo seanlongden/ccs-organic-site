@@ -2,209 +2,1222 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Closing Clients System</title>
-<meta name="description" content="Install an AI-powered client acquisition system inside your agency and guarantee 5-15 new clients in 180 days." />
+<meta name="description" content="We build and automate your agency to sell acquisition systems to mid-market clients, and guarantee at least $150,000 in new business in 180 days." />
 <meta property="og:title" content="Closing Clients System" />
-<meta property="og:description" content="Install an AI-powered client acquisition system inside your agency and guarantee 5-15 new clients in 180 days." />
+<meta property="og:description" content="We build and automate your agency to sell acquisition systems to mid-market clients, and guarantee at least $150,000 in new business in 180 days." />
 <meta property="og:url" content="https://ccs-organic-site.vercel.app/" />
 <meta property="og:image" content="https://ccs-organic-site.vercel.app/share-card-v2.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Closing Clients System" />
-<meta name="twitter:description" content="Install an AI-powered client acquisition system inside your agency and guarantee 5-15 new clients in 180 days." />
+<meta name="twitter:description" content="We build and automate your agency to sell acquisition systems to mid-market clients, and guarantee at least $150,000 in new business in 180 days." />
 <meta name="twitter:image" content="https://ccs-organic-site.vercel.app/share-card-v2.png" />
-<link rel="icon" href="/favicon.ico" />
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','ui-sans-serif','system-ui','-apple-system','Segoe UI','Roboto','sans-serif'] } } } }
-</script>
-<link href="https://rsms.me/inter/inter.css" rel="stylesheet" />
+<link rel="icon" href="/icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}.video.vim{aspect-ratio:16/9;background:#050b1c}.video.vim iframe{position:absolute;inset:0;width:100%;height:100%;border:0}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-  html { font-family: 'Inter', sans-serif; }
-  details > summary { list-style: none; cursor: pointer; }
-  details > summary::-webkit-details-marker { display: none; }
-  details[open] .faq-chevron { transform: rotate(180deg); }
-  .faq-chevron { transition: transform 0.2s ease; }
+/* Layout: one centred argument column; white / pale-blue / navy bands alternate so each belief gets its own ground. Single committed light brand look. */
+:root{
+  --cobalt:#1d4ed8; --cobalt-deep:#163fb4; --navy:#0a1838; --navy-2:#13254f;
+  --pale:#eef3ff; --white:#ffffff; --ink:#0b1226; --body:#3a4560; --muted:#6a7590;
+  --rule:#d5def2; --sky:#8fb6ff; --trad:#f2f4f8; --trad-ink:#5b6478; --in:#0a6b3c; --in-bg:#d9f4e5; --matte:#e3eafb; --pending:#a15c00; --pending-bg:#fff6e3;
+  --display:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --text:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--white);color:var(--body);font-family:var(--text);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--display);color:var(--ink);font-weight:800;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4.4vw,3rem)}
+h3{font-size:clamp(1.3rem,2.6vw,1.7rem);letter-spacing:-.02em}
+strong{color:var(--ink);font-weight:700}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.band{background:var(--white)}
+.band.pale{background:var(--pale)}
+.band.navy{background:linear-gradient(180deg,var(--navy),var(--navy-2));color:#c9d5f0}
+.band.navy h2,.band.navy h3,.band.navy strong{color:var(--white)}
+.wrap{max-width:1120px;margin:0 auto;padding-block:clamp(3.25rem,7vw,5.5rem);padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:1.5rem}
+.narrow{max-width:760px}
+.center{text-align:center;align-items:center}
+.prose{display:flex;flex-direction:column;gap:1rem;max-width:66ch}
+.center .prose{margin-inline:auto}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cobalt)}
+.navy .eyebrow{color:var(--sky)}
+.lead{font-size:1.15rem}
+.pay{font-family:var(--display);font-weight:800;color:var(--ink);font-size:clamp(1.25rem,2.6vw,1.6rem);line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
+.navy .pay{color:var(--white)}
+.note{font-size:.84rem;color:var(--muted);line-height:1.45}
+.navy .note{color:#9fb0d6}
+.hl{color:var(--cobalt)}
+.navy .hl{color:var(--sky)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:var(--cobalt);color:var(--white);font-weight:700;font-size:1.02rem;text-decoration:none;padding:1rem 1.7rem;border-radius:8px;box-shadow:0 8px 22px -10px rgba(29,78,216,.7);transition:background .15s}
+.btn:hover{background:var(--cobalt-deep)}
+.btn.light{background:var(--white);color:var(--navy);box-shadow:none}
+.btn.light:hover{background:var(--pale)}
+.pending{display:block;border:1.5px dashed var(--pending);background:var(--pending-bg);color:var(--pending);border-radius:6px;padding:.7rem .9rem;font-size:.9rem;font-weight:500;line-height:1.45}
+.pending::before{content:"Pending · ";font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.72rem}
+span.pending{display:inline;padding:.1rem .4rem}
+
+/* mock ribbon + header */
+.ribbon{background:var(--ink);color:#dfe6f7;font-size:.8rem;text-align:center;padding:.5rem 16px;line-height:1.4}
+.ribbon b{color:var(--white)}
+header .wrap{padding-block:1rem;flex-direction:row;align-items:center;justify-content:space-between;gap:1rem}
+header img{height:38px;width:auto;display:block}
+header .btn{padding:.65rem 1.1rem;font-size:.9rem}
+
+/* 01-02 hero */
+.hero{background:linear-gradient(180deg,var(--pale),var(--white))}
+.hero .wrap{padding-block:clamp(2.5rem,6vw,4.5rem) 0;gap:1.4rem}
+.hero h1{font-size:clamp(2.1rem,5.6vw,4rem);max-width:17em}
+.hero .guarantee{font-family:var(--display);font-weight:800;color:var(--cobalt);font-size:clamp(1.35rem,3.2vw,2.1rem);letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+.hero .sub{font-size:clamp(1.05rem,1.9vw,1.2rem);max-width:40em;color:var(--body)}
+.hero .sub b{color:var(--ink);font-weight:700}
+.authority{display:grid;grid-template-columns:repeat(3,1fr);width:100%;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:1.5rem}
+.authority div{padding:1.3rem .5rem;text-align:center}
+.authority div+div{border-left:1px solid var(--rule)}
+.authority b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3.4vw,2.2rem);color:var(--cobalt);letter-spacing:-.03em;line-height:1.1}
+.authority span{font-size:.9rem;color:var(--body)}
+.tp{display:inline-flex;align-items:center;gap:.5rem;font-size:.9rem;font-weight:600;color:var(--ink);text-decoration:none}
+.tp svg{width:20px;height:20px}
+.trust{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:center;padding-bottom:2rem}
+
+/* 03 opportunity */
+.turn{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,3.6vw,2.3rem);color:var(--cobalt);letter-spacing:-.03em;line-height:1.1}
+.stages{display:flex;flex-direction:column;max-width:640px;width:100%}
+.stages li{display:grid;grid-template-columns:2.6rem 1fr;gap:1rem;padding:1.1rem 0;border-top:1px solid var(--rule);position:relative}
+.stages li:last-child{border-bottom:1px solid var(--rule)}
+.stages .n{font-family:var(--display);font-weight:800;color:var(--cobalt);font-size:1.05rem;padding-top:.15rem;font-variant-numeric:tabular-nums}
+.stages b{display:block;font-family:var(--display);font-weight:800;color:var(--ink);font-size:1.3rem;letter-spacing:-.02em}
+.deal{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.25rem,3vw,2.5rem);width:100%;align-items:start}
+.deal>*{min-width:0}
+.pitch{background:var(--navy);color:#dbe4f8;border-radius:12px;padding:clamp(1.3rem,3vw,2rem);display:flex;flex-direction:column;gap:.8rem}
+.pitch .eyebrow{color:var(--sky)}
+.pitch p{font-family:var(--display);font-weight:700;color:var(--white);font-size:clamp(1.15rem,2.2vw,1.4rem);line-height:1.35;letter-spacing:-.01em}
+.sched{background:var(--white);border:1px solid var(--rule);border-radius:12px;padding:clamp(1.3rem,3vw,2rem);display:flex;flex-direction:column;gap:.4rem}
+.sched dl{margin:0;display:flex;flex-direction:column}
+.sched .row{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;padding:.8rem 0;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.sched dt{font-weight:700;color:var(--ink)}
+.sched dd{margin:0;font-variant-numeric:tabular-nums;color:var(--body);text-align:right}
+.sched dd b{color:var(--ink)}
+.total{padding-top:1rem;display:flex;flex-direction:column;gap:.2rem}
+.total .fig{font-family:var(--display);font-weight:800;color:var(--cobalt);font-size:clamp(3rem,8vw,4.6rem);letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.total .lbl{font-weight:700;color:var(--ink);font-size:1.05rem}
+
+/* 04 callum */
+.case{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;width:100%}
+.case>*{min-width:0}
+.case .txt{display:flex;flex-direction:column;gap:1rem}
+.case h2{font-size:clamp(1.3rem,2.6vw,1.75rem);letter-spacing:-.02em;line-height:1.2;color:#c9d5f0}
+.case h2 em{display:block;font-style:normal;color:var(--white);font-size:clamp(2.3rem,5.6vw,3.9rem);letter-spacing:-.04em;line-height:1.02;margin-top:.35rem}
+.video{position:relative;display:block;border-radius:12px;overflow:hidden;background:#050b1c;aspect-ratio:16/9.5;max-width:100%;border:1px solid rgba(255,255,255,.14)}
+.video img{width:100%;height:100%;object-fit:cover;display:block}
+.video .play{position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;background:var(--white);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.video .play::after{content:"";border-left:20px solid var(--cobalt);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.video .tag{position:absolute;left:12px;bottom:12px;background:rgba(5,11,28,.82);color:#fff;font-size:.78rem;font-weight:600;padding:.3rem .6rem;border-radius:5px}
+.video.empty{display:grid;place-items:center;background:repeating-linear-gradient(135deg,#0f1f47 0 14px,#13254f 14px 28px)}
+
+/* 05 desire */
+.bigfee{display:flex;flex-direction:column;gap:.3rem;align-items:center}
+.bigfee .fig{font-family:var(--display);font-weight:800;color:var(--cobalt);font-size:clamp(1.9rem,5.4vw,3.6rem);letter-spacing:-.04em;line-height:1.05;text-wrap:balance}
+.bigfee .lbl{font-family:var(--display);font-weight:800;color:var(--ink);font-size:clamp(1.15rem,2.4vw,1.5rem)}
+.shot{background:var(--white);border:1px solid var(--rule);border-radius:10px;overflow:hidden;padding:0;cursor:zoom-in;display:block;width:100%;font:inherit;color:inherit;text-align:left}
+.shot img{display:block;width:100%;height:auto}
+.shot:hover{border-color:var(--cobalt)}
+.lead-shot{max-width:900px;width:100%;display:flex;flex-direction:column;gap:.6rem}
+.proof{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem 1.75rem;width:100%;text-align:left}
+.proof li{display:flex;flex-direction:column;gap:.55rem;min-width:0}
+.proof .cap{font-family:var(--display);font-weight:800;color:var(--ink);font-size:clamp(1.25rem,2.4vw,1.55rem);letter-spacing:-.025em;line-height:1.15}
+.proof .who{font-size:.93rem;color:var(--body)}
+.proof .shot img{max-height:300px;object-fit:contain;object-position:left top;background:#fff}
+.expand{font-size:.78rem;color:var(--muted)}
+.life{display:flex;flex-direction:column;gap:1.2rem;align-items:center;width:100%}
+
+/* 06 comparison */
+.cmp{width:100%;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;border:1px solid var(--rule);background:var(--white)}
+.cmp .hd,.cmp .r{display:grid;grid-template-columns:13rem 1fr 1.15fr}
+.cmp .hd>div{padding:.9rem 1.2rem;font-family:var(--display);font-weight:800;font-size:.95rem;letter-spacing:-.01em}
+.cmp .hd .t{background:var(--trad);color:var(--trad-ink)}
+.cmp .hd .a{background:var(--cobalt);color:var(--white)}
+.cmp .r{border-top:1px solid var(--rule)}
+.cmp .r>*{padding:1.05rem 1.2rem;min-width:0}
+.cmp .k{font-family:var(--display);font-weight:800;color:var(--ink);font-size:1rem;letter-spacing:-.01em;line-height:1.25}
+.cmp .t{background:var(--trad);color:var(--trad-ink);font-size:.97rem}
+.cmp .a{background:#f3f7ff;color:var(--ink);font-weight:600;border-left:3px solid var(--cobalt)}
+.cmp .tagl{display:none}
+.cmp .r.key .a{background:var(--cobalt);color:var(--white)}
+.cmp .r.key .t b{display:block;color:var(--ink);font-family:var(--display);font-weight:800;font-size:1.1rem;margin-top:.3rem}
+.cmp .r.key .a b{display:block;color:var(--white);font-family:var(--display);font-weight:800;font-size:1.5rem;letter-spacing:-.02em;margin-top:.3rem}
+.cmp .r.key .a small{font-weight:500;font-size:.82rem;opacity:.85}
+.cmp .hd .k0{background:var(--white)}
+
+/* 07 stack */
+.stack{width:100%;display:flex;flex-direction:column}
+.stack>li{display:grid;grid-template-columns:2fr 3fr;gap:1.25rem clamp(1.5rem,4vw,3.5rem);padding:clamp(1.6rem,3.5vw,2.4rem) 0;border-top:1px solid var(--rule)}
+.stack>li:last-child{border-bottom:1px solid var(--rule)}
+.stack>li>*{min-width:0}
+.stack .num{font-family:var(--display);font-weight:800;color:var(--cobalt);font-size:2.3rem;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.stack h3{margin:.5rem 0 .6rem}
+.checks{display:flex;flex-direction:column;gap:.6rem}
+.checks li{display:grid;grid-template-columns:1.4rem 1fr;gap:.55rem;color:var(--ink);font-weight:500;line-height:1.45}
+.checks li::before{content:"✓";color:var(--cobalt);font-weight:800}
+.navy .checks li{color:#e3eaf9}
+.navy .checks li::before{color:var(--sky)}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;width:100%;max-width:880px}
+.roles li{border-top:2px solid var(--sky);padding-top:.8rem;color:var(--white);font-family:var(--display);font-weight:700;font-size:1.1rem;line-height:1.3;text-align:left}
+
+/* 08 automation */
+.flows{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem clamp(1.5rem,4vw,3.5rem);width:100%}
+.flows>li{border-top:1px solid rgba(255,255,255,.18);padding-top:1.1rem;min-width:0}
+.flows h3{font-size:1.2rem;margin-bottom:.8rem}
+.csm{width:100%;background:var(--cobalt);border-radius:12px;padding:clamp(1.4rem,3.5vw,2.2rem);display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 2.5rem;align-items:center}
+.csm>*{min-width:0}
+.csm .checks li,.csm .checks li::before{color:var(--white)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;width:100%;max-width:880px}
+.stats div{border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:1.4rem 1.2rem;text-align:center;min-width:0}
+.stats .k{font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+.stats b{display:block;font-family:var(--display);font-weight:800;color:var(--white);font-size:clamp(2.6rem,7vw,4.2rem);letter-spacing:-.045em;line-height:1.05}
+.stats span{color:#dbe4f8}
+
+/* 09 wall */
+.wall{columns:3 280px;column-gap:1rem;width:100%}
+.wall .shot{margin:0 0 1rem;break-inside:avoid}
+
+/* 10 timeline */
+.tl{display:grid;grid-template-columns:repeat(4,1fr) 1.35fr;width:100%;gap:0}
+.tl li{position:relative;padding:2.2rem 1.1rem 0 0;min-width:0}
+.tl li::before{content:"";position:absolute;top:.55rem;left:0;right:0;height:2px;background:var(--cobalt)}
+.tl li::after{content:"";position:absolute;top:0;left:0;width:1.2rem;height:1.2rem;border-radius:50%;background:var(--white);border:3px solid var(--cobalt)}
+.tl .when{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cobalt)}
+.tl h3{font-size:1.15rem;margin:.35rem 0 .5rem;line-height:1.2}
+.tl p{font-size:.95rem;line-height:1.5}
+.tl li.dest{background:var(--navy);border-radius:12px;padding:1.4rem 1.3rem 1.5rem;margin-top:-.4rem;color:#dbe4f8}
+.tl li.dest::before,.tl li.dest::after{display:none}
+.tl li.dest .when{color:var(--sky)}
+.tl li.dest .fig{font-family:var(--display);font-weight:800;color:var(--white);font-size:clamp(2.1rem,3.3vw,2.9rem);letter-spacing:-.045em;line-height:1;margin:.4rem 0 .3rem;display:block}
+.tl li.dest strong{color:var(--white);font-family:var(--display);font-size:1.1rem;line-height:1.25;display:block}
+.support{width:100%;background:var(--pale);border:1px solid var(--rule);border-radius:12px;padding:1.3rem 1.4rem;display:flex;flex-direction:column;gap:.7rem}
+.support ul{display:flex;flex-wrap:wrap;gap:.5rem .6rem}
+.support li{background:var(--white);border:1px solid var(--rule);border-radius:999px;padding:.35rem .85rem;font-size:.92rem;font-weight:600;color:var(--ink)}
+
+/* 11 guarantee */
+.gfig{font-family:var(--display);font-weight:800;color:var(--white);font-size:clamp(4rem,14vw,8.5rem);letter-spacing:-.05em;line-height:.95}
+.navy .pending{background:rgba(255,246,227,.08);color:#ffd591;border-color:#ffd591;max-width:620px;text-align:left}
+
+/* 12 founders */
+.founders{display:grid;grid-template-columns:1fr 1fr;gap:2rem;width:100%}
+.founders li{display:flex;flex-direction:column;gap:.7rem;min-width:0}
+.ph{aspect-ratio:4/3;border-radius:12px;border:1.5px dashed var(--pending);background:var(--pending-bg);display:grid;place-items:center;color:var(--pending);font-weight:600;font-size:.9rem;max-width:100%}
+
+/* 13 faq */
+.faq{width:100%;max-width:820px;border-top:1px solid var(--rule)}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1.15rem .25rem;font-family:var(--display);font-weight:700;color:var(--ink);font-size:1.1rem;line-height:1.3;min-height:48px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--pale);color:var(--cobalt);display:grid;place-items:center;font-size:1.3rem;font-weight:600;line-height:1}
+.faq details[open] summary{color:var(--cobalt)}
+.faq details[open] summary::after{content:"–";background:var(--cobalt);color:var(--white)}
+.faq .ans{padding:0 .25rem 1.3rem;max-width:66ch;display:flex;flex-direction:column;gap:.7rem}
+
+/* 14 final */
+.final .checks{max-width:560px;text-align:left;font-size:1.08rem}
+footer .wrap{padding-block:1.6rem;font-size:.82rem;color:var(--muted);text-align:center}
+
+/* v2: evidence reads as evidence; figures carry the scan */
+.lead{color:var(--ink)}
+.navy .lead{color:#e3eaf9}
+.mk{color:var(--cobalt);font-weight:700}
+.opp{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,4rem);align-items:start;width:100%}
+.opp>*{min-width:0}
+.panel{background:var(--pale);border-radius:16px;padding:clamp(1.3rem,3vw,2rem);display:flex;flex-direction:column;gap:.6rem}
+.stages{max-width:none}
+.stages li{grid-template-columns:3.4rem 1fr;padding:1.15rem 0;border-color:#c6d3f0}
+.stages li:last-child{border-bottom:0;padding-bottom:.2rem}
+.stages .n{font-size:2rem;letter-spacing:-.04em;line-height:1;padding-top:.1rem}
+.stages b{font-size:1.45rem}
+.chip{align-self:flex-start;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .65rem;border-radius:999px;line-height:1.2}
+.chip.in{background:var(--in-bg);color:var(--in)}
+.chip.sig{background:#dbe6ff;color:var(--cobalt-deep)}
+.legend{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;justify-content:center;align-items:center;font-size:.9rem;color:var(--body)}
+.legend span{display:inline-flex;align-items:center;gap:.5rem}
+.proof{gap:1.5rem}
+.proof li{background:var(--white);border-radius:16px;padding:clamp(1.1rem,2.4vw,1.6rem);gap:.5rem;box-shadow:0 1px 2px rgba(10,24,56,.06),0 18px 34px -22px rgba(10,24,56,.4)}
+.proof .cap{font-size:1.15rem;line-height:1.3;letter-spacing:-.01em;font-weight:700}
+.proof .cap b{display:block;font-weight:800;color:var(--cobalt);font-size:clamp(2.1rem,4.4vw,2.9rem);letter-spacing:-.045em;line-height:1.02;margin:.35rem 0 .15rem}
+.proof .who{font-size:.95rem;margin-bottom:.5rem}
+.shot{position:relative;border:0;background:var(--matte);border-radius:12px;padding:14px;display:grid;place-items:center}
+.shot img{width:auto;max-width:100%;border-radius:7px;box-shadow:0 2px 4px rgba(10,24,56,.12),0 10px 22px -12px rgba(10,24,56,.45)}
+.shot::after{content:"View original";position:absolute;right:10px;bottom:10px;background:var(--ink);color:var(--white);font-size:.7rem;font-weight:600;padding:.25rem .55rem;border-radius:5px;opacity:0;transition:opacity .15s}
+.shot:hover::after,.shot:focus-visible::after{opacity:1}
+.shot:hover{outline:2px solid var(--cobalt)}
+.proof .shot{margin-top:auto;height:270px}
+.proof .shot img{max-height:242px;object-fit:contain;background:none}
+.lead-shot .shot{padding:clamp(12px,2.5vw,26px)}
+.feebox{background:var(--navy);border-radius:18px;padding:clamp(1.5rem,4vw,2.6rem);width:100%;max-width:940px;display:flex;flex-direction:column;gap:1.2rem;align-items:center}
+.feebox .fig{color:var(--white)}
+.feebox .fig i{font-style:normal;color:var(--sky)}
+.feebox .lbl{color:var(--sky)}
+.feebox .shot{background:rgba(255,255,255,.08);padding:clamp(8px,1.6vw,14px)}
+.feebox .note{color:#aebde0;max-width:44em}
+.wall .shot{padding:10px;background:var(--white);box-shadow:0 1px 2px rgba(10,24,56,.06),0 16px 30px -20px rgba(10,24,56,.45)}
+.wall .shot img{box-shadow:none;width:100%}
+.stack .checks{background:var(--pale);border-radius:14px;padding:1.2rem 1.3rem}
+.stack .num{font-size:3rem}
+.stack h3{font-size:clamp(1.45rem,2.8vw,1.9rem)}
+.stack>li>div>p{font-size:1.08rem;color:var(--ink)}
+@media (max-width:860px){.opp{grid-template-columns:1fr}}
+@media (max-width:640px){.proof .shot{height:auto}.proof .shot img{max-height:none}}
+
+/* v3: navy hero per owner reference */
+.top{background:#081228}
+.topin{display:flex;justify-content:center;padding:14px 16px}
+.topin img{height:40px;width:auto;display:block}
+.ribbon{background:#13254f;color:#c9d5f0;border-top:1px solid rgba(255,255,255,.08)}
+.hero{background:radial-gradient(120% 90% at 85% 110%,#1a3a8f 0%,rgba(26,58,143,0) 60%),repeating-radial-gradient(circle at 50% 135%,rgba(255,255,255,.035) 0 1px,transparent 1px 56px),linear-gradient(180deg,#081228,#0e1f4a);color:#c9d5f0}
+.hero .wrap{padding-block:clamp(3rem,7vw,5.5rem) 0;gap:1.6rem}
+.hero .for{font-weight:600;color:#dbe4f8;font-size:.98rem}
+.hero .for::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sky);margin-right:.7rem;vertical-align:middle}
+.hero h1{color:var(--white);font-size:clamp(2.3rem,6.6vw,5.2rem);letter-spacing:-.055em;line-height:1.04;max-width:13.5em}
+.hero .guarantee{color:var(--sky);font-size:clamp(1.55rem,4.2vw,3.1rem);letter-spacing:-.045em;line-height:1.1;max-width:19em}
+.hero .sub{color:#c9d5f0;font-size:clamp(1.1rem,2.1vw,1.45rem);max-width:27em;line-height:1.5}
+.hero .sub b{color:var(--white)}
+.btn{border-radius:999px;padding:.6rem .65rem .6rem 1.6rem;gap:1rem}
+.btn::after{content:"→";flex:none;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--white);color:var(--cobalt);display:grid;place-items:center;font-size:1.15rem;line-height:1}
+.btn.light{box-shadow:0 0 0 5px rgba(255,255,255,.12)}
+.btn.light::after{background:var(--cobalt);color:var(--white)}
+.hero .authority{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 2.6rem;border-top:1px solid rgba(255,255,255,.14);border-bottom:0;padding-top:1.6rem;margin-top:1.8rem}
+.hero .authority div{padding:0;border:0;display:flex;align-items:baseline;gap:.5rem}
+.hero .authority b{display:inline;color:var(--white);font-size:1.45rem}
+.hero .authority span{color:#c9d5f0;font-size:1rem}
+.hero .tp{color:var(--white)}
+.hero .trust{padding-bottom:2.2rem}
+.hero .pending{background:rgba(255,246,227,.08);color:#ffd591;border-color:#ffd591}
+@media (max-width:640px){.final .btn,.hero .btn{justify-content:space-between}.hero .authority{flex-direction:column;align-items:center}.hero .authority span{display:inline;font-size:.95rem}}
+
+/* v4: hero scaled so headline, guarantee, subhead and CTA share the first screen */
+.topin{padding:10px 16px}
+.topin img{height:30px}
+.ribbon{font-size:.74rem;padding:.3rem 16px}
+.hero .wrap{padding-block:clamp(1.6rem,3.2vw,3rem) 0;gap:clamp(.85rem,1.4vw,1.25rem);max-width:1240px}
+.hero .for{font-size:.9rem}
+.hero h1{font-size:clamp(2rem,3.7vw,3.7rem);letter-spacing:-.045em;line-height:1.06;max-width:17.5em}
+.hero .guarantee{font-size:clamp(1.25rem,2.35vw,2.3rem);letter-spacing:-.035em;max-width:none}
+.hero .sub{font-size:clamp(1.02rem,1.35vw,1.25rem);max-width:37em}
+.hero .btn{margin-top:.3rem}
+.hero .authority{margin-top:clamp(1rem,2vw,1.8rem);padding-top:1.2rem}
+.hero .authority b{font-size:1.3rem}
+
+/* v5: guarantee joins the headline at the same size; the figure carries the colour */
+.hero h1{font-size:clamp(1.9rem,3.4vw,3.5rem);max-width:18em}
+.hero h1 .g{display:block;margin-top:.22em;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--sky)}
+
+/* v6: three-line headline. White = what we build, blue = the promise; subhead clearly quieter. */
+.hero .wrap{gap:clamp(1rem,1.6vw,1.4rem)}
+.hero h1{font-size:clamp(1.85rem,3.3vw,3.5rem);max-width:none;line-height:1.1;letter-spacing:-.04em}
+.hero h1 .o{display:block;max-width:24em;margin-inline:auto;text-wrap:balance}
+.hero h1 .g{color:var(--sky);margin-top:.28em}
+.hero .sub{font-size:clamp(1rem,1.3vw,1.2rem);max-width:40em;color:#b9c6e6;line-height:1.55}
+@media (min-width:900px){.hero h1 .g{white-space:nowrap}}
+
+/* v7: no audience line, tighter top, fixed desktop line breaks, shorter guarantee */
+.hero .wrap{padding-block:clamp(1.4rem,2.6vw,2.6rem) 0}
+.hero h1{font-size:clamp(1.85rem,3.6vw,3.8rem);line-height:1.08}
+.hero h1 .o{max-width:none}
+.hero h1 .g{margin-top:.2em}
+@media (min-width:900px){.hero h1 .l{display:block;white-space:nowrap}}
+
+/* v8: narrow centred headline block (~60% of the window), owner's line breaks */
+.hero h1{font-size:clamp(1.75rem,3.3vw,3.4rem);line-height:1.1}
+.hero h1 .g{display:inline;margin-top:0;white-space:normal}
+.hero .sub{max-width:33em}
+@media (min-width:700px){.hero h1 .l,.hero h1 .l.g{display:block;white-space:nowrap}}
+
+.hero h1 .grp,.hero h1 .grp.g{display:block;text-wrap:balance;white-space:normal}
+.hero .sub{text-wrap:balance}
+
+/* v9: keyword highlights inside an all-white headline */
+.hero h1 em{font-style:normal;color:#6ea6ff}
+
+/* v10: one highlight per point; same bright blue on navy everywhere */
+.navy .hl{color:#6ea6ff}
+
+/* v11: guarantee is its own quiet panel under a three-line headline */
+.hero .promise{font-family:var(--display);font-weight:800;color:var(--white);font-size:clamp(1.3rem,2.55vw,2.6rem);letter-spacing:-.035em;line-height:1.15;background:rgba(255,255,255,.07);border-radius:10px;padding:.55em 1.1em;text-wrap:balance;max-width:100%}
+.hero .promise em{font-style:normal;color:#6ea6ff}
+
+/* v12: hero ends on one social-proof row; authority figures live with the founders */
+.social{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem 1rem;text-decoration:none;color:#c9d5f0;font-size:.98rem;margin:.2rem 0 clamp(2rem,4vw,3.2rem)}
+.faces{display:inline-flex}
+.faces img{width:40px;height:40px;border-radius:50%;border:2px solid #6ea6ff;object-fit:cover;display:block}
+.faces img+img{margin-left:-10px}
+.rate{display:inline-flex;flex-direction:column;gap:.25rem;align-items:flex-start;text-align:left}
+.stars{display:inline-flex;gap:2px}
+.stars svg{width:18px;height:18px;display:block}
+.social b{color:var(--white)}
+.social:hover .rate span:last-child{text-decoration:underline}
+main .authority{margin-top:0}
+
+/* v13: opportunity as question -> ticked premises -> conclusion -> three paid stages */
+.why{max-width:920px;gap:1.6rem}
+.why h2{font-size:clamp(2.2rem,5vw,3.6rem)}
+.why .answer{font-family:var(--display);font-weight:700;color:var(--ink);font-size:clamp(1.25rem,2.4vw,1.65rem);line-height:1.3;letter-spacing:-.02em;max-width:26em;text-wrap:balance}
+.ticks{display:flex;flex-direction:column;gap:1rem;max-width:44em}
+.ticks li{display:grid;grid-template-columns:1.9rem 1fr;gap:.9rem;font-size:1.1rem;line-height:1.5;color:var(--body)}
+.ticks li::before,.tk{content:"";width:1.9rem;height:1.9rem;border-radius:50%;background:var(--cobalt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/62% no-repeat;display:block;flex:none}
+.ticks b{color:var(--ink)}
+.so{border-left:4px solid var(--cobalt);padding:.2rem 0 .2rem 1.2rem;display:flex;flex-direction:column;gap:.4rem;max-width:40em}
+.so p:last-child{font-size:1.15rem;color:var(--ink);font-weight:600;line-height:1.45}
+.why h3{font-size:clamp(1.5rem,3vw,2rem);margin-top:1rem}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;width:100%}
+.three li{background:var(--pale);border-radius:16px;padding:1.4rem 1.3rem;display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.three b{font-family:var(--display);font-weight:800;color:var(--ink);font-size:1.5rem;letter-spacing:-.03em;margin-top:.5rem;line-height:1.1}
+.three .paid{font-weight:700;color:var(--cobalt);font-size:1rem}
+.three p{font-size:.98rem;line-height:1.5}
+.why .after{max-width:44em;font-size:1.05rem}
+.why .pay{max-width:30em}
+@media (max-width:760px){.three{grid-template-columns:1fr}.three li{display:grid;grid-template-columns:1.9rem 1fr;column-gap:.9rem;row-gap:.2rem;align-items:center}.three b{margin-top:0}.three .paid,.three p{grid-column:2}}
+
+/* v14: opportunity taught one step at a time, each step its own visible chunk inside a centred card */
+.whyc{max-width:900px;align-items:center;gap:1.5rem}
+.whyc .card{background:var(--white);border-radius:22px;padding:clamp(1.6rem,4.5vw,3.2rem);width:100%;display:flex;flex-direction:column;align-items:center;gap:1.5rem;text-align:center;box-shadow:0 1px 2px rgba(10,24,56,.06),0 24px 48px -30px rgba(10,24,56,.45)}
+.whyc h2{font-size:clamp(2rem,4.6vw,3.3rem)}
+.whyc .answer{font-family:var(--display);font-weight:700;color:var(--body);font-size:clamp(1.2rem,2.4vw,1.6rem);line-height:1.3;letter-spacing:-.02em;max-width:22em;text-wrap:balance}
+.bigticks{width:100%;max-width:640px;text-align:left;display:flex;flex-direction:column}
+.bigticks li{display:grid;grid-template-columns:3rem 1fr;gap:1.2rem;align-items:center;padding:1.25rem 0;border-top:1px solid var(--rule);font-family:var(--display);font-weight:800;color:var(--ink);font-size:clamp(1.15rem,2.3vw,1.5rem);line-height:1.25;letter-spacing:-.02em}
+.bigticks li:last-child{border-bottom:1px solid var(--rule)}
+.bigticks li::before{content:"";width:3rem;height:3rem;border-radius:50%;background:var(--cobalt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/58% no-repeat}
+.bigticks small{display:block;font-family:var(--text);font-weight:400;font-size:1rem;letter-spacing:0;color:var(--body);margin-top:.25rem}
+.whyc .so{border:0;padding:0;align-items:center;max-width:30em;gap:.5rem}
+.whyc .so .turn{font-size:clamp(1.9rem,4.4vw,3rem)}
+.whyc .so p:last-child{font-size:1.15rem;font-weight:500;color:var(--body)}
+.whyc h3{font-size:clamp(1.5rem,3.2vw,2.2rem);margin:0}
+.whyc .three{text-align:left}
+.whyc .three .tk{width:2.6rem;height:2.6rem}
+.whyc .three b{font-size:1.6rem}
+.whyc .after{max-width:38em;font-size:1.02rem}
+.whyc>.pay{text-align:center;max-width:26em;margin-top:.8rem}
+@media (max-width:760px){.whyc .three li{grid-template-columns:2.6rem 1fr}.bigticks li{grid-template-columns:2.4rem 1fr;gap:.9rem}.bigticks li::before{width:2.4rem;height:2.4rem}}
+
+@media (min-width:600px){.whyc .so .turn{white-space:nowrap}}
+.whyc .so{max-width:none}
+.whyc .so p:last-child{max-width:30em}
+
+/* v15: sized against a ~1000x515 window so each card fits one screen */
+.wrap{padding-block:clamp(2.25rem,5vw,4.5rem)}
+h2{font-size:clamp(1.75rem,3.5vw,2.8rem)}
+.hero .wrap{padding-block:clamp(1.4rem,2.6vw,2.6rem) 0}
+header .wrap,footer .wrap{padding-block:1.2rem}
+.whyc{padding-block:clamp(1.5rem,3vw,3rem);gap:1rem;max-width:860px}
+.whyc .card{padding:clamp(1.2rem,2.6vw,2.2rem);gap:clamp(.7rem,1.3vw,1.1rem);border-radius:18px}
+.whyc h2{font-size:clamp(1.6rem,3.2vw,2.6rem)}
+.whyc .answer{font-size:clamp(1.02rem,1.75vw,1.35rem);max-width:none}
+.bigticks{max-width:700px}
+.bigticks li{grid-template-columns:2.2rem 1fr;gap:.9rem;padding:.6rem 0;font-size:clamp(1rem,1.7vw,1.3rem)}
+.bigticks li::before{width:2.2rem;height:2.2rem}
+.bigticks small{font-size:.88rem;margin-top:.1rem}
+.whyc .so{gap:.2rem}
+.whyc .so .turn{font-size:clamp(1.5rem,3vw,2.4rem)}
+.whyc .so p:last-child{font-size:1rem;max-width:36em}
+.whyc h3{font-size:clamp(1.3rem,2.5vw,1.9rem)}
+.whyc .three{gap:.8rem}
+.whyc .three li{padding:1rem 1.1rem;gap:.25rem;border-radius:12px}
+.whyc .three .tk{width:2rem;height:2rem}
+.whyc .three b{font-size:1.3rem;margin-top:.35rem}
+.whyc .three .paid{font-size:.95rem}
+.whyc .three p{font-size:.92rem;line-height:1.45}
+.whyc .after{font-size:.95rem}
+.whyc>.pay{font-size:clamp(1.1rem,2vw,1.4rem);margin-top:.4rem}
+@media (max-width:760px){.bigticks li{grid-template-columns:2rem 1fr}.bigticks li::before{width:2rem;height:2rem}.whyc .three li{grid-template-columns:2rem 1fr}}
+
+/* v16: section 3 with the full argument. Fixed type sizes (no window-width scaling). Three beats: reasons, the turn, the three payments. */
+.w3{max-width:880px;margin:0 auto;padding-block:3rem;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:1.25rem}
+.w3card{background:var(--white);border-radius:18px;padding:2.2rem 2.4rem;display:flex;flex-direction:column;gap:1.2rem;box-shadow:0 1px 2px rgba(10,24,56,.06),0 24px 48px -30px rgba(10,24,56,.45)}
+.w3card h2{font-size:2.35rem;text-align:center}
+.w3ans{font-family:var(--display);font-weight:800;color:var(--ink);font-size:1.35rem;letter-spacing:-.02em;line-height:1.25;text-align:center;text-wrap:balance}
+.w3why{display:flex;flex-direction:column}
+.w3why li{display:grid;grid-template-columns:2rem 1fr;gap:1rem;padding:1rem 0;border-top:1px solid var(--rule);font-size:1.06rem;line-height:1.55;color:var(--body)}
+.w3why li:last-child{padding-bottom:0}
+.w3why li::before{content:"";width:2rem;height:2rem;border-radius:50%;margin-top:.1rem;background:var(--cobalt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/58% no-repeat}
+.w3why b{color:var(--ink);font-weight:700}
+.w3opp{background:var(--navy);border-radius:18px;padding:2rem 2.4rem;display:flex;flex-direction:column;gap:.7rem;align-items:center;text-align:center;color:#c9d5f0;font-size:1.08rem;line-height:1.55}
+.w3opp .t{font-family:var(--display);font-weight:800;font-size:2.1rem;letter-spacing:-.035em;line-height:1.1;color:#6ea6ff}
+.w3opp p{max-width:38em;text-wrap:balance}
+.w3opp strong{color:var(--white)}
+.w3card h3{font-size:1.6rem;line-height:1.2;text-align:center;max-width:24em;margin:0 auto}
+.w3pay{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+.w3pay li{background:var(--pale);border-radius:14px;padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.w3pay .n{width:2.2rem;height:2.2rem;border-radius:50%;background:var(--cobalt);color:var(--white);font-family:var(--display);font-weight:800;font-size:1.1rem;display:grid;place-items:center;flex:none}
+.w3pay div{display:flex;flex-direction:column;gap:.2rem;min-width:0}
+.w3pay b{font-family:var(--display);font-weight:800;color:var(--ink);font-size:1.35rem;letter-spacing:-.03em;line-height:1.1}
+.w3pay .paid{font-weight:700;color:var(--cobalt);font-size:.98rem}
+.w3pay p{font-size:.95rem;line-height:1.5}
+.w3after{text-align:center;max-width:40em;margin:0 auto;font-size:1rem;text-wrap:balance}
+.w3end{font-family:var(--display);font-weight:800;color:var(--ink);font-size:1.35rem;letter-spacing:-.02em;line-height:1.3;text-align:center;max-width:27em;margin:.6rem auto 0;text-wrap:balance}
+@media (max-width:700px){
+  .w3{padding-block:2rem}
+  .w3card,.w3opp{padding:1.4rem 1.2rem}
+  .w3card h2{font-size:1.75rem}
+  .w3ans{font-size:1.15rem}
+  .w3why li{grid-template-columns:1.7rem 1fr;gap:.8rem;font-size:1rem}
+  .w3why li::before{width:1.7rem;height:1.7rem}
+  .w3opp .t{font-size:1.7rem}
+  .w3card h3{font-size:1.3rem}
+  .w3pay{grid-template-columns:1fr}
+  .w3pay li{flex-direction:row;align-items:flex-start;gap:.9rem}
+  .w3end{font-size:1.15rem}
+}
+
+.w3pay p{font-size:1rem;color:var(--body)}
+.w3pay div{gap:.35rem}
+
+/* v17: narrower reading column, more air between ticks, vertical payment steps */
+.w3{max-width:800px}
+.w3card{padding:2.4rem 2rem;gap:1.4rem;align-items:center}
+.w3why{width:100%;max-width:600px}
+.w3why li{padding:1.35rem 0;font-size:1.08rem;line-height:1.6;gap:1.1rem}
+.w3why li:last-child{padding-bottom:.3rem}
+.w3opp{padding:2.2rem 2rem;gap:.9rem;font-size:1.15rem;color:#e3eaf9}
+.w3opp p{max-width:30em}
+.w3opp strong{font-size:1.15rem}
+.w3card h3{font-size:1.9rem}
+.w3pay{display:flex;flex-direction:column;gap:0;width:100%;max-width:600px}
+.w3pay li{background:none;border-radius:0;padding:1.25rem 0;border-top:1px solid var(--rule);flex-direction:row;align-items:flex-start;gap:1.1rem}
+.w3pay li:last-child{border-bottom:1px solid var(--rule)}
+.w3pay .n{width:2.6rem;height:2.6rem;font-size:1.25rem}
+.w3pay b{font-size:1.45rem}
+.w3pay p{font-size:1.08rem;line-height:1.5}
+.w3card .w3end{margin:0;max-width:26em;font-size:1.3rem}
+@media (max-width:700px){.w3card{padding:1.5rem 1.2rem}.w3card h3{font-size:1.45rem}.w3opp{font-size:1.05rem;padding:1.6rem 1.2rem}.w3card .w3end{font-size:1.12rem}.w3pay .n{width:2.2rem;height:2.2rem;font-size:1.1rem}.w3pay b{font-size:1.3rem}}
+
+.w3why li span,.w3pay p,.w3opp p{text-wrap:pretty}
+
+/* v18: sections 3b and 4 on the same rules as section 3: one centred column, fixed type sizes, stacked beats, full copy */
+.col{max-width:800px;margin:0 auto;padding-block:3.25rem;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;align-items:center;gap:1.4rem;text-align:center}
+.col .ch{font-size:2.35rem;max-width:15em}
+.clead{font-size:1.15rem;color:var(--ink)}
+.dpitch{background:var(--navy);border-radius:18px;padding:2rem 2.2rem;width:100%;display:flex;flex-direction:column;gap:.8rem;align-items:center}
+.dpitch .eyebrow{color:#6ea6ff}
+.dpitch p{font-family:var(--display);font-weight:700;color:var(--white);font-size:1.4rem;line-height:1.4;letter-spacing:-.015em;max-width:26em;text-wrap:balance}
+.dcard{background:var(--pale);border-radius:18px;padding:2rem 2.2rem;width:100%;display:flex;flex-direction:column;gap:1rem;align-items:center}
+.drows{width:100%;max-width:600px;text-align:left;display:flex;flex-direction:column}
+.drows li{display:grid;grid-template-columns:2.6rem 1fr auto;gap:1.1rem;align-items:center;padding:1.15rem 0;border-top:1px solid #c6d3f0}
+.drows li:last-child{border-bottom:1px solid #c6d3f0}
+.drows .n{width:2.6rem;height:2.6rem;border-radius:50%;background:var(--cobalt);color:var(--white);font-family:var(--display);font-weight:800;font-size:1.25rem;display:grid;place-items:center}
+.drows div{display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.drows b{font-family:var(--display);font-weight:800;color:var(--ink);font-size:1.3rem;letter-spacing:-.025em;line-height:1.15}
+.drows small{font-size:1rem;color:var(--body)}
+.drows .amt{font-family:var(--display);font-weight:800;color:var(--ink);font-size:1.6rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-align:right}
+.dtotal{display:flex;flex-direction:column;align-items:center;gap:.35rem;padding-top:.6rem}
+.dtotal .fig{font-family:var(--display);font-weight:800;color:var(--cobalt);font-size:4.2rem;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.dtotal .lbl{font-family:var(--display);font-weight:800;color:var(--ink);font-size:1.2rem;letter-spacing:-.02em;text-wrap:balance}
+.dtotal .note{max-width:36em;text-wrap:pretty}
+.cend{font-family:var(--display);font-weight:800;color:var(--ink);font-size:1.35rem;letter-spacing:-.02em;line-height:1.3;max-width:27em;text-wrap:balance}
+.col .cal{font-size:1.45rem;line-height:1.25;letter-spacing:-.02em;color:#c9d5f0;max-width:22em}
+.col .cal em{display:block;font-style:normal;color:var(--white);font-size:3.2rem;letter-spacing:-.04em;line-height:1.05;margin-top:.4rem}
+.cstory{display:flex;flex-direction:column;gap:.9rem;max-width:600px;font-size:1.12rem;line-height:1.6;color:#dbe4f8}
+.cstory p{text-wrap:pretty}
+.cvid{width:100%;display:flex;flex-direction:column;gap:.7rem;align-items:center}
+.cvid .video{width:100%}
+.cvid p{font-size:1.08rem}
+@media (max-width:700px){
+  .col{padding-block:2.25rem;gap:1.15rem}
+  .col .ch{font-size:1.75rem}
+  .dpitch,.dcard{padding:1.5rem 1.2rem}
+  .dpitch p{font-size:1.15rem}
+  .drows li{grid-template-columns:2.2rem 1fr auto;gap:.8rem}
+  .drows .n{width:2.2rem;height:2.2rem;font-size:1.1rem}
+  .drows b{font-size:1.1rem}
+  .drows small{font-size:.9rem}
+  .drows .amt{font-size:1.3rem}
+  .dtotal .fig{font-size:3.2rem}
+  .cend{font-size:1.15rem}
+  .col .cal{font-size:1.2rem}
+  .col .cal em{font-size:2.3rem}
+  .cstory{font-size:1.03rem}
+  .col .btn{width:100%;justify-content:space-between}
+}
+
+.col .cal{max-width:none}
+@media (min-width:701px){.col .cal em{white-space:nowrap}}
+.cvid .note{font-size:.84rem}
+.cvid .video{aspect-ratio:620/369}
+
+/* v19: Callum calmer: headline, one quiet paragraph, video, small caption, button */
+.band.navy .col{gap:1.8rem;padding-block:3.75rem}
+p.cstory{display:block;max-width:560px;font-size:1.1rem;line-height:1.65;color:#b9c6e6}
+.cvid{max-width:680px;gap:.8rem}
+.cvid p{font-size:.95rem;color:#9fb0d6}
+
+/* v20: Callum in one navy box built around the video; CTA in its own small box below */
+.calbox{background:linear-gradient(180deg,var(--navy),var(--navy-2));border-radius:20px;padding:2.4rem;width:100%;display:flex;flex-direction:column;align-items:center;gap:1.3rem}
+.cal2{display:flex;flex-direction:column;gap:.5rem;align-items:center}
+.cal2 span{font-family:var(--text);font-weight:500;font-size:1.1rem;letter-spacing:0;line-height:1.4;color:#9fb0d6}
+.cal2 em{font-style:normal;color:var(--white);font-size:3rem;letter-spacing:-.04em;line-height:1.05}
+.cal2 i{font-style:normal;color:#6ea6ff}
+.calsub{max-width:540px;font-size:1.05rem;line-height:1.6;color:#b9c6e6;text-wrap:pretty}
+.calbox .video{width:100%;aspect-ratio:620/369;margin-top:.4rem}
+.ctabox{background:var(--white);border-radius:16px;padding:1.1rem 1.4rem;width:100%;display:flex;justify-content:center;box-shadow:0 1px 2px rgba(10,24,56,.06),0 18px 34px -24px rgba(10,24,56,.4)}
+@media (min-width:701px){.cal2 em{white-space:nowrap}}
+@media (max-width:700px){.calbox{padding:1.5rem 1.1rem}.cal2 em{font-size:2.2rem}.cal2 span{font-size:1rem}.calsub{font-size:1rem}.ctabox .btn{width:100%;justify-content:space-between}}
+
+/* v22: Callum as a mini hero. Same language as the page hero: big headline, one highlight, called-out panel, quiet sub, then the video. */
+.mh{background:radial-gradient(120% 90% at 85% 110%,#1a3a8f 0%,rgba(26,58,143,0) 60%),linear-gradient(180deg,#081228,#0e1f4a)}
+.band.navy.mh .col{max-width:860px;gap:1.3rem;padding-block:3.5rem}
+.band.navy .mhh{font-size:2.7rem;line-height:1.1;letter-spacing:-.04em;color:var(--white);text-wrap:balance}
+.mhh em{font-style:normal;color:#6ea6ff}
+.mhp{font-family:var(--display);font-weight:800;color:var(--white);font-size:1.5rem;letter-spacing:-.03em;line-height:1.2;background:rgba(255,255,255,.07);border-radius:10px;padding:.6em 1.1em;text-wrap:balance}
+.mhp em{font-style:normal;color:#6ea6ff}
+.mhs{max-width:560px;font-size:1.1rem;line-height:1.6;color:#b9c6e6;text-wrap:pretty}
+.mhv{width:100%;max-width:760px;aspect-ratio:620/369;margin-top:.5rem}
+@media (min-width:821px){.mhh .l{display:block;white-space:nowrap}}
+@media (max-width:820px){.band.navy .mhh{font-size:1.85rem}.mhp{font-size:1.15rem}.mhs{font-size:1.02rem}.band.navy.mh .col{padding-block:2.5rem}}
+
+.mhs{max-width:620px;text-wrap:balance}
+
+/* v23: Callum subheadline in white, larger, directly under the headline */
+.mhs{color:var(--white);font-size:1.3rem;line-height:1.5;font-weight:500;max-width:680px;text-wrap:balance}
+@media (max-width:820px){.mhs{font-size:1.1rem}}
+
+/* v24: smaller Callum subheadline; the video is the largest thing in the section */
+.mhs{font-size:1.08rem;font-weight:400;line-height:1.55;max-width:600px}
+.mhv{max-width:820px;margin-top:.3rem}
+@media (max-width:820px){.mhs{font-size:1rem}}
+
+/* v25: proof as rows: claim on the left, original screenshot on the right, hairline between rows. Fixed type sizes. */
+.pwrap{max-width:1000px;margin:0 auto;padding-block:3.25rem;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;align-items:center;gap:1.2rem}
+.pwrap h2{font-size:2.35rem;text-align:center;max-width:16em}
+.prows{width:100%;display:flex;flex-direction:column;margin-top:.6rem}
+.prows li{display:grid;grid-template-columns:5fr 7fr;gap:3rem;align-items:center;padding:2.4rem 0;border-top:1px solid #c6d3f0}
+.prows li>*{min-width:0}
+.ptxt{display:flex;flex-direction:column;gap:.8rem;align-items:flex-start;text-align:left}
+.pclaim{font-family:var(--display);font-weight:800;color:var(--ink);font-size:1.6rem;line-height:1.22;letter-spacing:-.03em;text-wrap:balance}
+.pclaim em{font-style:normal;color:var(--cobalt)}
+.pnote{font-size:.95rem;color:var(--body)}
+.pshot{border:0;padding:0;background:none;cursor:zoom-in;display:flex;justify-content:center;font:inherit;border-radius:12px}
+.pshot img{display:block;max-width:100%;max-height:330px;width:auto;border-radius:12px;box-shadow:0 2px 6px rgba(10,24,56,.14),0 26px 44px -22px rgba(10,24,56,.55);transition:transform .2s}
+.prows li:nth-child(odd) .pshot img{transform:rotate(-1.2deg)}
+.prows li:nth-child(even) .pshot img{transform:rotate(1.2deg)}
+.pshot:hover img,.pshot:focus-visible img{transform:rotate(0) scale(1.02)}
+@media (max-width:760px){
+  .pwrap{padding-block:2.25rem}
+  .pwrap h2{font-size:1.75rem}
+  .prows li{grid-template-columns:1fr;gap:1.2rem;padding:1.8rem 0}
+  .pclaim{font-size:1.35rem}
+  .pshot img{max-height:none}
+}
+
+/* v27: Make More Money in the same claim-and-screenshot rows, with two larger lead results */
+.mm h2{max-width:17em}
+.mmsub{font-size:1.2rem;line-height:1.5;color:var(--ink);text-align:center;max-width:34em;text-wrap:balance}
+.mm .pclaim{font-size:2rem}
+.mm .pnote{font-size:1.05rem}
+.mm .pshot img{max-height:440px}
+.mm .prows li:last-child{border-bottom:1px solid #c6d3f0}
+.mmend{font-size:1.12rem;line-height:1.6;color:var(--body);text-align:center;max-width:38em;margin-top:.8rem;text-wrap:pretty}
+@media (max-width:760px){.mm .pclaim{font-size:1.5rem}.mmsub{font-size:1.08rem}.mm .pshot img{max-height:none}}
+
+.mm h2{max-width:none}
+@media (min-width:761px){.mm h2 .hl{display:block}}
+
+/* v28: lifestyle passage: what you didn't sign up for, what to imagine instead, then the payoff */
+.lfcard{background:var(--pale);border-radius:18px;padding:2.4rem 2rem;display:flex;flex-direction:column;align-items:center;gap:1.6rem}
+.lfcard h2{font-size:2.1rem;text-align:center;max-width:17em}
+.lfgrp{width:100%;max-width:600px;display:flex;flex-direction:column;gap:.2rem}
+.lfh{font-family:var(--display);font-weight:800;color:var(--ink);font-size:1.3rem;letter-spacing:-.02em;padding-bottom:.7rem}
+.lfx{display:flex;flex-direction:column}
+.lfx li{display:grid;grid-template-columns:2rem 1fr;gap:1.1rem;align-items:center;padding:1.05rem 0;border-top:1px solid #c6d3f0;font-size:1.12rem;line-height:1.5;color:var(--body)}
+.lfx li::before{content:"";width:2rem;height:2rem;border-radius:50%;background:#c9d2e6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b6478' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M7.5 7.5l9 9M16.5 7.5l-9 9'/%3E%3C/svg%3E") center/58% no-repeat}
+.lfx.yes li{color:var(--ink);font-weight:600}
+.lfx.yes li::before{background:var(--cobalt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/58% no-repeat}
+.lf .w3opp .t{color:var(--white)}
+@media (max-width:700px){.lfcard{padding:1.5rem 1.2rem}.lfcard h2{font-size:1.6rem}.lfx li{font-size:1.02rem;grid-template-columns:1.7rem 1fr;gap:.8rem}.lfx li::before{width:1.7rem;height:1.7rem}.lfh{font-size:1.15rem}}
+
+.lfcard h2{max-width:none;font-size:2rem}
+@media (min-width:701px){.lfcard h2 .hl{display:block}}
+@media (max-width:700px){.lfcard h2{font-size:1.6rem}}
+.lfh{text-wrap:balance}
+
+/* v29: lifestyle as two side-by-side cards on navy: the quiet "before" and the accented "imagine", then one closing line */
+.lf2{max-width:1040px;margin:0 auto;padding-block:4rem;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;align-items:center;gap:2.4rem}
+.band.navy .lf2 h2{font-size:2.5rem;line-height:1.12;letter-spacing:-.04em;text-align:center;color:var(--white)}
+.lf2 h2 span{color:#6ea6ff}
+.lf2cards{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;width:100%;align-items:center}
+.lf2c{border-radius:18px;padding:2rem 2.1rem;min-width:0}
+.lf2c.no{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03)}
+.lf2c.yes{border:1.5px solid #6ea6ff;background:rgba(110,166,255,.1);padding-block:2.5rem;box-shadow:0 0 60px -20px rgba(110,166,255,.55)}
+.band.navy .lf2c h3{font-size:1.4rem;letter-spacing:-.025em;line-height:1.2;padding-bottom:1rem;margin-bottom:1.2rem;border-bottom:1px solid rgba(255,255,255,.16);color:var(--white)}
+.band.navy .lf2c.yes h3{color:#6ea6ff;border-bottom-color:rgba(110,166,255,.4)}
+.lf2c ul{display:flex;flex-direction:column;gap:1.05rem}
+.lf2c li{display:grid;grid-template-columns:1.7rem 1fr;gap:1rem;font-size:1.15rem;line-height:1.45;color:#aebde0}
+.lf2c li::before{content:"";width:1.7rem;height:1.7rem;margin-top:-.02rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238c9bc0' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/100% no-repeat}
+.lf2c.yes li{color:var(--white)}
+.lf2c.yes li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236ea6ff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M7.8 12.4l2.9 2.9 5.6-6.2'/%3E%3C/svg%3E")}
+.lf2end{font-size:1.4rem;line-height:1.4;color:#c9d5f0;text-align:center;max-width:30em;text-wrap:balance}
+.lf2end em{font-style:normal;font-weight:700;color:#6ea6ff}
+@media (min-width:821px){.lf2 h2 span{display:block}}
+@media (max-width:820px){
+  .lf2{padding-block:2.75rem;gap:1.7rem}
+  .band.navy .lf2 h2{font-size:1.75rem}
+  .lf2cards{grid-template-columns:1fr;gap:1.1rem}
+  .lf2c,.lf2c.yes{padding:1.5rem 1.3rem}
+  .lf2c li{font-size:1.05rem}
+  .lf2end{font-size:1.15rem}
+}
+
+/* v30: less blue. Darker card fills so text stands off the background; red crosses, green ticks and green accent on the "Imagine" card */
+.lf2c.no{background:#070f24;border-color:rgba(255,255,255,.16)}
+.lf2c.yes{background:#0a1a2e;border-color:#34d399;box-shadow:0 0 60px -22px rgba(52,211,153,.55)}
+.band.navy .lf2c.yes h3{color:#34d399;border-bottom-color:rgba(52,211,153,.35)}
+.lf2c li{color:#e3eaf9}
+.lf2c.yes li{color:var(--white)}
+.lf2c li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff5c5c' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E")}
+.lf2c.yes li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M7.8 12.4l2.9 2.9 5.6-6.2'/%3E%3C/svg%3E")}
+.lf2end{color:#e3eaf9}
+.lf2end em{color:#34d399}
+
+/* v31: old offer vs new offer as two side-by-side cards. Quiet white card for the vendor, navy card for the partner. */
+.vs{max-width:1060px;margin:0 auto;padding-block:3.75rem;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;align-items:center;gap:1.5rem}
+.vs h2{font-size:2.4rem;line-height:1.12;text-align:center}
+.vssub{font-size:1.15rem;line-height:1.5;color:var(--ink);text-align:center;max-width:34em;text-wrap:balance}
+.vscards{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;width:100%;align-items:center;margin-top:.8rem}
+.vsc{border-radius:18px;padding:2rem 2.1rem;min-width:0}
+.vsc.no{background:var(--white);border:1px solid var(--rule)}
+.vsc.yes{background:linear-gradient(180deg,#081228,#0e1f4a);padding-block:2.5rem;box-shadow:0 30px 60px -30px rgba(10,24,56,.7)}
+.vsk{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.vsc.yes .vsk{color:#34d399}
+.vsc h3{font-size:1.5rem;letter-spacing:-.03em;line-height:1.2;padding-bottom:1.1rem;margin-bottom:1.2rem;border-bottom:1px solid var(--rule);text-wrap:balance}
+.vsc.yes h3{color:var(--white);border-bottom-color:rgba(255,255,255,.18)}
+.vsc ul{display:flex;flex-direction:column;gap:1.05rem}
+.vsc li{display:grid;grid-template-columns:1.7rem 1fr;gap:1rem;font-size:1.1rem;line-height:1.45;color:var(--body)}
+.vsc li::before{content:"";width:1.7rem;height:1.7rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e5484d' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/100% no-repeat}
+.vsc.yes li{color:var(--white)}
+.vsc.yes li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M7.8 12.4l2.9 2.9 5.6-6.2'/%3E%3C/svg%3E")}
+.vsc small{display:block;font-size:.88rem;color:#aebde0;margin-top:.15rem}
+.vsend{display:flex;flex-direction:column;gap:.4rem;align-items:center;text-align:center;margin-top:1rem}
+.vsend .a{font-family:var(--display);font-weight:800;color:var(--ink);font-size:2rem;letter-spacing:-.035em;line-height:1.15;text-wrap:balance}
+.vsend .b{font-family:var(--display);font-weight:800;color:var(--cobalt);font-size:1.3rem;letter-spacing:-.02em;line-height:1.3;text-wrap:balance}
+@media (min-width:861px){.vs h2 .hl{display:block}}
+@media (max-width:860px){
+  .vs{padding-block:2.5rem}
+  .vs h2{font-size:1.75rem}
+  .vssub{font-size:1.05rem}
+  .vscards{grid-template-columns:1fr;gap:1.1rem}
+  .vsc,.vsc.yes{padding:1.5rem 1.3rem}
+  .vsc h3{font-size:1.3rem}
+  .vsc li{font-size:1.03rem}
+  .vsend .a{font-size:1.5rem}
+  .vsend .b{font-size:1.12rem}
+}
+
+.lf2c small{display:block;font-size:.88rem;color:#aebde0;margin-top:.15rem}
+
+/* v33: deliverable stack. Totals strip up top, then six cards in a 2-column grid so the whole stack is visible together; every line item kept. */
+.sk{max-width:1100px;margin:0 auto;padding-block:3.75rem;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;align-items:center;gap:1.5rem}
+.sk h2{font-size:2.4rem;line-height:1.12;text-align:center}
+.sksub{display:flex;flex-direction:column;gap:.7rem;max-width:660px;text-align:center;font-size:1.1rem;line-height:1.55;color:var(--ink)}
+.sksub p{text-wrap:pretty}
+.sktot{display:grid;grid-template-columns:repeat(3,1fr);width:100%;max-width:820px;background:linear-gradient(180deg,#081228,#0e1f4a);border-radius:16px;margin-top:.6rem}
+.sktot li{padding:1.3rem 1rem;text-align:center;display:flex;flex-direction:column;gap:.2rem;min-width:0}
+.sktot li+li{border-left:1px solid rgba(255,255,255,.14)}
+.sktot b{font-family:var(--display);font-weight:800;font-size:2.6rem;letter-spacing:-.04em;line-height:1;color:var(--white)}
+.sktot span{font-size:.95rem;color:#c9d5f0;font-weight:500}
+.skgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;width:100%}
+.skc{background:var(--white);border-radius:18px;padding:1.8rem 1.9rem;display:flex;flex-direction:column;gap:.7rem;min-width:0;box-shadow:0 1px 2px rgba(10,24,56,.06),0 22px 44px -30px rgba(10,24,56,.45)}
+.skh{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.skn{font-family:var(--display);font-weight:800;color:var(--cobalt);font-size:2.4rem;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.skq{font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--in);background:var(--in-bg);border-radius:999px;padding:.35rem .7rem;white-space:nowrap}
+.skc h3{font-size:1.45rem;letter-spacing:-.03em;line-height:1.2}
+.skb{font-size:1.05rem;line-height:1.5;color:var(--body);padding-bottom:1rem;border-bottom:1px solid var(--rule)}
+.skc ul{display:flex;flex-direction:column;gap:.7rem;padding-top:.4rem}
+.skc ul li{display:grid;grid-template-columns:1.45rem 1fr;gap:.75rem;font-size:1.05rem;line-height:1.4;color:var(--ink);font-weight:500}
+.skc ul li::before{content:"";width:1.45rem;height:1.45rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310a36b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M7.8 12.4l2.9 2.9 5.6-6.2'/%3E%3C/svg%3E") center/100% no-repeat}
+@media (min-width:861px){.sk h2 .hl{display:block}}
+@media (max-width:860px){
+  .sk{padding-block:2.5rem}
+  .sk h2{font-size:1.75rem}
+  .sksub{font-size:1.03rem}
+  .skgrid{grid-template-columns:1fr}
+  .skc{padding:1.4rem 1.25rem}
+  .skc h3{font-size:1.3rem}
+  .sktot b{font-size:1.9rem}
+  .sktot span{font-size:.8rem;line-height:1.3}
+  .sktot li{padding:1rem .5rem}
+}
+
+/* v34: deliverable stack, vertical. One total line, then six full-width cards: icon + part + benefit on the left, the work we do as a ruled list on the right. */
+.ds{max-width:960px;margin:0 auto;padding-block:3.75rem;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;align-items:center;gap:1.4rem}
+.ds h2{font-size:2.4rem;line-height:1.12;text-align:center}
+.dssub{max-width:620px;text-align:center;font-size:1.12rem;line-height:1.55;color:var(--ink);text-wrap:balance}
+.dstot{font-family:var(--display);font-weight:800;font-size:1.5rem;letter-spacing:-.03em;color:var(--white);background:linear-gradient(180deg,#081228,#0e1f4a);border-radius:999px;padding:.7rem 1.8rem;margin:.4rem 0 .6rem;text-align:center}
+.dstot b{color:#6ea6ff}
+.dslist{display:flex;flex-direction:column;gap:1.25rem;width:100%}
+.dsc{background:var(--white);border-radius:20px;padding:2.2rem 2.3rem;display:grid;grid-template-columns:5fr 7fr;gap:2.5rem;align-items:start;box-shadow:0 1px 2px rgba(10,24,56,.06),0 22px 44px -30px rgba(10,24,56,.45)}
+.dsc>*{min-width:0}
+.dsl{display:flex;flex-direction:column;gap:.55rem;align-items:flex-start}
+.dsi{width:3.4rem;height:3.4rem;border-radius:14px;background:var(--cobalt);display:grid;place-items:center;margin-bottom:.5rem}
+.dsi svg{width:1.8rem;height:1.8rem;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dsp{font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cobalt)}
+.dsc h3{font-size:1.6rem;letter-spacing:-.03em;line-height:1.18;text-wrap:balance}
+.dsl p{font-size:1.05rem;line-height:1.5;color:var(--body)}
+.dsc ul{display:flex;flex-direction:column}
+.dsc ul li{display:grid;grid-template-columns:1.6rem 1fr;gap:.85rem;align-items:center;padding:.85rem 0;border-top:1px solid var(--rule);font-size:1.1rem;line-height:1.4;color:var(--ink);font-weight:500}
+.dsc ul li:first-child{border-top:0;padding-top:.2rem}
+.dsc ul li:last-child{padding-bottom:0}
+.dsc ul li::before{content:"";width:1.6rem;height:1.6rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310a36b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M7.8 12.4l2.9 2.9 5.6-6.2'/%3E%3C/svg%3E") center/100% no-repeat}
+@media (min-width:861px){.ds h2 .hl{display:block}}
+@media (max-width:860px){
+  .ds{padding-block:2.5rem}
+  .ds h2{font-size:1.75rem}
+  .dssub{font-size:1.03rem}
+  .dstot{font-size:1.15rem;padding:.6rem 1.2rem}
+  .dsc{grid-template-columns:1fr;gap:1.3rem;padding:1.5rem 1.3rem}
+  .dsc h3{font-size:1.35rem}
+  .dsc ul li{font-size:1.03rem}
+  .dsc ul li:first-child{border-top:1px solid var(--rule);padding-top:.85rem}
+}
+
+/* v35: owner's-role band: headline, the three things left for the owner, the bridge into automation */
+.yb{max-width:760px;margin:0 auto;padding-block:3.75rem;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;align-items:center;gap:1.3rem;text-align:center}
+.band.navy .yb h2{font-size:2.6rem;line-height:1.1;letter-spacing:-.04em;color:var(--white)}
+.yb h2 span{display:block;color:#6ea6ff}
+.ybk{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9fb0d6;margin-top:.5rem}
+.ybl{width:100%;max-width:520px;background:#070f24;border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:.6rem 1.8rem;text-align:left}
+.ybl li{display:grid;grid-template-columns:1.7rem 1fr;gap:1rem;align-items:center;padding:1rem 0;font-size:1.2rem;line-height:1.4;color:var(--white);font-weight:500}
+.ybl li+li{border-top:1px solid rgba(255,255,255,.12)}
+.ybl li::before{content:"";width:1.7rem;height:1.7rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M7.8 12.4l2.9 2.9 5.6-6.2'/%3E%3C/svg%3E") center/100% no-repeat}
+.ybe{font-size:1.3rem;line-height:1.4;color:#e3eaf9;max-width:26em;text-wrap:balance;margin-top:.4rem}
+.ybe em{font-style:normal;font-weight:700;color:#34d399}
+@media (max-width:760px){.yb{padding-block:2.5rem}.band.navy .yb h2{font-size:1.8rem}.ybl{padding:.4rem 1.2rem}.ybl li{font-size:1.08rem}.ybe{font-size:1.12rem}}
+
+.ybl{max-width:580px}
+
+/* v36: automation in the same vertical stack as the deliverables (pale cards on white), AI CSM as the navy card; then the walkthrough video as its own navy section */
+.au .dsc{background:var(--pale);box-shadow:none;align-items:center}
+.au .dsc ul li{border-color:#c6d3f0}
+.au .dsc.csm2{background:linear-gradient(180deg,#081228,#0e1f4a)}
+.au .csm2 h3{color:var(--white)}
+.au .csm2 .dsp{color:#34d399}
+.au .csm2 .dsi{background:#34d399}
+.au .csm2 .dsi svg{stroke:#081228}
+.au .csm2 ul li{color:var(--white);border-color:rgba(255,255,255,.16)}
+.band.navy.mh .auv{max-width:900px;gap:1.3rem}
+.auvid{width:100%;aspect-ratio:16/9;border-radius:14px;background:#050b1c;border:1px solid rgba(255,255,255,.16);display:block}
+.aunote{font-size:.9rem;color:#9fb0d6;margin-top:-.5rem}
+.austats{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;width:100%;max-width:760px;margin-top:.8rem}
+.austats div{background:#070f24;border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:1.5rem 1.3rem;display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.austats .k{font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6ea6ff}
+.austats b{font-family:var(--display);font-weight:800;color:var(--white);font-size:3.4rem;letter-spacing:-.045em;line-height:1.05}
+.austats span:last-child{color:#dbe4f8;font-size:1.02rem;line-height:1.45}
+.auend{font-family:var(--display);font-weight:800;color:var(--white);font-size:1.8rem;letter-spacing:-.035em;line-height:1.2;max-width:20em;text-wrap:balance;margin-top:.6rem}
+.auend em{font-style:normal;color:#6ea6ff}
+@media (max-width:860px){.austats{grid-template-columns:1fr}.austats b{font-size:2.6rem}.auend{font-size:1.4rem}}
+
+/* v38: proof wall: nine real results, masonry, no captions */
+.wl{max-width:1120px;gap:1.8rem}
+.wl h2{max-width:none}
+@media (min-width:761px){.wl h2 .hl{display:block}}
+.wall2{columns:3 300px;column-gap:1.25rem;width:100%}
+.wall2 .wshot{display:block;width:100%;border:0;padding:12px;margin:0 0 1.25rem;background:var(--white);border-radius:14px;cursor:zoom-in;break-inside:avoid;box-shadow:0 2px 6px rgba(10,24,56,.1),0 24px 40px -24px rgba(10,24,56,.5);font:inherit}
+.wall2 .wshot img{display:block;width:100%;height:auto;border-radius:6px}
+.wall2 .wshot:hover{outline:2px solid var(--cobalt)}
+
+/* v40: timeline. Time on the left in big type, a rail with dots, what happens on the right; the rail ends in the $150,000+ destination. */
+.tl2{max-width:900px;margin:0 auto;padding-block:3.75rem;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;align-items:center;gap:2rem}
+.tl2 h2{font-size:2.4rem;line-height:1.12;text-align:center}
+.tlv{width:100%;display:flex;flex-direction:column}
+.tlv li{display:grid;grid-template-columns:11rem 2.4rem 1fr;gap:0 1.2rem;position:relative}
+.tlw{font-family:var(--display);font-weight:800;color:var(--cobalt);font-size:1.7rem;letter-spacing:-.035em;line-height:1.1;text-align:right;padding-top:1.35rem}
+.tld{position:relative;display:block}
+.tld::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#c6d3f0}
+.tlv li:first-child .tld::before{top:1.6rem}
+.tld::after{content:"";position:absolute;left:50%;top:1.45rem;width:1.3rem;height:1.3rem;margin-left:-.65rem;border-radius:50%;background:var(--white);border:4px solid var(--cobalt);box-sizing:border-box}
+.tlc{background:var(--pale);border-radius:16px;padding:1.4rem 1.6rem;margin-bottom:1.1rem;display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.tlc h3{font-size:1.4rem;letter-spacing:-.03em;line-height:1.2}
+.tlc p{font-size:1.08rem;line-height:1.55;color:var(--body)}
+.tlv li.end .tld::before{bottom:auto;height:2.1rem}
+.tlv li.end .tld::after{background:var(--cobalt);width:1.7rem;height:1.7rem;margin-left:-.85rem;top:1.9rem}
+.tlv li.end .tlw{padding-top:1.85rem;color:var(--ink)}
+.tlv li.end .tlc{background:linear-gradient(180deg,#081228,#0e1f4a);padding:1.8rem 1.8rem 2rem;margin-bottom:0;gap:.2rem}
+.tlv li.end .fig{font-family:var(--display);font-weight:800;color:var(--white);font-size:4rem;letter-spacing:-.045em;line-height:1}
+.tlv li.end strong{font-family:var(--display);font-weight:800;color:#6ea6ff;font-size:1.5rem;letter-spacing:-.03em;line-height:1.2}
+.tls{width:100%;border:1px solid var(--rule);border-radius:18px;padding:1.8rem 2rem;display:flex;flex-direction:column;align-items:center;gap:1.2rem;text-align:center}
+.tls h3{font-size:1.5rem;letter-spacing:-.03em}
+.tls ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem 1.8rem;max-width:44rem}
+.tls li{display:inline-flex;align-items:center;gap:.6rem;font-size:1.08rem;font-weight:500;color:var(--ink)}
+.tls li::before{content:"";width:1.45rem;height:1.45rem;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310a36b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M7.8 12.4l2.9 2.9 5.6-6.2'/%3E%3C/svg%3E") center/100% no-repeat}
+@media (max-width:760px){
+  .tl2{padding-block:2.5rem;gap:1.5rem}
+  .tl2 h2{font-size:1.75rem}
+  .tlv li{grid-template-columns:1.6rem 1fr;gap:0 .9rem}
+  .tlw{grid-column:2;grid-row:1;text-align:left;padding:0 0 .5rem;font-size:1.35rem}
+  .tld{grid-column:1;grid-row:1 / span 2}
+  .tlc{grid-column:2;grid-row:2;padding:1.2rem 1.2rem}
+  .tld::after{top:.1rem}
+  .tlv li:first-child .tld::before{top:.4rem}
+  .tlv li.end .tlw{padding-top:0}
+  .tlv li.end .tld::after{top:0}
+  .tlv li.end .tld::before{height:.4rem}
+  .tlv li.end .fig{font-size:2.9rem}
+  .tlv li.end strong{font-size:1.25rem}
+  .tls{padding:1.4rem 1.2rem}
+  .tls ul{flex-direction:column;align-items:flex-start;gap:.7rem}
+  .tls{align-items:flex-start;text-align:left}
+}
+
+/* v43: guarantee: the number, the promise, the remedy, the button */
+.gt{max-width:820px;margin:0 auto;padding-block:4.5rem;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;align-items:center;gap:1.4rem;text-align:center}
+.gtk{font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#6ea6ff}
+.band.navy .gt h2{font-size:2.3rem;line-height:1.15;letter-spacing:-.035em;color:var(--white);text-wrap:balance}
+.gt h2 .fig{display:block;font-size:7rem;letter-spacing:-.055em;line-height:.95;margin-bottom:.35rem}
+.gt h2 em{font-style:normal;color:#34d399}
+.gtr{font-size:1.4rem;line-height:1.4;color:#e3eaf9;background:rgba(255,255,255,.07);border-radius:12px;padding:.9rem 1.5rem;text-wrap:balance}
+.gtr strong{color:var(--white)}
+.gt .btn{margin-top:.5rem}
+@media (max-width:760px){.gt{padding-block:3rem}.gt h2 .fig{font-size:3.9rem}.band.navy .gt h2{font-size:1.6rem}.gtr{font-size:1.12rem;padding:.8rem 1rem}.gt .btn{width:100%;justify-content:space-between}}
+
+/* v45: FAQ and final CTA in the fixed-size system */
+.fq{max-width:820px;margin:0 auto;padding-block:3.75rem;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;align-items:center;gap:1.8rem}
+.fq h2{font-size:2.4rem;text-align:center}
+.fq .faq{max-width:none;border-top:0;display:flex;flex-direction:column;gap:.7rem}
+.fq .faq details{background:var(--white);border:0;border-radius:14px;padding:0 1.4rem;box-shadow:0 1px 2px rgba(10,24,56,.06),0 14px 28px -22px rgba(10,24,56,.4)}
+.fq .faq summary{font-size:1.15rem;padding:1.15rem 0}
+.fq .faq .ans{padding:0 0 1.3rem;font-size:1.05rem;line-height:1.6;color:var(--body)}
+.band.navy .fin h2{font-size:2.7rem;line-height:1.1;letter-spacing:-.04em}
+.fin h2 em{font-style:normal;color:#6ea6ff}
+.finsub{font-size:1.2rem;line-height:1.5;color:#e3eaf9;max-width:32em;text-wrap:balance}
+.fin .ybl{max-width:640px}
+.fin .ybl li{font-size:1.12rem}
+.finnote{font-size:.98rem;color:#aebde0}
+@media (max-width:760px){.fq{padding-block:2.5rem}.fq h2{font-size:1.75rem}.fq .faq summary{font-size:1.05rem}.band.navy .fin h2{font-size:1.8rem}.finsub{font-size:1.05rem}}
+
+a.video{cursor:pointer}
+a.video:hover .play{transform:scale(1.08)}
+.video .play{transition:transform .15s}
+
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1200px);max-height:92vh}
+dialog::backdrop{background:rgba(5,11,28,.85)}
+dialog img{display:block;max-width:100%;max-height:84vh;border-radius:8px;background:#fff;margin:0 auto}
+dialog form{display:flex;justify-content:flex-end;padding:0 0 .5rem}
+dialog button{background:var(--white);color:var(--ink);border:0;border-radius:6px;padding:.5rem .9rem;font:600 .9rem var(--text);cursor:pointer}
+
+@media (max-width:860px){
+  .deal,.case,.csm,.founders{grid-template-columns:1fr}
+  .stack>li{grid-template-columns:1fr}
+  .cmp .hd{display:none}
+  .cmp .r{grid-template-columns:1fr}
+  .cmp .k{background:var(--ink);color:var(--white);padding:.7rem 1rem}
+  .cmp .tagl{display:block;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.25rem;color:var(--muted)}
+  .cmp .a .tagl{color:var(--cobalt)}
+  .cmp .r.key .a .tagl{color:#cfe0ff}
+  .tl{grid-template-columns:1fr}
+  .tl li{padding:0 0 1.6rem 2.2rem}
+  .tl li::before{top:0;bottom:0;left:.55rem;right:auto;width:2px;height:auto}
+  .tl li.dest{margin:0}
+  .roles{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .proof,.flows{grid-template-columns:1fr}
+  .authority span{font-size:.78rem;line-height:1.3;display:block}
+  .final .btn,.hero .btn{width:100%}
+  header .btn{white-space:nowrap}
+  header img{height:30px}
+  .stats{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-<body class="min-h-screen bg-white text-slate-900">
-
-<!-- Top bar: logo left, trustpilot right -->
-<header class="px-4 sm:px-6 pt-4">
-  <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-    <img src="/logo.png" alt="Closing Clients System" class="h-14 md:h-16 w-auto" />
-    <a href="https://uk.trustpilot.com/review/closingclientsgroup.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm hover:opacity-80 transition">
-      <span class="font-semibold text-slate-700">Excellent</span>
-      <div class="flex gap-0.5">
-        <div class="h-5 w-5 bg-emerald-500 flex items-center justify-center"><svg class="h-3.5 w-3.5" fill="white" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div>
-        <div class="h-5 w-5 bg-emerald-500 flex items-center justify-center"><svg class="h-3.5 w-3.5" fill="white" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div>
-        <div class="h-5 w-5 bg-emerald-500 flex items-center justify-center"><svg class="h-3.5 w-3.5" fill="white" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div>
-        <div class="h-5 w-5 bg-emerald-500 flex items-center justify-center"><svg class="h-3.5 w-3.5" fill="white" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div>
-        <div class="h-5 w-5 bg-emerald-500 flex items-center justify-center"><svg class="h-3.5 w-3.5" fill="white" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div>
-      </div>
-      <span class="text-slate-700 font-semibold">4.9</span>
-      <span class="inline-flex items-center gap-1 font-semibold">
-        <svg class="h-4 w-4" fill="#10b981" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-        Trustpilot
-      </span>
-    </a>
-  </div>
+<body>
+<header class="top">
+  <div class="topin"><img src="/assets/logow.png" alt="Closing Clients System"></div>
 </header>
 
-<!-- Hero -->
-<section class="px-4 pt-2 pb-6">
-  <div class="max-w-5xl mx-auto text-center">
-    <h1 class="mt-0 text-2xl md:text-4xl font-bold tracking-tight leading-tight text-slate-900">
-      We'll Install Our AI-Powered Client Acquisition System Inside Your Agency And Guarantee It Signs
-      <span class="block text-blue-600 mt-1">10 New Clients In 180 Days Or You Don't Pay</span>
-    </h1>
-    <p class="mt-3 text-base md:text-lg text-slate-600 max-w-2xl mx-auto">
-      Set up and installed inside your business. AI does 80% of the work.
-    </p>
-    <!-- VSL -->
-    <div class="mt-4 relative rounded-xl overflow-hidden shadow-2xl mx-auto w-full" style="aspect-ratio: 16 / 9; max-height: 55vh; max-width: min(56rem, calc(55vh * 16 / 9));">
-      <iframe src="https://www.tella.tv/video/vid_cmplbmjpx00jq04jr0h8p03fq/embed?b=0&title=0&a=1&loop=0&t=0&muted=0&wt=0&o=1" title="Closing Clients System VSL" allow="autoplay; fullscreen" allowfullscreen class="absolute inset-0 w-full h-full"></iframe>
-    </div>
-    <!-- CTA -->
-    <a href="https://calendly.com/seanlongden/closing-clients-system-call" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 rounded-full bg-slate-900 px-8 py-4 text-sm md:text-base font-semibold text-white shadow-lg hover:bg-slate-800 transition">
-      Apply To Get The Closing Clients System Installed In My Business
-      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+<main>
+<!-- 01–02 HERO + INITIAL PROOF -->
+<section class="hero">
+  <div class="wrap center">
+    <h1><span class="grp"><span class="l">We’ll <em>Build and Automate</em> Your Agency</span> <span class="l">to Sell Acquisition Systems</span> <span class="l">to Mid-Market Clients.</span></span></h1>
+    <p class="promise">At Least <em>$150,000</em> in 180 Days. Guaranteed.</p>
+    <p class="sub">Sign clients worth <b>$50K+.</b> Get paid thousands upfront, every month and again when they bring their system in-house. <b>Make more money. Work less.</b></p>
+    <a class="btn light" href="https://calendly.com/seanlongden/closing-clients-system-call-email" target="_blank" rel="noopener">Apply for a Strategy Call</a>
+    <a class="social" href="https://uk.trustpilot.com/review/closingclientsgroup.com" target="_blank" rel="noopener">
+      <span class="faces"><img src="/assets/a1.jpg" alt=""><img src="/assets/a2.jpg" alt=""><img src="/assets/a3.jpg" alt=""><img src="/assets/a4.jpg" alt=""></span>
+      <span class="rate"><span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#00b67a"/><path fill="#fff" d="M12 17.3l6.2 3.7-1.6-7 5.4-4.8-7.2-.6L12 2 9.2 8.6 2 9.2l5.4 4.8-1.6 7z" transform="translate(2.4 2.6) scale(.8)"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#00b67a"/><path fill="#fff" d="M12 17.3l6.2 3.7-1.6-7 5.4-4.8-7.2-.6L12 2 9.2 8.6 2 9.2l5.4 4.8-1.6 7z" transform="translate(2.4 2.6) scale(.8)"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#00b67a"/><path fill="#fff" d="M12 17.3l6.2 3.7-1.6-7 5.4-4.8-7.2-.6L12 2 9.2 8.6 2 9.2l5.4 4.8-1.6 7z" transform="translate(2.4 2.6) scale(.8)"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#00b67a"/><path fill="#fff" d="M12 17.3l6.2 3.7-1.6-7 5.4-4.8-7.2-.6L12 2 9.2 8.6 2 9.2l5.4 4.8-1.6 7z" transform="translate(2.4 2.6) scale(.8)"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#00b67a"/><path fill="#fff" d="M12 17.3l6.2 3.7-1.6-7 5.4-4.8-7.2-.6L12 2 9.2 8.6 2 9.2l5.4 4.8-1.6 7z" transform="translate(2.4 2.6) scale(.8)"/></svg></span><span>Rated <b>4.8/5</b> on Trustpilot · 58 reviews</span></span>
     </a>
   </div>
 </section>
 
-<!-- Results -->
-<section class="bg-slate-50 px-4 py-16">
-  <div class="max-w-6xl mx-auto">
-    <div class="text-center mb-10">
-      <h2 class="text-2xl md:text-4xl font-bold">
-        <span class="text-blue-600">Real Results</span> From Real Clients
-      </h2>
-      <p class="mt-3 text-sm text-slate-600">Hear from agencies and consultants running this exact system.</p>
+<!-- 03 EXPLAIN THE OPPORTUNITY -->
+<section class="band pale">
+  <div class="w3">
+    <div class="w3card">
+      <h2>Why Sell <span class="hl">Acquisition Systems?</span></h2>
+      <p class="w3ans">Businesses Want to Bring Client Acquisition In-House.</p>
+      <ul class="w3why">
+        <li><span><b>They’ve tried to make it work in-house, and they’ve tried other vendors.</b> Neither has given them client acquisition they can rely on.</span></li>
+        <li><span><b>Now AI is making it easier to bring marketing in-house.</b> Whether it’s cold email, SEO, AEO or paid ads, more and more businesses are asking why they should depend on an agency indefinitely if they could own the system themselves.</span></li>
+        <li><span><b>Ownership matters more to them than ever.</b> So does having a proven system they can reliably run going forward.</span></li>
+        <li><span><b>What they need is someone who can build the system, run it and prove it makes them money,</b> then integrate it into their business.</span></li>
+      </ul>
     </div>
-    <!-- Video testimonials -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-      <div class="relative rounded-xl overflow-hidden shadow-lg bg-black" style="aspect-ratio: 16 / 9;">
-        <iframe src="https://player.vimeo.com/video/1200975552?badge=0&autopause=0&player_id=0&app_id=58479" title="Client testimonial — $400,000+/month" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" class="absolute inset-0 w-full h-full"></iframe>
-      </div>
-      <div class="relative rounded-xl overflow-hidden shadow-lg bg-black" style="aspect-ratio: 16 / 9;">
-        <iframe src="https://player.vimeo.com/video/1232459711?badge=0&autopause=0&player_id=0&app_id=58479" title="Joe Milnes Testimonial — 4 clients in 30 days" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" class="absolute inset-0 w-full h-full"></iframe>
-      </div>
-      <div class="relative rounded-xl overflow-hidden shadow-lg bg-black" style="aspect-ratio: 16 / 9;">
-        <iframe src="https://player.vimeo.com/video/913727305?badge=0&autopause=0&player_id=0&app_id=58479" title="Client testimonial — $100,000+/month" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" class="absolute inset-0 w-full h-full"></iframe>
-      </div>
-      <div class="relative rounded-xl overflow-hidden shadow-lg bg-black" style="aspect-ratio: 16 / 9;">
-        <iframe src="https://player.vimeo.com/video/1200973791?badge=0&autopause=0&player_id=0&app_id=58479" title="Client testimonial video" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" class="absolute inset-0 w-full h-full"></iframe>
-      </div>
-      <div class="relative rounded-xl overflow-hidden shadow-lg bg-black" style="aspect-ratio: 16 / 9;">
-        <iframe src="https://player.vimeo.com/video/1197674396?badge=0&autopause=0&player_id=0&app_id=58479" title="Client testimonial — $45,000/month" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" class="absolute inset-0 w-full h-full"></iframe>
-      </div>
-      <div class="relative rounded-xl overflow-hidden shadow-lg bg-black" style="aspect-ratio: 16 / 9;">
-        <iframe src="https://player.vimeo.com/video/1197325147?badge=0&autopause=0&player_id=0&app_id=58479" title="Client testimonial — $30,000/month" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" class="absolute inset-0 w-full h-full"></iframe>
-      </div>
+    <div class="w3opp">
+      <p class="t">That’s Your Opportunity.</p>
+      <p>Other agencies just offer to run cold email. You integrate into their business.</p>
+      <p><strong>Instead of being the agency they replace, become the agency they pay to make it happen.</strong></p>
     </div>
-    <!-- Mid CTA -->
-    <div class="text-center mb-10">
-      <a href="https://calendly.com/seanlongden/closing-clients-system-call" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-slate-900 px-8 py-4 text-sm md:text-base font-semibold text-white shadow-lg hover:bg-slate-800 transition">
-        Book A Call Now
-        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-      </a>
-    </div>
-    <!-- Screenshot masonry -->
-    <div class="columns-1 sm:columns-2 lg:columns-3 gap-4" style="column-fill: balance;">
-      <div class="mb-4 break-inside-avoid rounded-lg border border-slate-200 bg-white shadow-sm overflow-hidden"><img src="/screenshots/01.png" alt="Client win screenshot 1" width="1135" height="1150" loading="eager" decoding="async" class="w-full h-auto block" /></div>
-      <div class="mb-4 break-inside-avoid rounded-lg border border-slate-200 bg-white shadow-sm overflow-hidden"><img src="/screenshots/02.png" alt="Client win screenshot 2" width="702" height="182" loading="eager" decoding="async" class="w-full h-auto block" /></div>
-      <div class="mb-4 break-inside-avoid rounded-lg border border-slate-200 bg-white shadow-sm overflow-hidden"><img src="/screenshots/03.jpg" alt="Client win screenshot 3" width="828" height="945" loading="eager" decoding="async" class="w-full h-auto block" /></div>
-      <div class="mb-4 break-inside-avoid rounded-lg border border-slate-200 bg-white shadow-sm overflow-hidden"><img src="/screenshots/04.jpg" alt="Client win screenshot 4" width="1170" height="1090" loading="eager" decoding="async" class="w-full h-auto block" /></div>
-      <div class="mb-4 break-inside-avoid rounded-lg border border-slate-200 bg-white shadow-sm overflow-hidden"><img src="/screenshots/05.png" alt="Client win screenshot 5" width="1087" height="672" loading="eager" decoding="async" class="w-full h-auto block" /></div>
-      <div class="mb-4 break-inside-avoid rounded-lg border border-slate-200 bg-white shadow-sm overflow-hidden"><img src="/screenshots/06.jpg" alt="Client win screenshot 6" width="1170" height="757" loading="eager" decoding="async" class="w-full h-auto block" /></div>
-      <div class="mb-4 break-inside-avoid rounded-lg border border-slate-200 bg-white shadow-sm overflow-hidden"><img src="/screenshots/07.jpg" alt="Client win screenshot 7" width="1170" height="785" loading="eager" decoding="async" class="w-full h-auto block" /></div>
-      <div class="mb-4 break-inside-avoid rounded-lg border border-slate-200 bg-white shadow-sm overflow-hidden"><img src="/screenshots/08.png" alt="Client win screenshot 8" width="871" height="957" loading="eager" decoding="async" class="w-full h-auto block" /></div>
-      <div class="mb-4 break-inside-avoid rounded-lg border border-slate-200 bg-white shadow-sm overflow-hidden"><img src="/screenshots/10.jpg" alt="Client win screenshot 9" width="1170" height="483" loading="lazy" decoding="async" class="w-full h-auto block" /></div>
-      <div class="mb-4 break-inside-avoid rounded-lg border border-slate-200 bg-white shadow-sm overflow-hidden"><img src="/screenshots/11.png" alt="Client win screenshot 10" width="795" height="848" loading="lazy" decoding="async" class="w-full h-auto block" /></div>
-      <div class="mb-4 break-inside-avoid rounded-lg border border-slate-200 bg-white shadow-sm overflow-hidden"><img src="/screenshots/12.jpg" alt="Client win screenshot 11" width="818" height="508" loading="lazy" decoding="async" class="w-full h-auto block" /></div>
-      <div class="mb-4 break-inside-avoid rounded-lg border border-slate-200 bg-white shadow-sm overflow-hidden"><img src="/screenshots/13.png" alt="Client win screenshot 12" width="819" height="437" loading="lazy" decoding="async" class="w-full h-auto block" /></div>
-      <div class="mb-4 break-inside-avoid rounded-lg border border-slate-200 bg-white shadow-sm overflow-hidden"><img src="/screenshots/15.jpg" alt="Client win screenshot 13" width="1141" height="429" loading="lazy" decoding="async" class="w-full h-auto block" /></div>
-      <div class="mb-4 break-inside-avoid rounded-lg border border-slate-200 bg-white shadow-sm overflow-hidden"><img src="/screenshots/16.jpg" alt="Client win screenshot 14" width="832" height="987" loading="lazy" decoding="async" class="w-full h-auto block" /></div>
-      <div class="mb-4 break-inside-avoid rounded-lg border border-slate-200 bg-white shadow-sm overflow-hidden"><img src="/screenshots/18.jpg" alt="Client win screenshot 15" width="1170" height="918" loading="lazy" decoding="async" class="w-full h-auto block" /></div>
-      <div class="mb-4 break-inside-avoid rounded-lg border border-slate-200 bg-white shadow-sm overflow-hidden"><img src="/screenshots/20.png" alt="Client win screenshot 16" width="906" height="581" loading="lazy" decoding="async" class="w-full h-auto block" /></div>
-      <div class="mb-4 break-inside-avoid rounded-lg border border-slate-200 bg-white shadow-sm overflow-hidden"><img src="/screenshots/21.jpg" alt="Client win screenshot 17" width="1170" height="465" loading="lazy" decoding="async" class="w-full h-auto block" /></div>
-      <div class="mb-4 break-inside-avoid rounded-lg border border-slate-200 bg-white shadow-sm overflow-hidden"><img src="/screenshots/23.jpg" alt="Client win screenshot 18" width="1170" height="660" loading="lazy" decoding="async" class="w-full h-auto block" /></div>
-      <div class="mb-4 break-inside-avoid rounded-lg border border-slate-200 bg-white shadow-sm overflow-hidden"><img src="/screenshots/26.png" alt="Client win screenshot 19" width="1170" height="880" loading="lazy" decoding="async" class="w-full h-auto block" /></div>
-    </div>
-    <!-- Bottom CTA -->
-    <div class="text-center mt-12">
-      <a href="https://calendly.com/seanlongden/closing-clients-system-call" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-slate-900 px-8 py-4 text-sm md:text-base font-semibold text-white shadow-lg hover:bg-slate-800 transition">
-        Apply To Get The Closing Clients System Installed In My Business
-        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-      </a>
+    <div class="w3card">
+      <h3>Sell the System. <span class="hl">Get Paid Three Times.</span></h3>
+      <ol class="w3pay">
+        <li><span class="n">1</span><div><b>Build It</b><p>Get paid upfront to build their acquisition system.</p></div></li>
+        <li><span class="n">2</span><div><b>Run It</b><p>Get paid more each month to run it and prove it works.</p></div></li>
+        <li><span class="n">3</span><div><b>Integrate It</b><p>Get paid again when they’re ready to bring it in-house.</p></div></li>
+      </ol>
+      <p class="w3end">Get paid more for the skills you already have, and use AI to build a business that gives you more time to enjoy what you earn.</p>
     </div>
   </div>
 </section>
 
-<!-- FAQ -->
-<section class="px-4 py-16">
-  <div class="max-w-3xl mx-auto">
-    <div class="text-center mb-10">
-      <h2 class="text-2xl md:text-4xl font-bold">
-        Frequently Asked <span class="text-blue-600">Questions</span>
-      </h2>
-      <p class="mt-3 text-sm text-slate-600">Everything you need to know before applying.</p>
+<!-- 03 BELIEF TRANSFER: EXAMPLE DEAL -->
+<section class="band">
+  <div class="col">
+    <h2 class="ch">Here’s How One Client Could Be Worth <span class="hl">$50K+.</span></h2>
+    <p class="clead">Imagine being able to pitch this to a mid-market company:</p>
+    <div class="dpitch">
+      <span class="eyebrow">The Offer You Could Sell</span>
+      <p>“We’ll build and run your outbound acquisition system, prove it generates qualified sales opportunities and integrate it into your business when you’re ready to bring it in-house.”</p>
     </div>
-    <div class="w-full space-y-2">
-      <details class="border-b border-slate-200 py-4">
-        <summary class="flex justify-between items-center text-left text-base md:text-lg font-semibold text-slate-900">How much does it cost?<svg class="faq-chevron h-4 w-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary>
-        <div class="mt-3 text-slate-600 text-sm md:text-base"><p>CCS is a 4-figure investment and pricing depending on the payment plan chosen. (Comparable offers sell for $12k+)</p></div>
-      </details>
-      <details class="border-b border-slate-200 py-4">
-        <summary class="flex justify-between items-center text-left text-base md:text-lg font-semibold text-slate-900">What's included?<svg class="faq-chevron h-4 w-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary>
-        <div class="mt-3 text-slate-600 text-sm md:text-base"><p>The full system installed, all AI tools, weekly group calls, coaching; direct access to me and the Closing Clients System team of coaches. Our team member placement services and our community.</p></div>
-      </details>
-      <details class="border-b border-slate-200 py-4">
-        <summary class="flex justify-between items-center text-left text-base md:text-lg font-semibold text-slate-900">How does the guarantee actually work?<svg class="faq-chevron h-4 w-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary>
-        <div class="mt-3 text-slate-600 text-sm md:text-base"><p>We guarantee the system books you at least 50 sales calls in 180 days. To hit the 5 clients we promise, you need to close at least 10% of them. If we don't produce 50 calls in 180 days, we get another 90 days to fix it. If we still can't, you're eligible for a refund.</p></div>
-      </details>
-      <details class="border-b border-slate-200 py-4">
-        <summary class="flex justify-between items-center text-left text-base md:text-lg font-semibold text-slate-900">What if I already have a client acquisition system?<svg class="faq-chevron h-4 w-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary>
-        <div class="mt-3 text-slate-600 text-sm md:text-base"><p>You already know cold email works. The issue is what it costs you in time: writing copy, rebuilding lists when they stop converting, figuring out why the reply rate dropped this week, rewriting copy that's been fingerprinted. CCS isn't a rebuild. We install AI that does that work for you. Same output. Your time drops to ~4 hours a week. Anyone you hand it to can run it.</p></div>
-      </details>
-      <details class="border-b border-slate-200 py-4">
-        <summary class="flex justify-between items-center text-left text-base md:text-lg font-semibold text-slate-900">What if I don't have any client acquisition set up?<svg class="faq-chevron h-4 w-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary>
-        <div class="mt-3 text-slate-600 text-sm md:text-base"><p>The usual start is six months figuring out which inbox setup works, which sequencer to use, which copy gets replies, why your domains keep getting blocked. By the time you've figured it out, you ARE the system. We install the whole stack day one. Domains, inboxes, AI lead lists, AI copy, deliverability, pre-call sequences, SOPs. You don't learn cold email. ~4 hours a week. Hand it off whenever you want.</p></div>
-      </details>
-      <details class="border-b border-slate-200 py-4">
-        <summary class="flex justify-between items-center text-left text-base md:text-lg font-semibold text-slate-900">How much does it cost to run the system and tools, and is that included in the program?<svg class="faq-chevron h-4 w-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary>
-        <div class="mt-3 text-slate-600 text-sm md:text-base"><p>Not included. Depending on your current setup, it's $200 to $750 per month.</p></div>
-      </details>
-      <details class="border-b border-slate-200 py-4">
-        <summary class="flex justify-between items-center text-left text-base md:text-lg font-semibold text-slate-900">Do I actually own the system when it's done?<svg class="faq-chevron h-4 w-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary>
-        <div class="mt-3 text-slate-600 text-sm md:text-base"><p>Yes. Domains, inboxes, SOPs, prompts, configurations, your approved offer, scripts the entire system.</p></div>
-      </details>
-      <details class="border-b border-slate-200 py-4">
-        <summary class="flex justify-between items-center text-left text-base md:text-lg font-semibold text-slate-900">Is this done-for-you, coaching, or something else?<svg class="faq-chevron h-4 w-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary>
-        <div class="mt-3 text-slate-600 text-sm md:text-base">
-          <p>All three.</p>
-          <p class="mt-3">Done-for-you: Infrastructure, deliverability, lead scraping, list building, email copy, a/b tests, variants, automations, reporting</p>
-          <p class="mt-3">Done-with-you: Cold traffic offer, AI deliverable, Group calls, Offer upsells.</p>
-          <p class="mt-3">Do-it-yourself: The remaining parts of our system based on our templates, SOPs and trainings.</p>
-        </div>
-      </details>
-      <details class="border-b border-slate-200 py-4">
-        <summary class="flex justify-between items-center text-left text-base md:text-lg font-semibold text-slate-900">Is 4 hours a week real? What does the install period look like before it gets there?<svg class="faq-chevron h-4 w-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary>
-        <div class="mt-3 text-slate-600 text-sm md:text-base"><p>Yes. The install is 10 to 25 hours total across 2 to 4 weeks depending on where you're starting from. After that, 4 hours a week steady state.</p></div>
-      </details>
-      <details class="border-b border-slate-200 py-4">
-        <summary class="flex justify-between items-center text-left text-base md:text-lg font-semibold text-slate-900">Can you actually place team members for me like an inbox manager or GTM expert?<svg class="faq-chevron h-4 w-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary>
-        <div class="mt-3 text-slate-600 text-sm md:text-base"><p>Yes. We have a placement service for setters, inbox managers and go-to-market experts.</p></div>
-      </details>
+    <div class="dcard">
+      <span class="eyebrow">Example Deal Structure</span>
+      <ol class="drows">
+        <li><span class="n">1</span><div><b>Build the System</b><small>Paid upfront</small></div><span class="amt">$7,500</span></li>
+        <li><span class="n">2</span><div><b>Run the System</b><small>$3,500/month × 10 months</small></div><span class="amt">$35,000</span></li>
+        <li><span class="n">3</span><div><b>Integrate the System</b><small>On paid integration</small></div><span class="amt">$10,000</span></li>
+      </ol>
+      <div class="dtotal">
+        <span class="fig">$52,500</span>
+        <span class="lbl">Potential Total Value From One Client Relationship.</span>
+        <span class="note">Illustrative engagement using ten months of management and a subsequent paid integration. Not an achieved client result or an asserted average.</span>
+      </div>
+    </div>
+    <p class="cend">You’re not just charging more for the service. You’re getting paid to build it, paid to run it and paid again to give the client what they ultimately want.</p>
+  </div>
+</section>
+
+<!-- 04 AUTHORITY: CALLUM -->
+<section class="band navy mh">
+  <div class="col">
+    <h2 class="mhh"><span class="l">How Callum Went From Losing Money</span> <span class="l">on Pay Per Call to <em>$60,000</em></span> <span class="l"><em>in Upfront Fees</em> in Just 60 Days.</span></h2>
+    <p class="mhs">After nearly three years selling pay per call, Callum was experiencing refunds that wiped out entire months of revenue. We helped him change who he sold to and how he structured his deals.</p>
+    <div class="video mhv vim"><iframe src="https://player.vimeo.com/video/1245987036?h=b082e6532c&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" title="How Callum collected $60,000 in upfront fees in 60 days" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" allowfullscreen loading="lazy"></iframe></div>
+    <a class="btn light" href="https://calendly.com/seanlongden/closing-clients-system-call-email" target="_blank" rel="noopener">Apply for a Strategy Call</a>
+  </div>
+</section>
+
+<!-- 05 BUILD DESIRE -->
+<section class="band">
+  <div class="pwrap mm">
+    <h2>Make More Money With Fewer Clients. <span class="hl">And Have More Time to Enjoy It.</span></h2>
+    <p class="mmsub">Imagine signing just two clients and having a bigger month without filling your calendar with more client work.</p>
+    <ul class="prows">
+      <li><div class="ptxt"><span class="chip in">Cash Collected</span><p class="pclaim">Joe collected <em>£21,635</em> in a single day.</p><p class="pnote">Two client payments of £12,600 and £8,160 landed the same day.</p></div><button class="pshot" type="button" data-full="/assets/joe.jpg"><img src="/assets/joe.jpg" alt="Joe Milnes' message: cheeky £21k day on Wednesday, with a transactions screen showing +£21,635.36"></button></li>
+      <li><div class="ptxt"><span class="chip in">Cash Collected</span><p class="pclaim">Matt closed another system for <em>$10,700</em>.</p></div><button class="pshot" type="button" data-full="/assets/matt.jpg"><img src="/assets/matt.jpg" alt="Matt Lucero's message: closed another system, with gross volume of $10,700.00"></button></li>
+    </ul>
+    <p class="mmend">When each client is worth considerably more, you can stop chasing volume and start choosing who you work with. <strong>More cash upfront. More recurring revenue. More room for profit,</strong> without having to build a bigger team just to keep up.</p>
+  </div>
+</section>
+<section class="band pale">
+  <div class="pwrap">
+    <h2>Here’s What Agency Owners Are Already <span class="hl">Signing and Collecting.</span></h2>
+    <p class="legend"><span><i class="chip in" style="font-style:normal">Upfront Fee</i> payment received</span><span><i class="chip sig" style="font-style:normal">Deal signed</i> agreed value, not cash collected</span></p>
+    <ul class="prows">
+      <li><div class="ptxt"><span class="chip sig">Deal signed</span><p class="pclaim">Ben agreed an outbound system deal worth <em>about $20K</em> plus revenue share.</p></div><button class="pshot" type="button" data-full="/assets/ben.jpg"><img src="/assets/ben.jpg" alt="Ben's message about an outbound system deal"></button></li>
+      <li><div class="ptxt"><span class="chip in">Upfront Fee</span><p class="pclaim">Martin collected <em>$16K</em> from one client in one month.</p></div><button class="pshot" type="button" data-full="/assets/martin.jpg"><img src="/assets/martin.jpg" alt="Martin's message: collected $16K from one client last month"></button></li>
+      <li><div class="ptxt"><span class="chip sig">Deal signed</span><p class="pclaim">Jack closed <em>$16.8K</em> in 24 hours.</p><p class="pnote">Closed deal value, not cash collected.</p></div><button class="pshot" type="button" data-full="/assets/jack.jpg"><img src="/assets/jack.jpg" alt="Jack's message: $16.8k closed in 24 hours"></button></li>
+      <li><div class="ptxt"><span class="chip in">Upfront Fee</span><p class="pclaim">Ryan received <em>$8,125</em> from cold email.</p></div><button class="pshot" type="button" data-full="/assets/ryan.jpg"><img src="/assets/ryan.jpg" alt="Ryan's payment notification for $8,125"></button></li>
+      <li><div class="ptxt"><span class="chip sig">Deal signed</span><p class="pclaim">Vlad closed <em>$7K</em>, then signed a three-month contract at <em>$3.5K/month</em>.</p><p class="pnote">Reported separately.</p></div><button class="pshot" type="button" data-full="/assets/vlad.jpg"><img src="/assets/vlad.jpg" alt="Vlad's message: deal closed at $7k and a contract at $3.5k/month for three months"></button></li>
+      <li><div class="ptxt"><span class="chip in">Upfront Fee</span><p class="pclaim">Eric received <em>$7,500</em> from a client.</p></div><button class="pshot" type="button" data-full="/assets/eric.jpg"><img src="/assets/eric.jpg" alt="Eric's payment notification for US$7,500"></button></li>
+    </ul>
+  </div>
+</section>
+<!-- 06 COMMODITIZED SERVICE VS SYSTEM (replaces lifestyle passage + comparison table) -->
+<section class="band navy mh">
+  <div class="lf2">
+    <h2>Stop Selling a Commoditized Service. <span>Start Selling a System.</span></h2>
+    <div class="lf2cards">
+      <div class="lf2c no">
+        <h3>Selling a Commoditized Service</h3>
+        <ul>
+          <li>You look like every other agency, so buyers compare you on price.</li>
+          <li>You do the upfront work for free just to win the deal.</li>
+          <li>When the client brings acquisition in-house, your retainer ends.</li>
+          <li>More clients means more campaigns and more work for your team.</li>
+          <li>Your evenings and weekends go on catching up on client work.</li>
+        </ul>
+      </div>
+      <div class="lf2c yes">
+        <h3>Selling a System</h3>
+        <ul>
+          <li>You sell a revenue-generating asset your client can eventually own.</li>
+          <li>You get paid thousands upfront while you prove it works.</li>
+          <li><span>When they bring it in-house, you get paid again. <small>$10K example integration fee.</small></span></li>
+          <li>Your delivery is automated, so you earn more without taking on more work.</li>
+          <li>You close your laptop at the end of the day.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="lf2end">And rather than spending the next year figuring out how to build that business, <em>we’ll build and automate it for you.</em></p>
+  </div>
+</section>
+
+<!-- 07 HOW WE SET YOU UP -->
+<section class="band pale">
+  <div class="ds">
+    <h2>How We’ll Set You Up to Sell <span class="hl">Acquisition Systems.</span></h2>
+    <p class="dssub">Instead of spending months figuring it out, we’ll build and launch your new business model for you, whilst you keep serving the clients paying you today.</p>
+    <p class="dstot"><b>6</b> Parts. <b>31</b> Things Built and Automated for You.</p>
+    <ol class="dslist">
+      <li class="dsc"><div class="dsl"><span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span><span class="dsp">Part 1 of 6</span><h3>Your New Target Markets</h3><p>Know exactly who to sell to instead of wasting months testing different markets.</p></div><ul><li>We identify the mid-market industries that are commercially attractive.</li><li>We determine which companies can justify paying you higher fees.</li><li>We define your ideal customer and decision-maker profiles.</li><li>We match those markets to your existing skills and experience.</li></ul></li>
+      <li class="dsc"><div class="dsl"><span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></span><span class="dsp">Part 2 of 6</span><h3>Your High-Value Acquisition System Offer</h3><p>Have an offer ready to sell that differentiates you from other agencies.</p></div><ul><li>We build your acquisition system proposition.</li><li>We write your new positioning.</li><li>We define the scope of what you’re selling.</li><li>We show you how to demonstrate that it works.</li><li>We position eventual ownership as a reason to buy.</li></ul></li>
+      <li class="dsc"><div class="dsl"><span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v11"/><path d="M14.8 9.4c0-1.1-1.2-1.9-2.8-1.9s-2.8.8-2.8 2 1.100 1.800 2.800 2.100 2.800.9 2.800 2.100-1.200 2-2.800 2-2.800-.800-2.800-1.900"/></svg></span><span class="dsp">Part 3 of 6</span><h3>Your High-Ticket Deal Structure</h3><p>Get paid upfront, monthly and again when your client brings the system in-house.</p></div><ul><li>We set your upfront build fee.</li><li>We set your monthly management fees.</li><li>We set your system integration fee.</li><li>We map out your payment milestones.</li><li>We write your commercial terms and buyer risk reversal.</li></ul></li>
+      <li class="dsc"><div class="dsl"><span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="dsp">Part 4 of 6</span><h3>Your Entire Sales Process</h3><p>Walk into sales calls knowing what to say, what to pitch and how to justify the investment.</p></div><ul><li>We write your sales script.</li><li>We structure your sales calls.</li><li>We build your commercial pitch.</li><li>We create your proposal.</li><li>We show you how to present your pricing and deal structure.</li></ul></li>
+      <li class="dsc"><div class="dsl"><span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.500 7.500l8.500 6 8.500-6"/></svg></span><span class="dsp">Part 5 of 6</span><h3>Your Client Acquisition Campaigns</h3><p>We’ll build and automate the campaigns that put your new offer in front of mid-market buyers.</p></div><ul><li>We automate your prospect research.</li><li>We automate your targeted list building.</li><li>We automate your cold email writing.</li><li>We automate your follow-up sequences.</li><li>We build and configure your campaigns.</li><li>We automate your campaign launch and management.</li><li>We automate outreach and follow-up with interested prospects.</li></ul></li>
+      <li class="dsc"><div class="dsl"><span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.200V16c0 1.500 2.700 3 6 3s6-1.500 6-3v-4.800"/><path d="M22 9v5"/></svg></span><span class="dsp">Part 6 of 6</span><h3>Your One-to-One Sales Training</h3><p>Become confident selling bigger deals without months of trial and error.</p></div><ul><li>We train you to sell acquisition systems.</li><li>We train you to present higher fees.</li><li>We coach you through price and ownership objections.</li><li>We review your actual sales calls.</li><li>We give you feedback to improve your pitch and conversion.</li></ul></li>
+    </ol>
+  </div>
+</section>
+<section class="band navy mh">
+  <div class="yb">
+    <h2>We’ll Build the Business. <span>You Focus on Closing the Deals.</span></h2>
+    <p class="ybk">All that’s left for you:</p>
+    <ul class="ybl">
+      <li>You approve the direction, outreach and spend.</li>
+      <li>You take the sales calls.</li>
+      <li>You close the deals.</li>
+    </ul>
+    <p class="ybe">And when those clients sign, <em>we’ll automate the work involved in delivering for them.</em></p>
+  </div>
+</section>
+
+<!-- 08 WHAT WE AUTOMATE -->
+<section class="band">
+  <div class="ds au">
+    <h2>What We’ll <span class="hl">Automate for You.</span></h2>
+    <p class="dssub">We’ll build and deploy the automation across your own client acquisition, fulfilment and client management.</p>
+    <p class="dstot"><b>5</b> Workflows. <b>26</b> Tasks Automated.</p>
+    <ol class="dslist">
+      <li class="dsc"><div class="dsl"><span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></span><span class="dsp">Workflow 1 of 5</span><h3>Prospecting &amp; List Building</h3></div><ul><li>Company research</li><li>List scraping</li><li>List building</li><li>List cleaning and validation</li><li>Prospect qualification against targeting criteria</li></ul></li>
+      <li class="dsc"><div class="dsl"><span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4l3.500 3.500L8.500 19z"/><path d="M14 6.500l3.500 3.500"/></svg></span><span class="dsp">Workflow 2 of 5</span><h3>Cold Email Copywriting</h3></div><ul><li>Cold email writing</li><li>Email personalisation</li><li>Follow-up sequence creation</li></ul></li>
+      <li class="dsc"><div class="dsl"><span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.500 2 5 5.500 5 9l-2 3H9l-2-3c0-3.500 1.500-7 5-9z"/><circle cx="12" cy="10" r="1.800"/><path d="M9.500 15l-1.500 5 4-2 4 2-1.500-5"/></svg></span><span class="dsp">Workflow 3 of 5</span><h3>Campaign Build &amp; Launch</h3></div><ul><li>Inbox setup</li><li>Campaign building</li><li>Campaign settings and configuration</li><li>Campaign launching following approval</li></ul></li>
+      <li class="dsc"><div class="dsl"><span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 1116 0"/><path d="M12 16l4-5"/><path d="M4 16h16"/></svg></span><span class="dsp">Workflow 4 of 5</span><h3>Campaign &amp; Deliverability Management</h3></div><ul><li>Campaign performance monitoring</li><li>Ongoing campaign management</li><li>Deliverability monitoring</li><li>Deliverability management</li><li>Identifying issues requiring your attention</li></ul></li>
+      <li class="dsc"><div class="dsl"><span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15" rx="2"/><path d="M3.500 10h17M8 3v4M16 3v4"/><path d="M8.500 15l2.300 2.300 4.700-4.800"/></svg></span><span class="dsp">Workflow 5 of 5</span><h3>Inbox Management &amp; Appointment Setting</h3></div><ul><li>Reading and categorising replies</li><li>Qualifying interested prospects</li><li>Drafting responses</li><li>Identifying available calendar times</li><li>Authorised sending and meeting booking</li></ul></li>
+      <li class="dsc csm2"><div class="dsl"><span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="8" width="15" height="11" rx="3"/><path d="M12 8V4.500"/><circle cx="12" cy="3.500" r="1"/><circle cx="9.200" cy="13" r="1.200"/><circle cx="14.800" cy="13" r="1.200"/><path d="M9.500 16.500h5"/></svg></span><span class="dsp">Plus</span><h3>We’ll Even Deploy Your Own AI Client Success Manager.</h3></div><ul><li>Monitoring client campaign performance</li><li>Preparing client updates</li><li>Generating weekly client reports</li><li>Identifying accounts that require attention</li></ul></li>
+    </ol>
+  </div>
+</section>
+<section class="band navy mh">
+  <div class="col auv">
+    <h2 class="mhh">Here’s What That <em>Actually Looks Like.</em></h2>
+    <video class="auvid" controls preload="metadata" playsinline poster="/assets/autoposter.jpg" src="/assets/automation.mp4"></video>
+    <p class="auend">Imagine How Much More Money You Could Make <em>With That Time Back.</em></p>
+    <a class="btn light" href="https://calendly.com/seanlongden/closing-clients-system-call-email" target="_blank" rel="noopener">Apply for a Strategy Call</a>
+  </div>
+</section>
+
+<!-- 09 PROOF WALL -->
+<section class="band pale">
+  <div class="pwrap wl">
+    <h2>See What Agency Owners Are <span class="hl">Signing and Collecting.</span></h2>
+    <div class="wall2"><button class="wshot shot" type="button"><img src="/assets/x_billy104k.jpg" alt="Billy's stats showing $104,859.94 gross revenue for the month" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_joe70k.jpg" alt="Joe Milnes: closed two deals in two days, one at £70K plus 10% rev share and one at £8200 set-up and £8200 per month" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_martin45k.jpg" alt="Martin: highest MRR month to date, around 45K" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_matt100k.jpg" alt="Matt: closed a deal resulting in $100k in billings, and a second client at $5k upfront plus 10% of revenue" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_ken50k.jpg" alt="Ken Causey: just over 50k in cash collected in the past six weeks" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_billy21k.jpg" alt="Billy: $21,850 gross revenue in the last 7 days" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_jackson20k.jpg" alt="Jackson: 4 new clients signed this week, $20K cash collected" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_niyyah80k.jpg" alt="Niyyah Edge: roughly £80,000 in revenue in 11 months with 40+ B2B clients" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_billypest20k.jpg" alt="Billy: we signed a pest control company for 20k today" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_konrad20k.jpg" alt="Konrad: close to hitting $20K a month at 18" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_matt15k.jpg" alt="Matt: a $15,000 wire received" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_kristian19k.jpg" alt="Kristian: had a record month in January with 19k in revenue" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_danny17k.jpg" alt="Danny Buckley: second recruitment client signed, deal worth £17,500" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_ben16k.jpg" alt="Ben: closed a new client and just hit $16k MRR" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_justin15k.jpg" alt="Justin Kim: two deals for 2500 a month for 6 months, a $15000 deal, plus 10% commission" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_caiden12k.jpg" alt="Caiden: cash collected 12.5k in new deals these past 3 days" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_jesse5k.jpg" alt="Jesse: 5k setup package sold, $5,000 payment succeeded" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_jay12k.jpg" alt="Jay Beckham: closed a $12k paid in full 90 day pilot" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_martin8k.jpg" alt="Martin: $8,100 closed today" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_tom8k.jpg" alt="Tom Bristow: got paid for a new 8k a month client" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_oliver6k.jpg" alt="Oliver Ingemann: client paid $6.8K invoice today" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_roney6k.jpg" alt="Roney: signed a web dev client for £6K and a retainer client at £4K upfront and £1.5K a month" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_milosh.jpg" alt="Milosh: closed a VC firm on 10% rev share plus 5k a month retainer" loading="lazy"></button></div>
+  </div>
+</section>
+
+<!-- 10 TIMELINE -->
+<section class="band">
+  <div class="tl2">
+    <h2>Here’s What Happens <span class="hl">After You Join.</span></h2>
+    <ol class="tlv">
+      <li><span class="tlw">Day 1</span><span class="tld" aria-hidden="true"></span><div class="tlc"><h3>Your New Business Model</h3><p>On your onboarding call, we’ll assess your experience and give you your target markets, offer, deal structure and sales process.</p></div></li>
+      <li><span class="tlw">Days 1–7</span><span class="tld" aria-hidden="true"></span><div class="tlc"><h3>We Build Your Agency</h3><p>We’ll put your new commercial model in place, build your campaigns and set up your acquisition infrastructure.</p></div></li>
+      <li><span class="tlw">Launch</span><span class="tld" aria-hidden="true"></span><div class="tlc"><h3>We Automate Your Agency &amp; Launch Your Campaigns</h3><p>We implement your automation. Your approved campaigns launch and start putting your offer in front of mid-market companies.</p></div></li>
+      <li><span class="tlw">First Client</span><span class="tld" aria-hidden="true"></span><div class="tlc"><h3>You Get Paid. We Implement.</h3><p>Collect your upfront fee. We’ll build and implement your first client’s acquisition system for you.</p></div></li>
+      <li class="end"><span class="tlw">By Day 180</span><span class="tld" aria-hidden="true"></span><div class="tlc"><span class="fig">$150,000+</span><strong>In New Business. Guaranteed.</strong></div></li>
+    </ol>
+    <div class="tls">
+      <h3>We’re With You Throughout the Entire 180 Days.</h3>
+      <ul><li>Automated campaign management</li><li>One-to-one sales training</li><li>Sales call reviews</li><li>Three live calls every week</li><li>Private Slack support</li></ul>
     </div>
   </div>
 </section>
 
-<footer class="px-4 py-8 text-center text-xs text-slate-500">
-  © 2026 Closing Clients System. All rights reserved.
-</footer>
+<!-- 11 GUARANTEE -->
+<section class="band navy mh">
+  <div class="gt">
+    <p class="gtk">The Closing Clients System Guarantee</p>
+    <h2><span class="fig">$150,000+</span> In New Business in 180 Days. <em>Guaranteed.</em></h2>
+    <p class="gtr">If you don’t hit it, <strong>we keep working with you for free until you do.</strong></p>
+    <a class="btn light" href="https://calendly.com/seanlongden/closing-clients-system-call-email" target="_blank" rel="noopener">Apply for a Strategy Call</a>
+  </div>
+</section>
+
+<!-- 13 FAQ -->
+<section class="band pale">
+  <div class="fq">
+    <h2>Frequently Asked <span class="hl">Questions.</span></h2>
+    <div class="faq" style="text-align:left">
+      <details><summary>Do I need to own an agency already?</summary><div class="ans"><p>CCS is designed for existing agency owners and experienced marketing or lead-gen operators who want to build an agency selling acquisition systems. We’ll assess your experience and fit on the strategy call.</p></div></details>
+      <details><summary>Can I do this whilst still running my existing agency?</summary><div class="ans"><p>Yes. We build your new offer, commercial infrastructure and campaigns for you, so you can keep serving the clients paying you today whilst we help you open up a new source of revenue.</p></div></details>
+      <details><summary>What if I already have campaigns and AI tools?</summary><div class="ans"><p>We’re not just giving you another way to send cold emails. We give you the markets, offer, deal structure and sales process to sell acquisition systems to mid-market companies, then build and automate your new campaigns inside your agency.</p></div></details>
+      <details><summary>Do you actually build and automate everything for me?</summary><div class="ans"><p>We build your commercial assets and outbound campaigns, and automate the work of running them. You approve the direction, outreach and spend, take the sales calls and close the deals.</p></div></details>
+      <details><summary>How quickly can I get started?</summary><div class="ans"><p>On Day 1, we assess your experience and give you your target markets, offer, deal structure and sales process. We put your commercial model, campaigns and acquisition infrastructure in place during the first seven days. Campaigns launch once the setup is ready and you approve them.</p></div></details>
+      <details><summary>What happens when I sign my first client?</summary><div class="ans"><p>You get paid. We build and implement your first client’s acquisition system for you, so you can start delivering with the automated infrastructure we deploy into your agency.</p></div></details>
+      <details><summary>What support do I receive throughout the 180 days?</summary><div class="ans"><p>Your campaigns are built and automated for you, and you get one-to-one sales training, sales call reviews, three live calls every week and private Slack support.</p></div></details>
+      <details><summary>Does $50K+ mean that’s what I charge upfront?</summary><div class="ans"><p>No. The opportunity is to earn more from the entire client relationship: an upfront build fee, monthly management fees and another fee when the client is ready to bring the system in-house. The $50K+ example shows the potential value across those stages, rather than a single upfront price.</p></div></details>
+      <details><summary>What if my client wants to bring their acquisition system in-house?</summary><div class="ans"><p>That’s part of the commercial model. You build it, run it and prove it works. When they’re ready, you can charge an additional integration fee to bring the system into their business.</p></div></details>
+      <details><summary>Does the automation cover SEO, AEO or paid ads?</summary><div class="ans"><p>The automation shown here covers cold-email acquisition, fulfilment and client management. On the strategy call, we’ll assess how it fits your skills and current business.</p></div></details>
+      
+      <details><summary>How does the $150K+ guarantee work?</summary><div class="ans"><p>We guarantee you at least $150,000 in new business within 180 days. If you don’t hit it, we keep working with you for free until you do. We’ll walk you through exactly how it works on your strategy call.</p></div></details>
+      <details><summary>How much does CCS cost?</summary><div class="ans"><p>We’ll cover the scope and investment for your agency on the strategy call.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 14 FINAL CTA -->
+<section class="band navy mh">
+  <div class="gt fin">
+    <h2>Find Out What a <em>$50K+ Client</em> Could Look Like for You.</h2>
+    <p class="finsub">On your strategy call, we’ll look at your experience and what you could be selling to mid-market companies.</p>
+    <ul class="ybl">
+      <li>Which companies you could target.</li>
+      <li>What you could sell, what you could charge and how you could structure your deals.</li>
+      <li>How we’d build your acquisition campaigns and automate the work.</li>
+    </ul>
+    <a class="btn light" href="https://calendly.com/seanlongden/closing-clients-system-call-email" target="_blank" rel="noopener">Apply for a Strategy Call</a>
+    <p class="finnote">Answer the short application. If there’s a fit, you can pick a time.</p>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">© 2026 Closing Clients System. All rights reserved.</div></footer>
+
+<dialog id="lb" aria-label="Original screenshot"><form method="dialog"><button>Close</button></form><img id="lbimg" alt=""></dialog>
+<script>
+(function(){
+  var lb=document.getElementById('lb'),im=document.getElementById('lbimg');
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.shot');
+    if(b){var i=b.querySelector('img');im.src=b.dataset.full||i.src;im.alt=i.alt;lb.showModal();return;}
+    if(e.target===lb)lb.close();
+  });
+})();
+</script>
 
 </body>
 </html>
