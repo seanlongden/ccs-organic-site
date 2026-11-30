@@ -937,6 +937,71 @@ a.video:hover .play{transform:scale(1.08)}
 .mbr{display:none}
 @media (max-width:640px){.mbr{display:inline}.hero .promise{font-size:1.12rem;padding:.6em .7em;text-wrap:initial}}
 
+/* v55: six video testimonials above the screenshot wall */
+.vtgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem 1.25rem;width:100%;margin-bottom:1.2rem}
+.vtgrid li{display:flex;flex-direction:column;gap:.55rem;min-width:0}
+.vt{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#050b1c;box-shadow:0 2px 6px rgba(10,24,56,.14),0 24px 40px -24px rgba(10,24,56,.6)}
+.vt img{width:100%;height:100%;object-fit:cover;display:block}
+.vt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vt .play{position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;background:var(--white);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .15s}
+.vt .play::after{content:"";border-left:17px solid var(--cobalt);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.vt:hover .play{transform:scale(1.08)}
+.vtd{position:absolute;right:8px;bottom:8px;background:rgba(5,11,28,.85);color:#fff;font-size:.74rem;font-weight:600;padding:.2rem .45rem;border-radius:5px;font-variant-numeric:tabular-nums}
+.vtgrid h3{font-size:1.12rem;line-height:1.25;letter-spacing:-.02em;margin-top:.3rem;text-wrap:balance}
+.vtgrid p{font-size:.95rem;color:var(--body)}
+@media (max-width:900px){.vtgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.vtgrid{grid-template-columns:1fr;gap:1.5rem}.vtgrid li{text-align:center}}
+
+/* v56: keep the thumbnails clear; play mark and length sit in the line beneath */
+.vt{cursor:pointer;transition:transform .15s}
+.vt:hover{transform:translateY(-2px)}
+.vtgrid p{display:flex;align-items:center;gap:.5rem;font-variant-numeric:tabular-nums}
+.vtp{width:1.35rem;height:1.35rem;border-radius:50%;background:var(--cobalt);display:inline-grid;place-items:center;flex:none}
+.vtp::after{content:"";border-left:7px solid #fff;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;margin-left:2px}
+.wl h2 .hl{display:block}
+@media (max-width:600px){.vtgrid p{justify-content:center}}
+
+/* v57: video testimonials as rows: video left, claim + quote right (mirror of the screenshot rows) */
+.vrows{width:100%;display:flex;flex-direction:column;margin-bottom:2.2rem}
+.vrows li{display:grid;grid-template-columns:6fr 5fr;gap:3rem;align-items:center;padding:2.2rem 0;border-top:1px solid #c6d3f0}
+.vrows li:last-child{border-bottom:1px solid #c6d3f0}
+.vrows li>*{min-width:0}
+.vtx{display:flex;flex-direction:column;gap:.9rem;text-align:left}
+.vrows .pclaim{font-size:1.6rem}
+.vrows blockquote{margin:0;padding-left:1rem;border-left:3px solid var(--cobalt);font-size:1.12rem;line-height:1.5;color:var(--ink);font-style:italic}
+.vwho{display:flex;align-items:center;gap:.5rem;font-size:.98rem;color:var(--body);font-variant-numeric:tabular-nums}
+@media (max-width:760px){.vrows li{grid-template-columns:1fr;gap:1.1rem;padding:1.7rem 0}.vrows .pclaim{font-size:1.3rem}.vrows blockquote{font-size:1.03rem}}
+
+/* v60: schedule-a-call form */
+#ap{max-width:min(94vw,560px);width:100%;max-height:92vh;overflow:auto;border-radius:20px;background:var(--white);color:var(--body);box-shadow:0 40px 80px -30px rgba(5,11,28,.7)}
+#ap::backdrop{background:rgba(5,11,28,.78)}
+.apbox{padding:1.2rem 1.5rem 1.8rem;display:flex;flex-direction:column;gap:1.4rem}
+.aphead{display:grid;grid-template-columns:2.2rem 1fr 2.2rem;align-items:center;gap:.8rem}
+.apback,.apx{width:2.2rem;height:2.2rem;border-radius:50%;border:0;background:var(--pale);color:var(--ink);font:600 1.1rem var(--text);cursor:pointer;padding:0}
+.apx{grid-column:3}.apback[hidden]{display:block!important;visibility:hidden}
+.apbar{height:6px;border-radius:3px;background:var(--pale);overflow:hidden}
+.apbar i{display:block;height:100%;width:0;background:var(--cobalt);border-radius:3px;transition:width .25s}
+#apbody{display:flex;flex-direction:column;gap:1rem}
+#apbody h2{font-size:1.5rem;line-height:1.2;letter-spacing:-.03em;text-align:left;text-wrap:balance}
+.aph{font-size:1.02rem;line-height:1.5;color:var(--body)}
+.apopts{display:flex;flex-direction:column;gap:.6rem}
+.apo{text-align:left;font:600 1.05rem var(--text);color:var(--ink);background:var(--white);border:1.5px solid var(--rule);border-radius:12px;padding:.95rem 1.1rem;cursor:pointer;transition:border-color .12s,background .12s}
+.apo:hover,.apo.on{border-color:var(--cobalt);background:var(--pale)}
+#apf{display:flex;flex-direction:column;gap:.45rem}
+#apf label{font-size:.9rem;font-weight:600;color:var(--ink);margin-top:.5rem}
+#apf input{font:500 1.05rem var(--text);color:var(--ink);border:1.5px solid var(--rule);border-radius:10px;padding:.8rem .9rem;background:var(--white);width:100%}
+#apf input:focus{outline:0;border-color:var(--cobalt);box-shadow:0 0 0 3px rgba(29,78,216,.18)}
+.aperr{color:#b3261e;font-size:.95rem;font-weight:600}
+#ap .apgo{margin-top:.9rem;width:100%;justify-content:center;position:relative;padding:.9rem 3.2rem;border:0;cursor:pointer;font-family:var(--text)}
+#ap .apgo::after{position:absolute;right:.6rem;top:50%;transform:translateY(-50%)}
+.apcal{width:100%;height:640px;border:0;border-radius:12px}
+@media (max-width:600px){.apbox{padding:1rem 1.1rem 1.5rem}#apbody h2{font-size:1.3rem}}
+
+#apt{display:flex;flex-direction:column;gap:.45rem}
+#apt textarea{font:500 1.05rem/1.45 var(--text);color:var(--ink);border:1.5px solid var(--rule);border-radius:10px;padding:.8rem .9rem;background:var(--white);width:100%;resize:vertical}
+#apt textarea:focus{outline:0;border-color:var(--cobalt);box-shadow:0 0 0 3px rgba(29,78,216,.18)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
 dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1200px);max-height:92vh}
 dialog::backdrop{background:rgba(5,11,28,.85)}
 dialog img{display:block;max-width:100%;max-height:84vh;border-radius:8px;background:#fff;margin:0 auto}
@@ -971,6 +1036,8 @@ dialog button{background:var(--white);color:var(--ink);border:0;border-radius:6p
 </style>
 </head>
 <body>
+<script>window.CCS_FORM={embed:true};</script>
+
 <header class="top">
   <div class="topin"><img src="/assets/logow.png" alt="Closing Clients System"></div>
 </header>
@@ -982,7 +1049,7 @@ dialog button{background:var(--white);color:var(--ink);border:0;border-radius:6p
     <h1><span class="grp"><span class="l">We’ll <em>Build and Automate</em> Your Agency</span> <span class="l">to Sell Acquisition Systems</span> <span class="l">to Mid-Market Clients.</span></span></h1>
     <p class="promise">At Least <em>$150,000</em> in New Business <br class="mbr">in 180 Days. Guaranteed.</p>
     <p class="sub">Sign clients worth <b>$50K+.</b> Get paid thousands upfront, every month and again when they bring their system in‑house. <b>Make more money. Work less.</b></p>
-    <a class="btn light" href="https://calendly.com/seanlongden/closing-clients-system-call-email" target="_blank" rel="noopener">Apply for a Strategy Call</a>
+    <a class="btn light" href="https://calendly.com/seanlongden/closing-clients-system-call" target="_blank" rel="noopener" data-apply>Schedule a Call</a>
     <a class="social" href="https://uk.trustpilot.com/review/closingclientsgroup.com" target="_blank" rel="noopener">
       <span class="faces"><img src="/assets/a1.jpg" alt=""><img src="/assets/a2.jpg" alt=""><img src="/assets/a3.jpg" alt=""><img src="/assets/a4.jpg" alt=""></span>
       <span class="rate"><span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#00b67a"/><path fill="#fff" d="M12 17.3l6.2 3.7-1.6-7 5.4-4.8-7.2-.6L12 2 9.2 8.6 2 9.2l5.4 4.8-1.6 7z" transform="translate(2.4 2.6) scale(.8)"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#00b67a"/><path fill="#fff" d="M12 17.3l6.2 3.7-1.6-7 5.4-4.8-7.2-.6L12 2 9.2 8.6 2 9.2l5.4 4.8-1.6 7z" transform="translate(2.4 2.6) scale(.8)"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#00b67a"/><path fill="#fff" d="M12 17.3l6.2 3.7-1.6-7 5.4-4.8-7.2-.6L12 2 9.2 8.6 2 9.2l5.4 4.8-1.6 7z" transform="translate(2.4 2.6) scale(.8)"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#00b67a"/><path fill="#fff" d="M12 17.3l6.2 3.7-1.6-7 5.4-4.8-7.2-.6L12 2 9.2 8.6 2 9.2l5.4 4.8-1.6 7z" transform="translate(2.4 2.6) scale(.8)"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#00b67a"/><path fill="#fff" d="M12 17.3l6.2 3.7-1.6-7 5.4-4.8-7.2-.6L12 2 9.2 8.6 2 9.2l5.4 4.8-1.6 7z" transform="translate(2.4 2.6) scale(.8)"/></svg></span><span>Rated <b>4.8/5</b> on Trustpilot · 58 reviews</span></span>
@@ -1052,7 +1119,7 @@ dialog button{background:var(--white);color:var(--ink);border:0;border-radius:6p
     <h2 class="mhh"><span class="l">How Callum Went From Losing Money</span> <span class="l">on Pay Per Call to <em>$60,000</em></span> <span class="l"><em>in Upfront Fees</em> in Just 60 Days.</span></h2>
     <p class="mhs">After nearly three years selling pay per call, Callum was experiencing refunds that wiped out entire months of revenue. We helped him change who he sold to and how he structured his deals.</p>
     <div class="video mhv vim"><iframe src="https://player.vimeo.com/video/1245987036?h=b082e6532c&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" title="How Callum collected $60,000 in upfront fees in 60 days" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" allowfullscreen loading="lazy"></iframe></div>
-    <a class="btn light" href="https://calendly.com/seanlongden/closing-clients-system-call-email" target="_blank" rel="noopener">Apply for a Strategy Call</a>
+    <a class="btn light" href="https://calendly.com/seanlongden/closing-clients-system-call" target="_blank" rel="noopener" data-apply>Schedule a Call</a>
   </div>
 </section>
 
@@ -1070,7 +1137,7 @@ dialog button{background:var(--white);color:var(--ink);border:0;border-radius:6p
 </section>
 <section class="band pale">
   <div class="pwrap">
-    <h2>Here’s What Agency Owners Are Already <span class="hl">Signing and Collecting.</span></h2>
+    <h2>Bigger Upfront Fees. Bigger Deals. <span class="hl">Here’s the Proof.</span></h2>
     <p class="legend"><span><i class="chip in" style="font-style:normal">Upfront Fee</i> payment received</span><span><i class="chip sig" style="font-style:normal">Deal signed</i> agreed value, not cash collected</span></p>
     <ul class="prows">
       <li><div class="ptxt"><span class="chip sig">Deal signed</span><p class="pclaim">Ben agreed an outbound system deal worth <em>about $20K</em> plus revenue share.</p></div><button class="pshot" type="button" data-full="/assets/ben.jpg"><img src="/assets/ben.jpg" alt="Ben's message about an outbound system deal"></button></li>
@@ -1162,14 +1229,22 @@ dialog button{background:var(--white);color:var(--ink);border:0;border-radius:6p
     <h2 class="mhh">Here’s What That <em>Actually Looks Like.</em></h2>
     <video class="auvid" controls preload="metadata" playsinline poster="/assets/autoposter.jpg" src="/assets/automation.mp4"></video>
     <p class="auend">Imagine How Much More Money You Could Make <em>With All of That Automated.</em></p>
-    <a class="btn light" href="https://calendly.com/seanlongden/closing-clients-system-call-email" target="_blank" rel="noopener">Apply for a Strategy Call</a>
+    <a class="btn light" href="https://calendly.com/seanlongden/closing-clients-system-call" target="_blank" rel="noopener" data-apply>Schedule a Call</a>
   </div>
 </section>
 
-<!-- 09 PROOF WALL -->
+<!-- 09 PROOF: VIDEOS + WALL -->
 <section class="band pale">
   <div class="pwrap wl">
-    <h2>See What Agency Owners Are <span class="hl">Signing and Collecting.</span></h2>
+    <h2>Agency Owners Signing Bigger Deals. <span class="hl">In Their Own Words.</span></h2>
+    <ul class="vrows">
+      <li><a class="vt" href="https://vimeo.com/1200973791" target="_blank" rel="noopener" data-vimeo="1200973791" aria-label="Watch Kristian’s video"><img src="/assets/vt_kristian.jpg" alt="" loading="lazy"></a><div class="vtx"><p class="pclaim">Kristian went from <em>$15K to nearly $50K a month</em> in two months, without hiring.</p><blockquote>“We haven’t even hired employees, so we just got better systems.”</blockquote><p class="vwho"><span class="vtp" aria-hidden="true"></span>1:48 · Kristian, Leads4You</p></div></li>
+      <li><a class="vt" href="https://vimeo.com/1197674396" target="_blank" rel="noopener" data-vimeo="1197674396" aria-label="Watch Martin’s video"><img src="/assets/vt_martin.jpg" alt="" loading="lazy"></a><div class="vtx"><p class="pclaim">Martin has signed <em>50+ clients</em> and collected <em>over $500K</em>.</p><blockquote>“I probably skipped a year or two of trial and error.”</blockquote><p class="vwho"><span class="vtp" aria-hidden="true"></span>2:33 · Martin, Limeberry</p></div></li>
+      <li><a class="vt" href="https://vimeo.com/1222089009" target="_blank" rel="noopener" data-vimeo="1222089009" aria-label="Watch Christian’s video"><img src="/assets/vt_christian.jpg" alt="" loading="lazy"></a><div class="vtx"><p class="pclaim">Christian took client accounts from £1–2K a month to <em>£5–10K</em>.</p><blockquote>“We were often undercharging and overworking.”</blockquote><p class="vwho"><span class="vtp" aria-hidden="true"></span>1:32 · Christian, Lynn Lead Generation</p></div></li>
+      <li><a class="vt" href="https://vimeo.com/1197325147" target="_blank" rel="noopener" data-vimeo="1197325147" aria-label="Watch Konrad’s video"><img src="/assets/vt_konrad.jpg" alt="" loading="lazy"></a><div class="vtx"><p class="pclaim">Konrad added <em>dozens of new clients</em> without the manual fulfilment.</p><blockquote>“[Fulfilment] was unscalable, manual, and took way too much time.”</blockquote><p class="vwho"><span class="vtp" aria-hidden="true"></span>3:50 · Konrad, Elevate AI</p></div></li>
+      <li><a class="vt" href="https://vimeo.com/913727305" target="_blank" rel="noopener" data-vimeo="913727305" aria-label="Watch Matt Lucero’s video"><img src="/assets/vt_mattlucero.jpg" alt="" loading="lazy"></a><div class="vtx"><p class="pclaim">Matt grew his revenue by <em>70% in two months</em>.</p><p class="vwho"><span class="vtp" aria-hidden="true"></span>1:50 · Matt Lucero, Anevo</p></div></li>
+      <li><a class="vt" href="https://vimeo.com/1222094636" target="_blank" rel="noopener" data-vimeo="1222094636" aria-label="Watch Edem’s video"><img src="/assets/vt_edem.jpg" alt="" loading="lazy"></a><div class="vtx"><p class="pclaim">Edem generated 3,500 sales opportunities and <em>$2M in revenue</em> for one client in six months.</p><blockquote>“The system works. It’s very effective.”</blockquote><p class="vwho"><span class="vtp" aria-hidden="true"></span>2:14 · Edem</p></div></li>
+    </ul>
     <div class="wall2"><button class="wshot shot" type="button"><img src="/assets/x_billy104k.jpg" alt="Billy's stats showing $104,859.94 gross revenue for the month" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_joe70k.jpg" alt="Joe Milnes: closed two deals in two days, one at £70K plus 10% rev share and one at £8200 set-up and £8200 per month" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_kevina.jpg" alt="Kevin Alsterda: we just pulled off our biggest month ever, next up a $500k month" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_martin45k.jpg" alt="Martin: highest MRR month to date, around 45K" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_matt100k.jpg" alt="Matt: closed a deal resulting in $100k in billings, and a second client at $5k upfront plus 10% of revenue" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_ken50k.jpg" alt="Ken Causey: just over 50k in cash collected in the past six weeks" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_kristian4.jpg" alt="Kristian: signed 4 clients today, 100% close rate" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_vlad2.jpg" alt="Vlad Mihu: 2 clients at €2,900 and €3,600 a month for 3 months, rising to €4.5k and €5.5k a month for 12 months" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_jackson20k.jpg" alt="Jackson: 4 new clients signed this week, $20K cash collected" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_niyyah80k.jpg" alt="Niyyah Edge: roughly £80,000 in revenue in 11 months with 40+ B2B clients" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_james8.jpg" alt="James Alberts: solid week, 8 new clients" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_konrad20k.jpg" alt="Konrad: close to hitting $20K a month at 18" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_matt15k.jpg" alt="Matt: a $15,000 wire received" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_willem.jpg" alt="Willem: client closed on a rev share deal plus a $5.5k set up fee" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_veeti4.jpg" alt="Veeti Kämäri: 4 clients, first month" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_kristian19k.jpg" alt="Kristian: had a record month in January with 19k in revenue" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_danny17k.jpg" alt="Danny Buckley: second recruitment client signed, deal worth £17,500" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_ben16k.jpg" alt="Ben: closed a new client and just hit $16k MRR" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_matas.jpg" alt="Matas: all of last week was crazy, signed 4 to 5 new clients" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_justin15k.jpg" alt="Justin Kim: two deals for 2500 a month for 6 months, a $15000 deal, plus 10% commission" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_mj5k.jpg" alt="MJ: 2 new clients signed, £5k per month total" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_caiden12k.jpg" alt="Caiden: cash collected 12.5k in new deals these past 3 days" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_lidush.jpg" alt="Lidush: closed 4 new deals in the past 3 weeks" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_jesse5k.jpg" alt="Jesse: 5k setup package sold, $5,000 payment succeeded" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_jay12k.jpg" alt="Jay Beckham: closed a $12k paid in full 90 day pilot" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_martin8k.jpg" alt="Martin: $8,100 closed today" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_rogin3.jpg" alt="Rogin: signed 2 clients last week and 1 yesterday as well" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_justinw.jpg" alt="Justin Wood: moved away from pay per meeting and got two clients on a $3500 a month retainer" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_tom8k.jpg" alt="Tom Bristow: got paid for a new 8k a month client" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_oliver6k.jpg" alt="Oliver Ingemann: client paid $6.8K invoice today" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_brennon.jpg" alt="Brennon: closed 3 new clients today" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_roney6k.jpg" alt="Roney: signed a web dev client for £6K and a retainer client at £4K upfront and £1.5K a month" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_chrisb.jpg" alt="Christopher B: closed a 5k engagement fee plus 20% of mandate retainer, and a 1k a month tech fee plus 10% success fee" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_milosh.jpg" alt="Milosh: closed a VC firm on 10% rev share plus 5k a month retainer" loading="lazy"></button></div>
   </div>
 </section>
@@ -1198,7 +1273,7 @@ dialog button{background:var(--white);color:var(--ink);border:0;border-radius:6p
     <p class="gtk">The Closing Clients System Guarantee</p>
     <h2><span class="fig">$150,000+</span> In New Business in 180 Days. <em>Guaranteed.</em></h2>
     <p class="gtr">If you don’t hit it, <strong>we keep working with you for free until you do.</strong></p>
-    <a class="btn light" href="https://calendly.com/seanlongden/closing-clients-system-call-email" target="_blank" rel="noopener">Apply for a Strategy Call</a>
+    <a class="btn light" href="https://calendly.com/seanlongden/closing-clients-system-call" target="_blank" rel="noopener" data-apply>Schedule a Call</a>
   </div>
 </section>
 
@@ -1207,7 +1282,7 @@ dialog button{background:var(--white);color:var(--ink);border:0;border-radius:6p
   <div class="fq">
     <h2>Frequently Asked <span class="hl">Questions.</span></h2>
     <div class="faq" style="text-align:left">
-      <details><summary>Do I need to own an agency already?</summary><div class="ans"><p>CCS is designed for existing agency owners and experienced marketing or lead-gen operators who want to build an agency selling acquisition systems. We’ll assess your experience and fit on the strategy call.</p></div></details>
+      <details><summary>Do I need to own an agency already?</summary><div class="ans"><p>CCS is designed for existing agency owners and experienced marketing or lead-gen operators who want to build an agency selling acquisition systems. We’ll assess your experience and fit on the call.</p></div></details>
       <details><summary>Can I do this whilst still running my existing agency?</summary><div class="ans"><p>Yes. We build your new offer, commercial infrastructure and campaigns for you, so you can keep serving the clients paying you today whilst we help you open up a new source of revenue.</p></div></details>
       <details><summary>What if I already have campaigns and AI tools?</summary><div class="ans"><p>We’re not just giving you another way to send cold emails. We give you the markets, offer, deal structure and sales process to sell acquisition systems to mid-market clients, then build and automate your new campaigns inside your agency.</p></div></details>
       <details><summary>Do you actually build and automate everything for me?</summary><div class="ans"><p>We build your commercial assets and outbound campaigns, and automate the work of running them. You approve the direction, outreach and spend, take the sales calls and close the deals.</p></div></details>
@@ -1216,10 +1291,10 @@ dialog button{background:var(--white);color:var(--ink);border:0;border-radius:6p
       <details><summary>What support do I receive throughout the 180 days?</summary><div class="ans"><p>Your campaigns are built and automated for you, and you get one-to-one sales training, sales call reviews, three live calls every week and private Slack support.</p></div></details>
       <details><summary>Does $50K+ mean that’s what I charge upfront?</summary><div class="ans"><p>No. The opportunity is to earn more from the entire client relationship: an upfront build fee, monthly management fees and another fee when the client is ready to bring the system in-house. The $50K+ example shows the potential value across those stages, rather than a single upfront price.</p></div></details>
       <details><summary>What if my client wants to bring their acquisition system in-house?</summary><div class="ans"><p>That’s part of the commercial model. You build it, run it and prove it works. When they’re ready, you can charge an additional integration fee to bring the system into their business.</p></div></details>
-      <details><summary>Does the automation cover SEO, AEO or paid ads?</summary><div class="ans"><p>The automation shown here covers cold-email acquisition, fulfilment and client management. On the strategy call, we’ll assess how it fits your skills and current business.</p></div></details>
+      <details><summary>Does the automation cover SEO, AEO or paid ads?</summary><div class="ans"><p>The automation shown here covers cold-email acquisition, fulfilment and client management. On the call, we’ll assess how it fits your skills and current business.</p></div></details>
       
-      <details><summary>How does the $150K+ guarantee work?</summary><div class="ans"><p>We guarantee you at least $150,000 in new business within 180 days. If you don’t hit it, we keep working with you for free until you do. We’ll walk you through exactly how it works on your strategy call.</p></div></details>
-      <details><summary>How much does CCS cost?</summary><div class="ans"><p>We’ll cover the scope and investment for your agency on the strategy call.</p></div></details>
+      <details><summary>How does the $150K+ guarantee work?</summary><div class="ans"><p>We guarantee you at least $150,000 in new business within 180 days. If you don’t hit it, we keep working with you for free until you do. We’ll walk you through exactly how it works on your call.</p></div></details>
+      <details><summary>How much does CCS cost?</summary><div class="ans"><p>Packages range from $3,000 to $12,000, depending on what’s included, and payment plans are available. We’ll recommend the right one for you on the call.</p></div></details>
     </div>
   </div>
 </section>
@@ -1228,20 +1303,87 @@ dialog button{background:var(--white);color:var(--ink);border:0;border-radius:6p
 <section class="band navy mh">
   <div class="gt fin">
     <h2>Find Out What a <em>$50K+ Client</em> Could Look Like for You.</h2>
-    <p class="finsub">On your strategy call, we’ll look at your experience and what you could be selling to mid-market clients.</p>
+    <p class="finsub">On your call, we’ll look at your experience and what you could be selling to mid-market clients.</p>
     <ul class="ybl">
       <li>Which companies you could target.</li>
       <li>What you could sell, what you could charge and how you could structure your deals.</li>
       <li>How we’d build your acquisition campaigns and automate the work.</li>
     </ul>
-    <a class="btn light" href="https://calendly.com/seanlongden/closing-clients-system-call-email" target="_blank" rel="noopener">Apply for a Strategy Call</a>
-    <p class="finnote">Answer the short application. If there’s a fit, you can pick a time.</p>
+    <a class="btn light" href="https://calendly.com/seanlongden/closing-clients-system-call" target="_blank" rel="noopener" data-apply>Schedule a Call</a>
   </div>
 </section>
 </main>
 
 <footer class="band"><div class="wrap">© 2026 Closing Clients System. All rights reserved.</div></footer>
 
+<dialog id="ap" aria-labelledby="apq">
+  <div class="apbox">
+    <div class="aphead"><button type="button" class="apback" id="apback" aria-label="Back">←</button><div class="apbar"><i id="apfill"></i></div><button type="button" class="apx" id="apx" aria-label="Close">×</button></div>
+    <div id="apbody"></div>
+  </div>
+</dialog>
+<script>
+(function(){
+  var CFG=window.CCS_FORM||{};                 /* live site sets {save:{url,key}, embed:true}; the preview sets neither */
+  var CAL='https://calendly.com/seanlongden/closing-clients-system-call', CCG='https://closingclientsgroup.com';
+  var NOFUNDS='I don’t have the funds right now';
+  var Q=[
+   {k:'role',q:'Which best describes you?',o:['I run an agency','I work in sales or marketing and want to build my own','I’m a freelancer or consultant','Something else']},
+   {k:'service',q:'What does your agency do?',h:'Briefly describe your service and who you sell it to.',t:'e.g. Cold email lead gen for B2B SaaS companies',when:function(){return A.role==='I run an agency'}},
+   {k:'income',q:'What’s your current monthly income?',h:'From your business or your job. A rough figure is fine.',o:['Under $3K','$3K – $10K','$10K – $30K','$30K+']},
+   {k:'fund',q:'The Closing Clients System ranges from $3,000 to $12,000 depending on the package. How would you fund it?',h:'We’ve worked with 1,500+ agencies. Your answer doesn’t change the price we quote you.',o:['I have the full amount available to invest now','I have part of it and would need a payment plan for the rest',NOFUNDS]}
+  ];
+  var d=document.getElementById('ap'),body=document.getElementById('apbody'),fill=document.getElementById('apfill'),back=document.getElementById('apback');
+  var A={},step=0;
+  function S(){return Q.filter(function(q){return !q.when||q.when()})}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function fit(){return A.fund!==NOFUNDS}
+  function render(){
+    var s=S(); fill.style.width=Math.round((step+1)/(s.length+1)*100)+'%'; back.hidden=step===0||step>s.length;
+    if(step<s.length){var q=s[step],h='<h2 id="apq">'+esc(q.q)+'</h2>'+(q.h?'<p class="aph">'+esc(q.h)+'</p>':'');
+      if(q.o) body.innerHTML=h+'<div class="apopts">'+q.o.map(function(o,i){return '<button type="button" class="apo'+(A[q.k]===o?' on':'')+'" data-i="'+i+'">'+esc(o)+'</button>'}).join('')+'</div>';
+      else { body.innerHTML=h+'<form id="apt" novalidate><label class="sr-only" for="ap-'+q.k+'">'+esc(q.q)+'</label><textarea id="ap-'+q.k+'" rows="3" maxlength="300" placeholder="'+esc(q.t)+'">'+esc(A[q.k]||'')+'</textarea><p class="aperr" id="aperr" hidden></p><button class="btn apgo" type="submit">Continue</button></form>'; setTimeout(function(){var x=body.querySelector('textarea');x&&x.focus()},30) }
+    }else if(step===s.length){
+      body.innerHTML='<h2 id="apq">Last step. Where should we send your confirmation?</h2><form id="apf" novalidate>'+
+       '<label for="ap-name">Full name</label><input id="ap-name" autocomplete="name" value="'+esc(A.name||'')+'">'+
+       '<label for="ap-email">Email</label><input id="ap-email" type="email" autocomplete="email" inputmode="email" value="'+esc(A.email||'')+'">'+
+       '<label for="ap-site">Website or LinkedIn</label><input id="ap-site" inputmode="url" placeholder="youragency.com or linkedin.com/in/you" value="'+esc(A.site||'')+'">'+
+       '<p class="aperr" id="aperr" hidden></p><button class="btn apgo" type="submit">See Available Times</button></form>';
+    }
+  }
+  function done(){
+    fill.style.width='100%'; back.hidden=true;
+    if(fit()){
+      var u=CAL+'?hide_gdpr_banner=1&name='+encodeURIComponent(A.name)+'&email='+encodeURIComponent(A.email);
+      body.innerHTML='<h2 id="apq">You’re a Fit. Pick a Time.</h2><p class="aph">Choose a time that works for you and we’ll walk you through the system and pricing.</p>'+
+        (CFG.embed?'<iframe class="apcal" title="Schedule a call" src="'+u+'&hide_event_type_details=1&embed_type=Inline&embed_domain='+encodeURIComponent(location.hostname)+'"></iframe>'
+                  :'<a class="btn apgo" href="'+u+'" target="_blank" rel="noopener">Choose a Time</a>');
+    }else{
+      body.innerHTML='<h2 id="apq">The System Isn’t the Right Fit Right Now.</h2><p class="aph">Based on your answers, the Closing Clients System isn’t the right move for you today, but there’s a faster way in.</p><a class="btn apgo" href="'+CCG+'" target="_blank" rel="noopener">Join for $97/month</a>';
+    }
+  }
+  function save(){
+    if(!CFG.save)return Promise.resolve();
+    var summary=A.role+(A.service?' — '+A.service:'')+' | Income: '+A.income;
+    return fetch(CFG.save.url+'/rest/v1/applications',{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.save.key,Authorization:'Bearer '+CFG.save.key,Prefer:'return=minimal'},
+      body:JSON.stringify({earns_over_3k:A.income!=='Under $3K',client_count:summary.slice(0,200),invested_before:false,investment_band:A.fund,agency_website:A.site.slice(0,300),full_name:A.name.slice(0,120),email:A.email.slice(0,255),qualified:fit()})}).catch(function(){});
+  }
+  body.addEventListener('click',function(e){var b=e.target.closest('.apo');if(!b)return;var q=S()[step];A[q.k]=q.o[+b.dataset.i];if(q.k==='role'&&A.role!=='I run an agency')delete A.service;step++;render()});
+  body.addEventListener('submit',function(e){e.preventDefault();var er=document.getElementById('aperr');
+    if(e.target.id==='apt'){var q=S()[step],v=body.querySelector('textarea').value.trim();if(v.length<3){er.textContent='Add a few words about what you do.';er.hidden=false;return}A[q.k]=v;step++;render();return}
+    var n=document.getElementById('ap-name').value.trim(),m=document.getElementById('ap-email').value.trim(),s=document.getElementById('ap-site').value.trim(),msg='';
+    if(n.length<2)msg='Enter your name.';else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m))msg='Enter an email address you can be reached at.';else if(!/\.[a-z]{2,}/i.test(s))msg='Enter a website or LinkedIn link, e.g. youragency.com';
+    if(msg){er.textContent=msg;er.hidden=false;return}
+    A.name=n;A.email=m;A.site=s;step=S().length+1;var g=body.querySelector('.apgo');g.disabled=true;g.textContent='One moment…';save().then(done)});
+  body.addEventListener('input',function(){var er=document.getElementById('aperr');if(er)er.hidden=true});
+  back.addEventListener('click',function(){if(step>0){step--;render()}});
+  document.getElementById('apx').addEventListener('click',function(){d.close()});
+  d.addEventListener('click',function(e){if(e.target===d)d.close()});
+  document.addEventListener('click',function(e){var v=e.target.closest('a.vt[data-vimeo]');if(!v||!CFG.embed)return;e.preventDefault();
+    v.innerHTML='<iframe src="https://player.vimeo.com/video/'+v.dataset.vimeo+'?autoplay=1&badge=0&autopause=0" title="Client video testimonial" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';v.removeAttribute('href');v.style.cursor='default'});
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-apply]');if(!a)return;e.preventDefault();if(step>S().length){step=0;A={}}render();d.showModal()});
+})();
+</script>
 <dialog id="lb" aria-label="Original screenshot"><form method="dialog"><button>Close</button></form><img id="lbimg" alt=""></dialog>
 <script>
 (function(){
