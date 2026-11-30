@@ -1036,7 +1036,7 @@ dialog button{background:var(--white);color:var(--ink);border:0;border-radius:6p
 </style>
 </head>
 <body>
-<script>window.CCS_FORM={embed:true};</script>
+<script>window.CCS_FORM={embed:true,save:"/api/apply"};</script>
 
 <header class="top">
   <div class="topin"><img src="/assets/logow.png" alt="Closing Clients System"></div>
@@ -1348,7 +1348,7 @@ dialog button{background:var(--white);color:var(--ink);border:0;border-radius:6p
        '<label for="ap-name">Full name</label><input id="ap-name" autocomplete="name" value="'+esc(A.name||'')+'">'+
        '<label for="ap-email">Email</label><input id="ap-email" type="email" autocomplete="email" inputmode="email" value="'+esc(A.email||'')+'">'+
        '<label for="ap-site">Website or LinkedIn</label><input id="ap-site" inputmode="url" placeholder="youragency.com or linkedin.com/in/you" value="'+esc(A.site||'')+'">'+
-       '<p class="aperr" id="aperr" hidden></p><button class="btn apgo" type="submit">See Available Times</button></form>';
+       '<div class="sr-only" aria-hidden="true"><label for="ap-hp">Leave blank</label><input id="ap-hp" tabindex="-1" autocomplete="off"></div>'+'<p class="aperr" id="aperr" hidden></p><button class="btn apgo" type="submit">See Available Times</button></form>';
     }
   }
   function done(){
@@ -1364,17 +1364,17 @@ dialog button{background:var(--white);color:var(--ink);border:0;border-radius:6p
   }
   function save(){
     if(!CFG.save)return Promise.resolve();
-    var summary=A.role+(A.service?' — '+A.service:'')+' | Income: '+A.income;
-    return fetch(CFG.save.url+'/rest/v1/applications',{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.save.key,Authorization:'Bearer '+CFG.save.key,Prefer:'return=minimal'},
-      body:JSON.stringify({earns_over_3k:A.income!=='Under $3K',client_count:summary.slice(0,200),invested_before:false,investment_band:A.fund,agency_website:A.site.slice(0,300),full_name:A.name.slice(0,120),email:A.email.slice(0,255),qualified:fit()})}).catch(function(){});
+    return fetch(CFG.save,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({role:A.role,service:A.service||'',income:A.income,fund:A.fund,name:A.name,email:A.email,site:A.site,page:location.href,company_fax:A.hp||''})}).catch(function(){});
   }
+
   body.addEventListener('click',function(e){var b=e.target.closest('.apo');if(!b)return;var q=S()[step];A[q.k]=q.o[+b.dataset.i];if(q.k==='role'&&A.role!=='I run an agency')delete A.service;step++;render()});
   body.addEventListener('submit',function(e){e.preventDefault();var er=document.getElementById('aperr');
     if(e.target.id==='apt'){var q=S()[step],v=body.querySelector('textarea').value.trim();if(v.length<3){er.textContent='Add a few words about what you do.';er.hidden=false;return}A[q.k]=v;step++;render();return}
     var n=document.getElementById('ap-name').value.trim(),m=document.getElementById('ap-email').value.trim(),s=document.getElementById('ap-site').value.trim(),msg='';
     if(n.length<2)msg='Enter your name.';else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m))msg='Enter an email address you can be reached at.';else if(!/\.[a-z]{2,}/i.test(s))msg='Enter a website or LinkedIn link, e.g. youragency.com';
     if(msg){er.textContent=msg;er.hidden=false;return}
-    A.name=n;A.email=m;A.site=s;step=S().length+1;var g=body.querySelector('.apgo');g.disabled=true;g.textContent='One moment…';save().then(done)});
+    A.name=n;A.email=m;A.site=s;A.hp=(document.getElementById('ap-hp')||{}).value||'';step=S().length+1;var g=body.querySelector('.apgo');g.disabled=true;g.textContent='One moment…';save().then(done)});
   body.addEventListener('input',function(){var er=document.getElementById('aperr');if(er)er.hidden=true});
   back.addEventListener('click',function(){if(step>0){step--;render()}});
   document.getElementById('apx').addEventListener('click',function(){d.close()});
