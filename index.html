@@ -17,6 +17,8 @@
 <meta name="twitter:image" content="https://ccs-organic-site.vercel.app/share-card-v3.png" />
 <link rel="icon" href="/icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://calendly.com" />
+<link rel="preconnect" href="https://assets.calendly.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}.video.vim{aspect-ratio:16/9;background:#050b1c}.video.vim iframe{position:absolute;inset:0;width:100%;height:100%;border:0}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
@@ -994,7 +996,20 @@ a.video:hover .play{transform:scale(1.08)}
 .aperr{color:#b3261e;font-size:.95rem;font-weight:600}
 #ap .apgo{margin-top:.9rem;width:100%;justify-content:center;position:relative;padding:.9rem 3.2rem;border:0;cursor:pointer;font-family:var(--text)}
 #ap .apgo::after{position:absolute;right:.6rem;top:50%;transform:translateY(-50%)}
-.apcal{width:100%;height:640px;border:0;border-radius:12px}
+.apcalwrap{position:relative;min-height:690px;border-radius:14px;overflow:hidden;background:var(--pale)}
+.apcal{position:relative;display:block;width:100%;height:690px;border:0;opacity:0;transition:opacity .25s}
+.apcal.in{opacity:1}
+.apload{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;color:var(--body);font-weight:600}
+.apload span{width:34px;height:34px;border-radius:50%;border:3px solid var(--rule);border-top-color:var(--cobalt);animation:apspin .8s linear infinite}
+@keyframes apspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.apload span{animation-duration:2.4s}}
+#ap.wide{max-width:min(96vw,1060px)}
+#ap.wide .apbox{gap:1rem}
+#ap.wide #apbody{gap:.6rem}
+#ap.wide .apbar{visibility:hidden}
+#ap .btn.ghost{background:var(--white);color:var(--ink);border:1.5px solid var(--rule);box-shadow:none}
+#ap .btn.ghost::after{display:none}
+@media (max-width:700px){#ap.wide{max-width:100vw;width:100vw;max-height:100dvh;height:100dvh;margin:0;border-radius:0}.apcalwrap,.apcal{min-height:0;height:calc(100dvh - 190px)}}
 @media (max-width:600px){.apbox{padding:1rem 1.1rem 1.5rem}#apbody h2{font-size:1.3rem}}
 
 #apt{display:flex;flex-direction:column;gap:.45rem}
@@ -1325,8 +1340,18 @@ dialog button{background:var(--white);color:var(--ink);border:0;border-radius:6p
 <script>
 (function(){
   var CFG=window.CCS_FORM||{};                 /* live site sets {save:{url,key}, embed:true}; the preview sets neither */
-  var CAL='https://calendly.com/seanlongden/closing-clients-system-call', CCG='https://closingclientsgroup.com';
+  var CAL='https://calendly.com/seanlongden/closing-clients-system-call';
   var NOFUNDS='I don’t have the funds right now';
+  var FAKE_DOMAINS=['example.com','example.org','example.net','test.com','test.co','test.org','test.net','test.io','test.test','email.test','domain.com','mail.test','fake.com','none.com','noemail.com','nomail.com','asdf.com','abc.com','xyz.com',
+    'mailinator.com','guerrillamail.com','guerrillamail.net','sharklasers.com','grr.la','10minutemail.com','10minutemail.net','tempmail.com','temp-mail.org','tempmail.net','tempmailo.com','yopmail.com','trashmail.com','maildrop.cc','getnada.com','dispostable.com','throwawaymail.com','fakeinbox.com','mailnesia.com','emailondeck.com','mintemail.com','spamgourmet.com','mohmal.com','tempinbox.com','burnermail.io','mailpoof.com','moakt.com','tmail.ws','tmpmail.org','tmpmail.net'];
+  var FAKE_LOCAL=['test','tester','testing','asdf','asd','qwerty','fake','none','noemail','nomail','noreply','no-reply','abc','xyz','aaa','na','n/a','null','example','sample','spam'];
+  var TYPO={'gmial.com':'gmail.com','gmal.com':'gmail.com','gmai.com':'gmail.com','gamil.com':'gmail.com','gnail.com':'gmail.com','gmail.co':'gmail.com','gmail.con':'gmail.com','gmail.cm':'gmail.com','gmaill.com':'gmail.com','hotmial.com':'hotmail.com','hotmail.co':'hotmail.com','hotmal.com':'hotmail.com','hotmail.con':'hotmail.com','outlok.com':'outlook.com','outlook.co':'outlook.com','outloo.com':'outlook.com','yahooo.com':'yahoo.com','yaho.com':'yahoo.com','yahoo.co':'yahoo.com','icloud.co':'icloud.com','iclod.com':'icloud.com'};
+  function emailProblem(m){m=m.toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(m))return 'Enter an email address you can be reached at.';
+    var lp=m.split('@')[0],dm=m.split('@')[1];
+    if(TYPO[dm])return 'Did you mean '+lp+'@'+TYPO[dm]+'?';
+    if(FAKE_DOMAINS.indexOf(dm)>-1||/(^|\.)(test|example|invalid|localhost|local)$/.test(dm))return 'Please use a real email address. We’ll send your call details there.';
+    if(FAKE_LOCAL.indexOf(lp)>-1)return 'Please use a real email address. We’ll send your call details there.';
+    return ''}
   var Q=[
    {k:'role',q:'Which best describes you?',o:['I run an agency','I work in sales or marketing and want to build my own','I’m a freelancer or consultant','Something else']},
    {k:'service',q:'What does your agency do?',h:'Briefly describe your service and who you sell it to.',t:'e.g. Cold email lead gen for B2B SaaS companies',when:function(){return A.role==='I run an agency'}},
@@ -1339,7 +1364,7 @@ dialog button{background:var(--white);color:var(--ink);border:0;border-radius:6p
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function fit(){return A.fund!==NOFUNDS}
   function render(){
-    var s=S(); fill.style.width=Math.round((step+1)/(s.length+1)*100)+'%'; back.hidden=step===0||step>s.length;
+    var s=S(); if(step>s.length)return; fill.style.width=Math.round((step+1)/(s.length+1)*100)+'%'; back.hidden=step===0||step>s.length;
     if(step<s.length){var q=s[step],h='<h2 id="apq">'+esc(q.q)+'</h2>'+(q.h?'<p class="aph">'+esc(q.h)+'</p>':'');
       if(q.o) body.innerHTML=h+'<div class="apopts">'+q.o.map(function(o,i){return '<button type="button" class="apo'+(A[q.k]===o?' on':'')+'" data-i="'+i+'">'+esc(o)+'</button>'}).join('')+'</div>';
       else { body.innerHTML=h+'<form id="apt" novalidate><label class="sr-only" for="ap-'+q.k+'">'+esc(q.q)+'</label><textarea id="ap-'+q.k+'" rows="3" maxlength="300" placeholder="'+esc(q.t)+'">'+esc(A[q.k]||'')+'</textarea><p class="aperr" id="aperr" hidden></p><button class="btn apgo" type="submit">Continue</button></form>'; setTimeout(function(){var x=body.querySelector('textarea');x&&x.focus()},30) }
@@ -1354,34 +1379,44 @@ dialog button{background:var(--white);color:var(--ink);border:0;border-radius:6p
   function done(){
     fill.style.width='100%'; back.hidden=true;
     if(fit()){
-      var u=CAL+'?hide_gdpr_banner=1&name='+encodeURIComponent(A.name)+'&email='+encodeURIComponent(A.email);
-      body.innerHTML='<h2 id="apq">You’re a Fit. Pick a Time.</h2><p class="aph">Choose a time that works for you and we’ll walk you through the system and pricing.</p>'+
-        (CFG.embed?'<iframe class="apcal" title="Schedule a call" src="'+u+'&hide_event_type_details=1&embed_type=Inline&embed_domain='+encodeURIComponent(location.hostname)+'"></iframe>'
-                  :'<a class="btn apgo" href="'+u+'" target="_blank" rel="noopener">Choose a Time</a>');
+      var u=CAL+'?hide_gdpr_banner=1&hide_landing_page_details=1&primary_color=1d4ed8&name='+encodeURIComponent(A.name)+'&email='+encodeURIComponent(A.email);
+      if(CFG.embed){
+        d.classList.add('wide');
+        body.innerHTML='<h2 id="apq">You’re a Fit. Pick a Time.</h2><p class="aph">Choose a time that works for you and we’ll walk you through the system and pricing.</p>'+
+          '<div class="apcalwrap"><div class="apload" aria-live="polite"><span></span>Loading available times…</div><iframe class="apcal" title="Schedule a call" src="'+u+'&embed_type=Inline&embed_domain='+encodeURIComponent(location.hostname)+'"></iframe></div>';
+        var f=body.querySelector('.apcal');f.addEventListener('load',function(){var l=body.querySelector('.apload');l&&l.remove();f.classList.add('in')});
+      }else{
+        body.innerHTML='<h2 id="apq">You’re a Fit. Pick a Time.</h2><p class="aph">Choose a time that works for you and we’ll walk you through the system and pricing.</p><a class="btn apgo" href="'+u+'" target="_blank" rel="noopener">Choose a Time</a>';
+      }
     }else{
-      body.innerHTML='<h2 id="apq">The System Isn’t the Right Fit Right Now.</h2><p class="aph">Based on your answers, the Closing Clients System isn’t the right move for you today, but there’s a faster way in.</p><a class="btn apgo" href="'+CCG+'" target="_blank" rel="noopener">Join for $97/month</a>';
+      body.innerHTML='<h2 id="apq">Thanks, '+esc(A.name.split(' ')[0])+'. It’s Not the Right Fit Right Now.</h2><p class="aph">Based on your answers, the Closing Clients System isn’t the right move for you today. If your situation changes, come back and schedule a call.</p><button type="button" class="btn ghost apgo" id="apclose2">Close</button>';
+      document.getElementById('apclose2').addEventListener('click',function(){d.close()});
     }
   }
+
   function save(){
-    if(!CFG.save)return Promise.resolve();
+    if(!CFG.save)return Promise.resolve({});
     return fetch(CFG.save,{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({role:A.role,service:A.service||'',income:A.income,fund:A.fund,name:A.name,email:A.email,site:A.site,page:location.href,company_fax:A.hp||''})}).catch(function(){});
+      body:JSON.stringify({role:A.role,service:A.service||'',income:A.income,fund:A.fund,name:A.name,email:A.email,site:A.site,page:location.href,company_fax:A.hp||''})})
+      .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return r.status===422?j:{}})}).catch(function(){return {}});
   }
+
 
   body.addEventListener('click',function(e){var b=e.target.closest('.apo');if(!b)return;var q=S()[step];A[q.k]=q.o[+b.dataset.i];if(q.k==='role'&&A.role!=='I run an agency')delete A.service;step++;render()});
   body.addEventListener('submit',function(e){e.preventDefault();var er=document.getElementById('aperr');
     if(e.target.id==='apt'){var q=S()[step],v=body.querySelector('textarea').value.trim();if(v.length<3){er.textContent='Add a few words about what you do.';er.hidden=false;return}A[q.k]=v;step++;render();return}
     var n=document.getElementById('ap-name').value.trim(),m=document.getElementById('ap-email').value.trim(),s=document.getElementById('ap-site').value.trim(),msg='';
-    if(n.length<2)msg='Enter your name.';else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m))msg='Enter an email address you can be reached at.';else if(!/\.[a-z]{2,}/i.test(s))msg='Enter a website or LinkedIn link, e.g. youragency.com';
+    if(n.length<2)msg='Enter your name.';else if(emailProblem(m))msg=emailProblem(m);else if(!/\.[a-z]{2,}/i.test(s))msg='Enter a website or LinkedIn link, e.g. youragency.com';
     if(msg){er.textContent=msg;er.hidden=false;return}
-    A.name=n;A.email=m;A.site=s;A.hp=(document.getElementById('ap-hp')||{}).value||'';step=S().length+1;var g=body.querySelector('.apgo');g.disabled=true;g.textContent='One moment…';save().then(done)});
+    A.name=n;A.email=m;A.site=s;A.hp=(document.getElementById('ap-hp')||{}).value||'';var g=body.querySelector('.apgo');g.disabled=true;g.textContent='One moment…';save().then(function(v){if(v&&v.error){er.textContent=v.error;er.hidden=false;g.disabled=false;g.textContent='See Available Times';return}step=S().length+1;done()})});
   body.addEventListener('input',function(){var er=document.getElementById('aperr');if(er)er.hidden=true});
   back.addEventListener('click',function(){if(step>0){step--;render()}});
   document.getElementById('apx').addEventListener('click',function(){d.close()});
+  d.addEventListener('close',function(){d.classList.remove('wide')});
   d.addEventListener('click',function(e){if(e.target===d)d.close()});
   document.addEventListener('click',function(e){var v=e.target.closest('a.vt[data-vimeo]');if(!v||!CFG.embed)return;e.preventDefault();
     v.innerHTML='<iframe src="https://player.vimeo.com/video/'+v.dataset.vimeo+'?autoplay=1&badge=0&autopause=0" title="Client video testimonial" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';v.removeAttribute('href');v.style.cursor='default'});
-  document.addEventListener('click',function(e){var a=e.target.closest('[data-apply]');if(!a)return;e.preventDefault();if(step>S().length){step=0;A={}}render();d.showModal()});
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-apply]');if(!a)return;e.preventDefault();if(step>S().length){step=0;A={};d.classList.remove('wide')}else if(step===S().length+1&&fit())d.classList.add('wide');render();d.showModal()});
 })();
 </script>
 <dialog id="lb" aria-label="Original screenshot"><form method="dialog"><button>Close</button></form><img id="lbimg" alt=""></dialog>
