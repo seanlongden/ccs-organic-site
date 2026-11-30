@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Applications · Closing Clients System</title>
+<link rel="icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--navy:#0a1838;--cobalt:#1d4ed8;--pale:#eef3ff;--ink:#0b1226;--body:#3a4560;--muted:#6a7590;--rule:#d5def2;--white:#fff;--ok:#0a6b3c;--okbg:#d9f4e5;--no:#9a2a1f;--nobg:#fde4e1;--display:"Manrope","Inter",system-ui,sans-serif;--text:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pale);color:var(--body);font:15px/1.5 var(--text);-webkit-font-smoothing:antialiased}
+h1,h2{font-family:var(--display);color:var(--ink);letter-spacing:-.03em;margin:0}
+button,input,select{font:inherit}
+.hide{display:none!important}
+.top{background:var(--navy);color:#c9d5f0}
+.topin{max-width:1240px;margin:0 auto;padding:14px max(20px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.topin img{height:30px;display:block}
+.topin button{background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:.4rem .9rem;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:28px max(20px,env(safe-area-inset-left)) 60px}
+.card{background:var(--white);border-radius:16px;box-shadow:0 1px 2px rgba(10,24,56,.06),0 18px 34px -26px rgba(10,24,56,.4)}
+/* login */
+.login{max-width:400px;margin:12vh auto 0;padding:2rem;display:flex;flex-direction:column;gap:.9rem}
+.login h1{font-size:1.6rem}
+.login label{font-weight:600;color:var(--ink);font-size:.92rem}
+.login input{border:1.5px solid var(--rule);border-radius:10px;padding:.8rem .9rem;width:100%}
+.login input:focus,.tools input:focus,.tools select:focus{outline:0;border-color:var(--cobalt);box-shadow:0 0 0 3px rgba(29,78,216,.18)}
+.btn{background:var(--cobalt);color:#fff;border:0;border-radius:999px;padding:.75rem 1.3rem;font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--white);color:var(--ink);border:1.5px solid var(--rule)}
+.err{color:var(--no);font-weight:600;font-size:.92rem;margin:0}
+/* dashboard */
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.head h1{font-size:1.9rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{padding:16px 18px}
+.stat b{display:block;font-family:var(--display);font-size:1.9rem;color:var(--ink);letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:.85rem;color:var(--muted);font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;background:var(--white);border:1.5px solid var(--rule);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;border-radius:999px;padding:.45rem .9rem;font-weight:600;color:var(--body);cursor:pointer}
+.seg button.on{background:var(--navy);color:#fff}
+.tools input{flex:1;min-width:200px;border:1.5px solid var(--rule);border-radius:999px;padding:.6rem 1rem;background:var(--white)}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:980px}
+th{text-align:left;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:12px 14px;border-bottom:1px solid var(--rule);white-space:nowrap}
+td{padding:14px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td .n{font-weight:700;color:var(--ink)}
+td a{color:var(--cobalt);text-decoration:none;overflow-wrap:anywhere}
+td.nm{min-width:210px}td.ws{min-width:170px}
+td a:hover{text-decoration:underline}
+td small{display:block;color:var(--muted);margin-top:2px}
+.pill{display:inline-block;border-radius:999px;padding:.2rem .6rem;font-size:.78rem;font-weight:700;white-space:nowrap}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.no{background:var(--nobg);color:var(--no)}
+.del{border:0;background:none;color:var(--muted);cursor:pointer;font-weight:600;padding:.2rem .4rem;border-radius:6px}
+.del:hover{color:var(--no);background:var(--nobg)}
+.del.sure{color:#fff;background:var(--no)}
+.empty{padding:48px 20px;text-align:center;color:var(--muted)}
+.when{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:760px){
+  td.nm,td.ws{min-width:0}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  table{min-width:0}thead{display:none}
+  tr{display:block;padding:14px 16px;border-bottom:1px solid var(--rule)}tr:last-child{border-bottom:0}
+  td{display:block;padding:3px 0;border:0}
+  td[data-l]::before{content:attr(data-l)": ";color:var(--muted);font-weight:600}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><img src="/assets/logow.png" alt="Closing Clients System"><button id="out" class="hide" type="button">Sign out</button></div></header>
+<main class="wrap">
+  <form id="login" class="card login hide" autocomplete="on">
+    <h1>Applications</h1>
+    <label for="pw">Admin password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <p id="lerr" class="err hide"></p>
+    <button class="btn" type="submit">Sign in</button>
+  </form>
+  <section id="dash" class="hide">
+    <div class="head"><h1>Applications</h1><div style="display:flex;gap:8px"><button id="refresh" class="btn ghost" type="button">Refresh</button><button id="csv" class="btn" type="button">Export CSV</button></div></div>
+    <div class="stats">
+      <div class="card stat"><b id="sTotal">0</b><span>Total</span></div>
+      <div class="card stat"><b id="sOk">0</b><span>Qualified</span></div>
+      <div class="card stat"><b id="sNo">0</b><span>Declined</span></div>
+      <div class="card stat"><b id="sWeek">0</b><span>Last 7 days</span></div>
+    </div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Filter"><button type="button" data-f="all" class="on">All</button><button type="button" data-f="ok">Qualified</button><button type="button" data-f="no">Declined</button></div>
+      <input id="q" type="search" placeholder="Search name, email, website or service" aria-label="Search">
+    </div>
+    <p id="derr" class="err hide"></p>
+    <div class="card tablewrap">
+      <table>
+        <thead><tr><th>Date</th><th>Name</th><th>Website</th><th>Who they are</th><th>Monthly income</th><th>Funding</th><th>Status</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="empty" class="empty hide">No applications yet.</div>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  var KEY='ccs_admin_pw', rows=[], filter='all';
+  var $=function(id){return document.getElementById(id)};
+  function getPw(){try{return sessionStorage.getItem(KEY)||''}catch(e){return ''}}
+  function setPw(v){try{v?sessionStorage.setItem(KEY,v):sessionStorage.removeItem(KEY)}catch(e){}}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function href(u){u=String(u||'').trim();return /^https?:\/\//i.test(u)?u:'https://'+u}
+  function show(id){['login','dash'].forEach(function(x){$(x).classList.toggle('hide',x!==id)});$('out').classList.toggle('hide',id!=='dash')}
+  function api(method,q){return fetch('/api/admin'+(q||''),{method:method,headers:{'x-admin-password':getPw()}}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw Object.assign(new Error(j.error||'Something went wrong.'),{status:r.status});return j})})}
+  function when(s){var d=new Date(s);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}
+  function visible(){var q=$('q').value.trim().toLowerCase();return rows.filter(function(r){
+    if(filter==='ok'&&!r.qualified)return false;if(filter==='no'&&r.qualified)return false;
+    return !q||[r.full_name,r.email,r.website,r.service,r.role].join(' ').toLowerCase().indexOf(q)>-1})}
+  function render(){
+    var week=Date.now()-7*864e5;
+    $('sTotal').textContent=rows.length;$('sOk').textContent=rows.filter(function(r){return r.qualified}).length;
+    $('sNo').textContent=rows.filter(function(r){return !r.qualified}).length;$('sWeek').textContent=rows.filter(function(r){return new Date(r.created_at)>week}).length;
+    var v=visible();
+    $('rows').innerHTML=v.map(function(r){return '<tr>'+
+      '<td class="when" data-l="Date">'+esc(when(r.created_at))+'</td>'+
+      '<td class="nm" data-l="Name"><span class="n">'+esc(r.full_name)+'</span><small><a href="mailto:'+esc(r.email)+'">'+esc(r.email)+'</a></small></td>'+
+      '<td class="ws" data-l="Website">'+(r.website?'<a href="'+esc(href(r.website))+'" target="_blank" rel="noopener">'+esc(r.website)+'</a>':'')+'</td>'+
+      '<td data-l="Who">'+esc(r.role)+(r.service?'<small>'+esc(r.service)+'</small>':'')+'</td>'+
+      '<td data-l="Income">'+esc(r.monthly_income)+'</td>'+
+      '<td data-l="Funding">'+esc(r.funding)+'</td>'+
+      '<td><span class="pill '+(r.qualified?'ok">Qualified':'no">Declined')+'</span></td>'+
+      '<td><button class="del" type="button" data-id="'+r.id+'">Delete</button></td></tr>'}).join('');
+    $('empty').textContent=rows.length?'No applications match.':'No applications yet.';
+    $('empty').classList.toggle('hide',v.length>0);
+  }
+  function load(){$('derr').classList.add('hide');return api('GET').then(function(j){rows=j.rows||[];show('dash');render()}).catch(function(e){
+    if(e.status===401){setPw('');show('login');$('lerr').textContent=e.message;$('lerr').classList.remove('hide')}
+    else if($('dash').classList.contains('hide')){show('login');$('lerr').textContent=e.message;$('lerr').classList.remove('hide')}
+    else{$('derr').textContent=e.message;$('derr').classList.remove('hide')}})}
+  $('login').addEventListener('submit',function(e){e.preventDefault();$('lerr').classList.add('hide');setPw($('pw').value);load()});
+  $('out').addEventListener('click',function(){setPw('');rows=[];$('pw').value='';show('login')});
+  $('refresh').addEventListener('click',load);
+  $('q').addEventListener('input',render);
+  document.querySelector('.seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;filter=b.dataset.f;
+    [].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});render()});
+  $('rows').addEventListener('click',function(e){var b=e.target.closest('.del');if(!b)return;
+    if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Confirm';setTimeout(function(){if(b.isConnected){b.classList.remove('sure');b.textContent='Delete'}},4000);return}
+    b.disabled=true;api('DELETE','?id='+encodeURIComponent(b.dataset.id)).then(function(){rows=rows.filter(function(r){return String(r.id)!==b.dataset.id});render()}).catch(function(e){$('derr').textContent=e.message;$('derr').classList.remove('hide');b.disabled=false})});
+  $('csv').addEventListener('click',function(){
+    var cols=[['created_at','Date'],['full_name','Name'],['email','Email'],['website','Website'],['role','Who they are'],['service','Service'],['monthly_income','Monthly income'],['funding','Funding'],['qualified','Qualified']];
+    var q=function(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+    var out=[cols.map(function(c){return c[1]}).join(',')].concat(visible().map(function(r){return cols.map(function(c){return q(c[0]==='qualified'?(r.qualified?'Yes':'No'):r[c[0]])}).join(',')})).join('\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+out],{type:'text/csv'}));a.download='applications-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove()});
+  if(getPw())load();else show('login');
+})();
+</script>
+</body>
+</html>
