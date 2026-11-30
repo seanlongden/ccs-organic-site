@@ -8,8 +8,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Robots-Tag', 'noindex');
-  const pw = process.env.ADMIN_PASSWORD;
-  if (!pw) return res.status(503).json({ error: 'ADMIN_PASSWORD is not set on Vercel yet.' });
+  // TEMPORARY: falls back to a hard-coded password until ADMIN_PASSWORD is set on Vercel. Replace it there.
+  const pw = process.env.ADMIN_PASSWORD || 'admin123';
   if (!same(req.headers['x-admin-password'] || '', pw)) { await wait(800); return res.status(401).json({ error: 'Wrong password.' }); }
 
   const d = db();
