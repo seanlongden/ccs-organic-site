@@ -1,0 +1,7 @@
+{
+  "name": "ccs-organic-site",
+  "private": true,
+  "dependencies": {
+    "@neondatabase/serverless": "1.2.1"
+  }
+}
