@@ -996,10 +996,17 @@ a.video:hover .play{transform:scale(1.08)}
 .aperr{color:#b3261e;font-size:.95rem;font-weight:600}
 #ap .apgo{margin-top:.9rem;width:100%;justify-content:center;position:relative;padding:.9rem 3.2rem;border:0;cursor:pointer;font-family:var(--text)}
 #ap .apgo::after{position:absolute;right:.6rem;top:50%;transform:translateY(-50%)}
-.apcalwrap{position:relative;min-height:690px;border-radius:14px;overflow:hidden;background:var(--pale)}
-.apcal{position:relative;display:block;width:100%;height:690px;border:0;opacity:0;transition:opacity .25s}
-.apcal.in{opacity:1}
-.apload{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;color:var(--body);font-weight:600}
+.apcalwrap{position:relative;flex:1;min-height:0;margin:0 -1.5rem -1.8rem}
+.apcalwrap .calendly-inline-widget{position:absolute!important;inset:0;height:auto!important;min-width:320px}
+.apcalwrap iframe{display:block;width:100%;height:100%}
+#ap.wide{height:min(94vh,980px);max-height:94vh;overflow:hidden}
+#ap.wide .apbox{height:100%;padding-bottom:0}
+#ap.wide #apbody{flex:1;min-height:0}
+@media (min-width:701px){#ap.wide .apcalwrap{margin-top:-3.2rem}}
+#ap.wide .aphead{margin-bottom:-2.9rem;position:relative;z-index:1;pointer-events:none}
+#ap.wide .aphead button{pointer-events:auto}
+.apcalh{font-size:1.3rem!important;line-height:2.2rem!important;padding-right:3rem}
+.apload{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;color:var(--body);font-weight:600;pointer-events:none}
 .apload span{width:34px;height:34px;border-radius:50%;border:3px solid var(--rule);border-top-color:var(--cobalt);animation:apspin .8s linear infinite}
 @keyframes apspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.apload span{animation-duration:2.4s}}
@@ -1009,13 +1016,15 @@ a.video:hover .play{transform:scale(1.08)}
 #ap.wide .apbar{visibility:hidden}
 #ap .btn.ghost{background:var(--white);color:var(--ink);border:1.5px solid var(--rule);box-shadow:none}
 #ap .btn.ghost::after{display:none}
-@media (max-width:700px){#ap.wide{max-width:100vw;width:100vw;max-height:100dvh;height:100dvh;margin:0;border-radius:0}.apcalwrap,.apcal{min-height:0;height:calc(100dvh - 190px)}}
+@media (max-width:700px){#ap.wide{max-width:100vw;width:100vw;max-height:100dvh;height:100dvh;margin:0;border-radius:0}.apcalwrap{margin:0 -1.1rem -1.5rem}}
 @media (max-width:600px){.apbox{padding:1rem 1.1rem 1.5rem}#apbody h2{font-size:1.3rem}}
 
 #apt{display:flex;flex-direction:column;gap:.45rem}
 #apt textarea{font:500 1.05rem/1.45 var(--text);color:var(--ink);border:1.5px solid var(--rule);border-radius:10px;padding:.8rem .9rem;background:var(--white);width:100%;resize:vertical}
 #apt textarea:focus{outline:0;border-color:var(--cobalt);box-shadow:0 0 0 3px rgba(29,78,216,.18)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (min-width:761px){main a.btn[data-apply]{min-width:380px;justify-content:center;position:relative;padding:.75rem 3.8rem}main a.btn[data-apply]::after{position:absolute;right:.6rem;top:50%;transform:translateY(-50%)}}
 
 dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1200px);max-height:92vh}
 dialog::backdrop{background:rgba(5,11,28,.85)}
@@ -1383,9 +1392,12 @@ dialog button{background:var(--white);color:var(--ink);border:0;border-radius:6p
       var u=CAL+'?hide_gdpr_banner=1&hide_landing_page_details=1&primary_color=1d4ed8&name='+encodeURIComponent(A.name)+'&email='+encodeURIComponent(A.email)+'&a1='+encodeURIComponent(summary);
       if(CFG.embed){
         d.classList.add('wide');
-        body.innerHTML='<h2 id="apq">You’re a Fit. Pick a Time.</h2><p class="aph">Choose a time that works for you and we’ll walk you through the system and pricing.</p>'+
-          '<div class="apcalwrap"><div class="apload" aria-live="polite"><span></span>Loading available times…</div><iframe class="apcal" title="Schedule a call" src="'+u+'&embed_type=Inline&embed_domain='+encodeURIComponent(location.hostname)+'"></iframe></div>';
-        var f=body.querySelector('.apcal');f.addEventListener('load',function(){var l=body.querySelector('.apload');l&&l.remove();f.classList.add('in')});
+        body.innerHTML='<h2 id="apq" class="apcalh">You’re a Fit. Pick a Time.</h2>'+
+          '<div class="apcalwrap" id="apcal"><div class="apload" aria-live="polite"><span></span>Loading available times…</div></div>';
+        var host=document.getElementById('apcal'),url=u+'&hide_event_type_details=1&background_color=ffffff&text_color=0b1226';
+        var mount=function(){window.Calendly.initInlineWidget({url:url,parentElement:host})};
+        if(window.Calendly)mount();else{var s=document.createElement('script');s.src='https://assets.calendly.com/assets/external/widget.js';s.async=true;s.onload=mount;
+          s.onerror=function(){host.innerHTML='<a class="btn apgo" href="'+u+'" target="_blank" rel="noopener">Choose a Time</a>'};document.head.appendChild(s)}
       }else{
         body.innerHTML='<h2 id="apq">You’re a Fit. Pick a Time.</h2><p class="aph">Choose a time that works for you and we’ll walk you through the system and pricing.</p><a class="btn apgo" href="'+u+'" target="_blank" rel="noopener">Choose a Time</a>';
       }
@@ -1414,6 +1426,10 @@ dialog button{background:var(--white);color:var(--ink);border:0;border-radius:6p
   back.addEventListener('click',function(){if(step>0){step--;render()}});
   document.getElementById('apx').addEventListener('click',function(){d.close()});
   d.addEventListener('close',function(){d.classList.remove('wide')});
+  window.addEventListener('message',function(e){if(!/calendly\.com$/.test((function(){try{return new URL(e.origin).hostname}catch(_){return ''}})()))return;
+    var ev=e.data&&e.data.event;if(!ev||ev.indexOf('calendly.')!==0)return;
+    var l=document.querySelector('#apcal .apload');if(l&&(ev==='calendly.event_type_viewed'||ev==='calendly.page_height'))l.remove();
+    });
   d.addEventListener('click',function(e){if(e.target===d)d.close()});
   document.addEventListener('click',function(e){var v=e.target.closest('a.vt[data-vimeo]');if(!v||!CFG.embed)return;e.preventDefault();
     v.innerHTML='<iframe src="https://player.vimeo.com/video/'+v.dataset.vimeo+'?autoplay=1&badge=0&autopause=0" title="Client video testimonial" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';v.removeAttribute('href');v.style.cursor='default'});
