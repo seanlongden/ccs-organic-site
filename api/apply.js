@@ -47,6 +47,9 @@ module.exports = async (req, res) => {
     role: clip(b.role, 120), service: clip(b.service, 300) || null, income: clip(b.income, 40), fund: clip(b.fund, 120),
     name: clip(b.name, 120), email: clip(b.email, 255).toLowerCase(), site: clip(b.site, 300),
     page: clip(b.page, 300) || null, ua: clip(req.headers['user-agent'], 300) || null,
+    abTest: /^[a-z0-9-]{1,20}$/.test(b.ab_test || '') ? b.ab_test : null,
+    abV: /^[ab]$/.test(b.ab_v || '') ? b.ab_v : null,
+    abId: /^[a-f0-9]{16}$/.test(b.ab_id || '') ? b.ab_id : null,
   };
   const ok = ROLES.includes(r.role) && INCOMES.includes(r.income) && FUNDING.includes(r.fund)
     && r.name.length >= 2 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email) && /\.[a-z]{2,}/i.test(r.site);
@@ -59,8 +62,8 @@ module.exports = async (req, res) => {
   if (!d) return res.status(503).json({ error: 'Database is not configured' });
   try {
     await d.ready;
-    await d.sql`insert into applications (full_name, email, website, role, service, monthly_income, funding, qualified, source, page_url, user_agent)
-            values (${r.name}, ${r.email}, ${r.site}, ${r.role}, ${r.service}, ${r.income}, ${r.fund}, ${qualified}, ${'ccs-organic-site'}, ${r.page}, ${r.ua})`;
+    await d.sql`insert into applications (full_name, email, website, role, service, monthly_income, funding, qualified, source, page_url, user_agent, ab_test, ab_variant, visitor_id)
+            values (${r.name}, ${r.email}, ${r.site}, ${r.role}, ${r.service}, ${r.income}, ${r.fund}, ${qualified}, ${'ccs-organic-site'}, ${r.page}, ${r.ua}, ${r.abTest}, ${r.abV}, ${r.abId})`;
     return res.status(200).json({ ok: true, qualified });
   } catch (e) {
     console.error('Saving application failed', e);

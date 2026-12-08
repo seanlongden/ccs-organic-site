@@ -59,7 +59,18 @@ td small{display:block;color:var(--muted);margin-top:2px}
 .del.sure{color:#fff;background:var(--no)}
 .empty{padding:48px 20px;text-align:center;color:var(--muted)}
 .when{white-space:nowrap;font-variant-numeric:tabular-nums}
+/* split test */
+.ab{padding:18px 20px;margin-bottom:18px}
+.ab h2{font-size:1.25rem;margin-bottom:2px}
+.ab .sub{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+.ab table{min-width:0}
+.ab th,.ab td{padding:9px 12px}
+.ab td b{color:var(--ink);font-variant-numeric:tabular-nums}
+.ab td small{display:inline;margin-left:6px}
+.ab .verdict{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--pale);color:var(--ink);font-weight:600}
+.vtag{display:block;margin-top:6px;font-size:.78rem;color:var(--muted);font-weight:600;white-space:nowrap}
 @media (max-width:760px){
+  .ab thead{display:table-header-group}.ab tr{display:table-row;padding:0}.ab td{display:table-cell;padding:8px 6px}.ab th{padding:8px 6px}.ab td small{display:block;margin:0}.ab .lg{display:none}.ab th,.ab td{font-size:.86rem;padding:8px 4px}.ab th:first-child,.ab td:first-child{padding-left:0}
   td.nm,td.ws{min-width:0}
   .stats{grid-template-columns:repeat(2,1fr)}
   table{min-width:0}thead{display:none}
@@ -81,6 +92,12 @@ td small{display:block;color:var(--muted);margin-top:2px}
   </form>
   <section id="dash" class="hide">
     <div class="head"><h1>Applications</h1><div style="display:flex;gap:8px"><button id="refresh" class="btn ghost" type="button">Refresh</button><button id="csv" class="btn" type="button">Export CSV</button></div></div>
+    <div id="ab" class="card ab hide">
+      <h2>Split Test: Guarantee</h2>
+      <p class="sub" id="abSub">A: $150K in 180 days · B: $75K in 90 days · each visitor counted once per step</p>
+      <div class="tablewrap"><table><thead><tr><th>Step</th><th>A<span class="lg"> · $150K / 180 days</span></th><th>B<span class="lg"> · $75K / 90 days</span></th><th>B vs A</th></tr></thead><tbody id="abRows"></tbody></table></div>
+      <p class="verdict" id="abVerdict"></p>
+    </div>
     <div class="stats">
       <div class="card stat"><b id="sTotal">0</b><span>Total</span></div>
       <div class="card stat"><b id="sOk">0</b><span>Qualified</span></div>
@@ -103,7 +120,24 @@ td small{display:block;color:var(--muted);margin-top:2px}
 </main>
 <script>
 (function(){
-  var KEY='ccs_admin_pw', rows=[], filter='all';
+  var KEY='ccs_admin_pw', rows=[], filter='all', GLABEL={a:'$150K / 180 days',b:'$75K / 90 days'};
+  // Two-proportion z-test: p-value that the gap between A and B is just chance.
+  function pval(x1,n1,x2,n2){if(!n1||!n2)return 1;var p=(x1+x2)/(n1+n2),se=Math.sqrt(p*(1-p)*(1/n1+1/n2));if(!se)return 1;var z=Math.abs(x1/n1-x2/n2)/se;
+    var t=1/(1+.3275911*z/Math.SQRT2),e=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-z*z/2);return 1-e}
+  function pct(x,n){return n?(100*x/n).toFixed(1)+'%':'–'}
+  function renderAB(j){var c={a:{},b:{}};(j.events||[]).forEach(function(r){if(c[r.variant])c[r.variant][r.event]=r.n});
+    (j.apps||[]).forEach(function(r){if(c[r.variant]){c[r.variant].submit=r.submit;c[r.variant].qualified=r.qualified}});
+    var A=c.a,B=c.b,na=A.view||0,nb=B.view||0;$('ab').classList.toggle('hide',!(na||nb));if(!(na||nb))return;
+    var steps=[['view','Visitors'],['cta','Clicked Schedule a Call'],['submit','Submitted the form'],['qualified','Qualified'],['booked','Booked a call']];
+    $('abRows').innerHTML=steps.map(function(s){var xa=A[s[0]]||0,xb=B[s[0]]||0,cmp='';
+      if(s[0]!=='view'&&na&&nb){var ra=xa/na,rb=xb/nb,p=pval(xa,na,xb,nb);
+        cmp=(ra?((rb-ra)/ra*100>=0?'+':'')+((rb-ra)/ra*100).toFixed(0)+'%':(rb?'B only':'–'))+(p<.05?' <small>(likely real)</small>':' <small>(could be luck)</small>')}
+      return '<tr><td>'+s[1]+'</td><td><b>'+xa+'</b>'+(s[0]==='view'?'':'<small>'+pct(xa,na)+'</small>')+'</td><td><b>'+xb+'</b>'+(s[0]==='view'?'':'<small>'+pct(xb,nb)+'</small>')+'</td><td>'+cmp+'</td></tr>'}).join('');
+    var m=((A.booked||0)+(B.booked||0))>=20?['booked','booked calls']:['submit','form submissions'],xa=A[m[0]]||0,xb=B[m[0]]||0,v;
+    if(Math.min(na,nb)<100)v='Too early to call: fewer than 100 visitors on one version so far.';
+    else if(pval(xa,na,xb,nb)<.05)v=(xb/nb>xa/na?'B ($75K / 90 days)':'A ($150K / 180 days)')+' is ahead on '+m[1]+', and it’s unlikely to be luck (95% confidence).';
+    else v='No clear winner yet on '+m[1]+'. Keep it running.';
+    $('abVerdict').textContent=v}
   var $=function(id){return document.getElementById(id)};
   function getPw(){try{return sessionStorage.getItem(KEY)||''}catch(e){return ''}}
   function setPw(v){try{v?sessionStorage.setItem(KEY,v):sessionStorage.removeItem(KEY)}catch(e){}}
@@ -114,7 +148,7 @@ td small{display:block;color:var(--muted);margin-top:2px}
   function when(s){var d=new Date(s);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}
   function visible(){var q=$('q').value.trim().toLowerCase();return rows.filter(function(r){
     if(filter==='ok'&&!r.qualified)return false;if(filter==='no'&&r.qualified)return false;
-    return !q||[r.full_name,r.email,r.website,r.service,r.role].join(' ').toLowerCase().indexOf(q)>-1})}
+    return !q||[r.full_name,r.email,r.website,r.service,r.role,GLABEL[r.ab_variant]||''].join(' ').toLowerCase().indexOf(q)>-1})}
   function render(){
     var week=Date.now()-7*864e5;
     $('sTotal').textContent=rows.length;$('sOk').textContent=rows.filter(function(r){return r.qualified}).length;
@@ -127,12 +161,12 @@ td small{display:block;color:var(--muted);margin-top:2px}
       '<td data-l="Who">'+esc(r.role)+(r.service?'<small>'+esc(r.service)+'</small>':'')+'</td>'+
       '<td data-l="Income">'+esc(r.monthly_income)+'</td>'+
       '<td data-l="Funding">'+esc(r.funding)+'</td>'+
-      '<td><span class="pill '+(r.qualified?'ok">Qualified':'no">Declined')+'</span></td>'+
+      '<td><span class="pill '+(r.qualified?'ok">Qualified':'no">Declined')+'</span>'+(r.ab_variant?'<span class="vtag">Saw '+esc(GLABEL[r.ab_variant]||r.ab_variant)+'</span>':'')+'</td>'+
       '<td><button class="del" type="button" data-id="'+r.id+'">Delete</button></td></tr>'}).join('');
     $('empty').textContent=rows.length?'No applications match.':'No applications yet.';
     $('empty').classList.toggle('hide',v.length>0);
   }
-  function load(){$('derr').classList.add('hide');return api('GET').then(function(j){rows=j.rows||[];show('dash');render()}).catch(function(e){
+  function load(){$('derr').classList.add('hide');return api('GET').then(function(j){rows=j.rows||[];show('dash');render();api('GET','?report=ab&test=g1').then(renderAB).catch(function(){})}).catch(function(e){
     if(e.status===401){setPw('');show('login');$('lerr').textContent=e.message;$('lerr').classList.remove('hide')}
     else if($('dash').classList.contains('hide')){show('login');$('lerr').textContent=e.message;$('lerr').classList.remove('hide')}
     else{$('derr').textContent=e.message;$('derr').classList.remove('hide')}})}
@@ -146,9 +180,9 @@ td small{display:block;color:var(--muted);margin-top:2px}
     if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Confirm';setTimeout(function(){if(b.isConnected){b.classList.remove('sure');b.textContent='Delete'}},4000);return}
     b.disabled=true;api('DELETE','?id='+encodeURIComponent(b.dataset.id)).then(function(){rows=rows.filter(function(r){return String(r.id)!==b.dataset.id});render()}).catch(function(e){$('derr').textContent=e.message;$('derr').classList.remove('hide');b.disabled=false})});
   $('csv').addEventListener('click',function(){
-    var cols=[['created_at','Date'],['full_name','Name'],['email','Email'],['website','Website'],['role','Who they are'],['service','Service'],['monthly_income','Monthly income'],['funding','Funding'],['qualified','Qualified']];
+    var cols=[['created_at','Date'],['full_name','Name'],['email','Email'],['website','Website'],['role','Who they are'],['service','Service'],['monthly_income','Monthly income'],['funding','Funding'],['qualified','Qualified'],['ab_variant','Guarantee seen']];
     var q=function(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-    var out=[cols.map(function(c){return c[1]}).join(',')].concat(visible().map(function(r){return cols.map(function(c){return q(c[0]==='qualified'?(r.qualified?'Yes':'No'):r[c[0]])}).join(',')})).join('\n');
+    var out=[cols.map(function(c){return c[1]}).join(',')].concat(visible().map(function(r){return cols.map(function(c){return q(c[0]==='qualified'?(r.qualified?'Yes':'No'):c[0]==='ab_variant'?(GLABEL[r.ab_variant]||''):r[c[0]])}).join(',')})).join('\n');
     var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+out],{type:'text/csv'}));a.download='applications-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove()});
   if(getPw())load();else show('login');
 })();

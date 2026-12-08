@@ -16,8 +16,16 @@ module.exports = async (req, res) => {
   if (!d) return res.status(503).json({ error: 'The database is not connected to this project.' });
   try {
     await d.ready;
+    if (req.method === 'GET' && req.query && req.query.report === 'ab') {
+      const test = /^[a-z0-9-]{1,20}$/.test(req.query.test || '') ? req.query.test : 'g1';
+      const events = await d.sql`select variant, event, count(*)::int as n, min(created_at) as first from ab_events where test = ${test} group by variant, event`;
+      const apps = await d.sql`select ab_variant as variant, count(distinct coalesce(visitor_id, email))::int as submit,
+                                      count(distinct coalesce(visitor_id, email)) filter (where qualified)::int as qualified
+                               from applications where ab_test = ${test} and ab_variant is not null group by ab_variant`;
+      return res.status(200).json({ test, events, apps });
+    }
     if (req.method === 'GET') {
-      const rows = await d.sql`select id, created_at, full_name, email, website, role, service, monthly_income, funding, qualified, page_url
+      const rows = await d.sql`select id, created_at, full_name, email, website, role, service, monthly_income, funding, qualified, page_url, ab_test, ab_variant
                                from applications order by created_at desc limit 2000`;
       return res.status(200).json({ rows });
     }

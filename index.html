@@ -15,6 +15,16 @@
 <meta name="twitter:title" content="Closing Clients System" />
 <meta name="twitter:description" content="We build and automate your agency to sell acquisition systems to mid-market clients, and guarantee at least $150,000 in new business in 180 days." />
 <meta name="twitter:image" content="https://organic.closingclientssystem.com/share-card-v4.png" />
+<script>
+/* Split test: guarantee $150K/180 days (a) vs $75K/90 days (b). Decided before the page draws; ?v=a or ?v=b previews without counting. */
+(function(){var T='g1',d=document.documentElement,u=navigator.userAgent||'',q=location.search.match(/[?&]v=([ab])(?:&|$)/),
+c=document.cookie.match(/(?:^|; )ccs_ab=([^;]*)/),v,id,p,
+bot=navigator.webdriver||/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|slack|discord|linkedin|embedly|headless|lighthouse|pingdom/i.test(u);
+if(c){p=c[1].split('.');if(p[0]===T&&/^[ab]$/.test(p[1])&&/^[a-f0-9]{16}$/.test(p[2])){v=p[1];id=p[2]}}
+if(!v){v=Math.random()<.5?'a':'b';id='';for(var i=0;i<16;i++)id+=Math.floor(Math.random()*16).toString(16);
+ if(!q&&!bot)document.cookie='ccs_ab='+T+'.'+v+'.'+id+';path=/;max-age=31536000;samesite=lax;secure'}
+if(q)v=q[1];d.setAttribute('data-v',v);window.CCS_AB={test:T,v:v,id:id,track:!q&&!bot}})();
+</script>
 <link rel="icon" href="/icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://calendly.com" />
@@ -1026,6 +1036,7 @@ a.video:hover .play{transform:scale(1.08)}
 
 @media (min-width:761px){main a.btn[data-apply]{min-width:380px;justify-content:center;position:relative;padding:.75rem 3.8rem}main a.btn[data-apply]::after{position:absolute;right:.6rem;top:50%;transform:translateY(-50%)}}
 
+.vB{display:none}html[data-v="b"] .vA{display:none}html[data-v="b"] .vB{display:inline}
 dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1200px);max-height:92vh}
 dialog::backdrop{background:rgba(5,11,28,.85)}
 dialog img{display:block;max-width:100%;max-height:84vh;border-radius:8px;background:#fff;margin:0 auto}
@@ -1071,7 +1082,7 @@ dialog button{background:var(--white);color:var(--ink);border:0;border-radius:6p
 <section class="hero">
   <div class="wrap center">
     <h1><span class="grp"><span class="l">We’ll <em>Build and Automate</em> Your Agency</span> <span class="l">to Sell Acquisition Systems</span> <span class="l">to Mid-Market Clients.</span></span></h1>
-    <p class="promise">At Least <em>$150,000</em> in New Business <br class="mbr">in 180 Days. Guaranteed.</p>
+    <p class="promise">At Least <em><span class="vA">$150,000</span><span class="vB">$75,000</span></em> in New Business <br class="mbr">in <span class="vA">180</span><span class="vB">90</span> Days. Guaranteed.</p>
     <p class="sub">Sign clients worth <b>$50K+.</b> Get paid thousands upfront, every month and again when they bring their system in‑house. <b>Make more money. Work less.</b></p>
     <a class="btn light" href="https://calendly.com/seanlongden/closing-clients-system-call" target="_blank" rel="noopener" data-apply>Schedule a Call</a>
     <a class="social" href="https://uk.trustpilot.com/review/closingclientsgroup.com" target="_blank" rel="noopener">
@@ -1282,7 +1293,7 @@ dialog button{background:var(--white);color:var(--ink);border:0;border-radius:6p
       <li><span class="tlw">Days 1–7</span><span class="tld" aria-hidden="true"></span><div class="tlc"><h3>We Build Your Agency</h3><p>We’ll put your new commercial model in place, build your campaigns and set up your acquisition infrastructure.</p></div></li>
       <li><span class="tlw">Launch</span><span class="tld" aria-hidden="true"></span><div class="tlc"><h3>We Automate Your Agency &amp; Launch Your Campaigns</h3><p>We implement your automation. Your approved campaigns launch and start putting your offer in front of mid-market clients.</p></div></li>
       <li><span class="tlw">First Client</span><span class="tld" aria-hidden="true"></span><div class="tlc"><h3>You Get Paid. We Implement.</h3><p>Collect your upfront fee. We’ll build and implement your first client’s acquisition system for you.</p></div></li>
-      <li class="end"><span class="tlw">By Day 180</span><span class="tld" aria-hidden="true"></span><div class="tlc"><span class="fig">$150,000+</span><strong>In New Business. Guaranteed.</strong></div></li>
+      <li class="end"><span class="tlw">By Day <span class="vA">180</span><span class="vB">90</span></span><span class="tld" aria-hidden="true"></span><div class="tlc"><span class="fig"><span class="vA">$150,000+</span><span class="vB">$75,000+</span></span><strong>In New Business. Guaranteed.</strong></div></li>
     </ol>
     <div class="tls">
       <h3>We’re With You Throughout the Entire 180 Days.</h3>
@@ -1295,7 +1306,7 @@ dialog button{background:var(--white);color:var(--ink);border:0;border-radius:6p
 <section class="band navy mh">
   <div class="gt">
     <p class="gtk">The Closing Clients System Guarantee</p>
-    <h2><span class="fig">$150,000+</span> In New Business in 180 Days. <em>Guaranteed.</em></h2>
+    <h2><span class="fig"><span class="vA">$150,000+</span><span class="vB">$75,000+</span></span> In New Business in <span class="vA">180</span><span class="vB">90</span> Days. <em>Guaranteed.</em></h2>
     <p class="gtr">If you don’t hit it, <strong>we keep working with you for free until you do.</strong></p>
     <a class="btn light" href="https://calendly.com/seanlongden/closing-clients-system-call" target="_blank" rel="noopener" data-apply>Schedule a Call</a>
   </div>
@@ -1317,7 +1328,7 @@ dialog button{background:var(--white);color:var(--ink);border:0;border-radius:6p
       <details><summary>What if my client wants to bring their acquisition system in-house?</summary><div class="ans"><p>That’s part of the commercial model. You build it, run it and prove it works. When they’re ready, you can charge an additional integration fee to bring the system into their business.</p></div></details>
       <details><summary>Does the automation cover SEO, AEO or paid ads?</summary><div class="ans"><p>The automation shown here covers cold-email acquisition, fulfilment and client management. On the call, we’ll assess how it fits your skills and current business.</p></div></details>
       
-      <details><summary>How does the $150K+ guarantee work?</summary><div class="ans"><p>We guarantee you at least $150,000 in new business within 180 days. If you don’t hit it, we keep working with you for free until you do. We’ll walk you through exactly how it works on your call.</p></div></details>
+      <details><summary>How does the <span class="vA">$150K+</span><span class="vB">$75K+</span> guarantee work?</summary><div class="ans"><p>We guarantee you at least <span class="vA">$150,000</span><span class="vB">$75,000</span> in new business within <span class="vA">180</span><span class="vB">90</span> days. If you don’t hit it, we keep working with you for free until you do. We’ll walk you through exactly how it works on your call.</p></div></details>
       <details><summary>How much does CCS cost?</summary><div class="ans"><p>Packages range from $3,000 to $12,000, depending on what’s included, and payment plans are available. We’ll recommend the right one for you on the call.</p></div></details>
     </div>
   </div>
@@ -1348,7 +1359,7 @@ dialog button{background:var(--white);color:var(--ink);border:0;border-radius:6p
 </dialog>
 <script>
 (function(){
-  var CFG=window.CCS_FORM||{};                 /* live site sets {save:{url,key}, embed:true}; the preview sets neither */
+  var CFG=window.CCS_FORM||{}, AB=window.CCS_AB||null;                 /* live site sets {save:{url,key}, embed:true}; the preview sets neither */
   var CAL='https://calendly.com/seanlongden/closing-clients-system-call';
   var NOFUNDS='I don’t have the funds right now';
   var FAKE_DOMAINS=['example.com','example.org','example.net','test.com','test.co','test.org','test.net','test.io','test.test','email.test','domain.com','mail.test','fake.com','none.com','noemail.com','nomail.com','asdf.com','abc.com','xyz.com',
@@ -1388,8 +1399,8 @@ dialog button{background:var(--white);color:var(--ink);border:0;border-radius:6p
   function done(){
     fill.style.width='100%'; back.hidden=true;
     if(fit()){
-      var summary=A.role+(A.service?' ('+A.service+')':'')+' · Income: '+A.income+' · Funding: '+A.fund+' · '+A.site;
-      var u=CAL+'?hide_gdpr_banner=1&hide_landing_page_details=1&primary_color=1d4ed8&name='+encodeURIComponent(A.name)+'&email='+encodeURIComponent(A.email)+'&a1='+encodeURIComponent(summary);
+      var summary=A.role+(A.service?' ('+A.service+')':'')+' · Income: '+A.income+' · Funding: '+A.fund+' · '+A.site+(AB?' · Guarantee seen: '+(AB.v==='b'?'$75K / 90 days':'$150K / 180 days'):'');
+      var u=CAL+'?hide_gdpr_banner=1&hide_landing_page_details=1&primary_color=1d4ed8&name='+encodeURIComponent(A.name)+'&email='+encodeURIComponent(A.email)+'&a1='+encodeURIComponent(summary)+(AB?'&utm_source=organic-site&utm_campaign='+AB.test+'&utm_content='+AB.v:'');
       if(CFG.embed){
         d.classList.add('wide');
         body.innerHTML='<h2 id="apq" class="apcalh">You’re a Fit. Pick a Time.</h2>'+
@@ -1407,10 +1418,14 @@ dialog button{background:var(--white);color:var(--ink);border:0;border-radius:6p
     }
   }
 
+  function track(ev){if(!AB||!AB.track)return;var b=JSON.stringify({t:AB.test,v:AB.v,id:AB.id,e:ev});
+    try{if(navigator.sendBeacon&&navigator.sendBeacon('/api/track',new Blob([b],{type:'text/plain'})))return}catch(_){}
+    try{fetch('/api/track',{method:'POST',body:b,keepalive:true,headers:{'Content-Type':'text/plain'}})}catch(_){}}
+  track('view');
   function save(){
     if(!CFG.save)return Promise.resolve({});
     return fetch(CFG.save,{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({role:A.role,service:A.service||'',income:A.income,fund:A.fund,name:A.name,email:A.email,site:A.site,page:location.href,company_fax:A.hp||''})})
+      body:JSON.stringify({role:A.role,service:A.service||'',income:A.income,fund:A.fund,name:A.name,email:A.email,site:A.site,page:location.href,company_fax:A.hp||'',ab_test:AB?AB.test:'',ab_v:AB?AB.v:'',ab_id:AB?AB.id:''})})
       .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return r.status===422?j:{}})}).catch(function(){return {}});
   }
 
@@ -1428,12 +1443,12 @@ dialog button{background:var(--white);color:var(--ink);border:0;border-radius:6p
   d.addEventListener('close',function(){d.classList.remove('wide')});
   window.addEventListener('message',function(e){if(!/calendly\.com$/.test((function(){try{return new URL(e.origin).hostname}catch(_){return ''}})()))return;
     var ev=e.data&&e.data.event;if(!ev||ev.indexOf('calendly.')!==0)return;
-    var l=document.querySelector('#apcal .apload');if(l&&(ev==='calendly.event_type_viewed'||ev==='calendly.page_height'))l.remove();
+    var l=document.querySelector('#apcal .apload');if(l&&(ev==='calendly.event_type_viewed'||ev==='calendly.page_height'))l.remove();if(ev==='calendly.event_scheduled')track('booked');
     });
   d.addEventListener('click',function(e){if(e.target===d)d.close()});
   document.addEventListener('click',function(e){var v=e.target.closest('a.vt[data-vimeo]');if(!v||!CFG.embed)return;e.preventDefault();
     v.innerHTML='<iframe src="https://player.vimeo.com/video/'+v.dataset.vimeo+'?autoplay=1&badge=0&autopause=0" title="Client video testimonial" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';v.removeAttribute('href');v.style.cursor='default'});
-  document.addEventListener('click',function(e){var a=e.target.closest('[data-apply]');if(!a)return;e.preventDefault();if(step>S().length){step=0;A={};d.classList.remove('wide')}else if(step===S().length+1&&fit())d.classList.add('wide');render();d.showModal()});
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-apply]');if(!a)return;e.preventDefault();track('cta');if(step>S().length){step=0;A={};d.classList.remove('wide')}else if(step===S().length+1&&fit())d.classList.add('wide');render();d.showModal()});
 })();
 </script>
 <dialog id="lb" aria-label="Original screenshot"><form method="dialog"><button>Close</button></form><img id="lbimg" alt=""></dialog>

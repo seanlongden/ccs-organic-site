@@ -14,6 +14,13 @@ module.exports = function db() {
         role text not null, service text, monthly_income text, funding text not null,
         qualified boolean not null, source text, page_url text, user_agent text)`;
       await sql`create index if not exists applications_created_at_idx on applications (created_at desc)`;
+      // Split tests: which variation each applicant saw, and one row per visitor per step.
+      await sql`alter table applications add column if not exists ab_test text, add column if not exists ab_variant text, add column if not exists visitor_id text`;
+      await sql`create table if not exists ab_events (
+        id bigint generated always as identity primary key,
+        created_at timestamptz not null default now(),
+        test text not null, variant text not null, visitor_id text not null, event text not null,
+        unique (test, visitor_id, event))`;
     })().catch(e => { ready = null; throw e; });
   }
   return { sql, ready };
