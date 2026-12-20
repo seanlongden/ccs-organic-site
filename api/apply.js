@@ -30,7 +30,7 @@ async function emailProblem(email) {
 const NO_FUNDS = 'I don’t have the funds right now';
 const ROLES = ['I run an agency', 'I work in sales or marketing and want to build my own', 'I’m a freelancer or consultant', 'Something else'];
 const INCOMES = ['Under $3K', '$3K – $10K', '$10K – $30K', '$30K+'];
-const FUNDING = ['I have the full amount available to invest now', 'I have part of it and would need a payment plan for the rest', NO_FUNDS];
+const FUNDING = ['Yes, I’m ready to invest now', 'I’d need to discuss a payment plan', 'I have the full amount available to invest now', 'I have part of it and would need a payment plan for the rest', NO_FUNDS];
 
 const clip = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
 

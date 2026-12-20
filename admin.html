@@ -92,6 +92,10 @@ td small{display:block;color:var(--muted);margin-top:2px}
   </form>
   <section id="dash" class="hide">
     <div class="head"><h1>Applications</h1><div style="display:flex;gap:8px"><button id="refresh" class="btn ghost" type="button">Refresh</button><button id="csv" class="btn" type="button">Export CSV</button></div></div>
+    <div id="phases" class="card ab hide">
+      <h2>Two-Phase Offer</h2>
+      <p class="sub" id="phasesStats"></p>
+    </div>
     <div id="ab" class="card ab hide">
       <h2>Split Test: Guarantee</h2>
       <p class="sub" id="abSub">A: $150K in 180 days · B: $75K in 90 days · each visitor counted once per step</p>
@@ -125,6 +129,13 @@ td small{display:block;color:var(--muted);margin-top:2px}
   function pval(x1,n1,x2,n2){if(!n1||!n2)return 1;var p=(x1+x2)/(n1+n2),se=Math.sqrt(p*(1-p)*(1/n1+1/n2));if(!se)return 1;var z=Math.abs(x1/n1-x2/n2)/se;
     var t=1/(1+.3275911*z/Math.SQRT2),e=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-z*z/2);return 1-e}
   function pct(x,n){return n?(100*x/n).toFixed(1)+'%':'–'}
+  function renderPhases(j){
+    var totals={view:0,cta:0,submit:0,qualified:0,booked:0};
+    (j.events||[]).forEach(function(r){totals[r.event]+=Number(r.n)});
+    (j.apps||[]).forEach(function(r){totals.submit+=Number(r.submit);totals.qualified+=Number(r.qualified)});
+    $('phasesStats').textContent=[totals.view+' visitors',totals.cta+' clicked to apply',totals.submit+' applied',totals.qualified+' qualified',totals.booked+' booked a call'].join(' · ');
+    $('phases').classList.remove('hide');
+  }
   function renderAB(j){var c={a:{},b:{}};(j.events||[]).forEach(function(r){if(c[r.variant])c[r.variant][r.event]=r.n});
     (j.apps||[]).forEach(function(r){if(c[r.variant]){c[r.variant].submit=r.submit;c[r.variant].qualified=r.qualified}});
     var A=c.a,B=c.b,na=A.view||0,nb=B.view||0;$('ab').classList.toggle('hide',!(na||nb));if(!(na||nb))return;
@@ -166,7 +177,7 @@ td small{display:block;color:var(--muted);margin-top:2px}
     $('empty').textContent=rows.length?'No applications match.':'No applications yet.';
     $('empty').classList.toggle('hide',v.length>0);
   }
-  function load(){$('derr').classList.add('hide');return api('GET').then(function(j){rows=j.rows||[];show('dash');render();api('GET','?report=ab&test=g1').then(renderAB).catch(function(){})}).catch(function(e){
+  function load(){$('derr').classList.add('hide');return api('GET').then(function(j){rows=j.rows||[];show('dash');render();api('GET','?report=ab&test=two-phase').then(renderPhases).catch(function(){});api('GET','?report=ab&test=g1').then(renderAB).catch(function(){})}).catch(function(e){
     if(e.status===401){setPw('');show('login');$('lerr').textContent=e.message;$('lerr').classList.remove('hide')}
     else if($('dash').classList.contains('hide')){show('login');$('lerr').textContent=e.message;$('lerr').classList.remove('hide')}
     else{$('derr').textContent=e.message;$('derr').classList.remove('hide')}})}
