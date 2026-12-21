@@ -44,8 +44,10 @@
 }
 @media (max-width:700px){
 #organic-opening .nav{min-height:63px;font-size:12px}
-#organic-opening .logo{width:115px}
-#organic-opening nav a:nth-child(2),#organic-opening nav a:nth-child(3){display:none}
+#organic-opening .logo{width:clamp(94px,28vw,115px)}
+#organic-opening nav{gap:clamp(10px,3vw,19px)}
+#organic-opening nav a{display:flex;align-items:center;min-height:44px;white-space:nowrap}
+#organic-opening nav a[href="#results"]{display:none}
 #organic-opening .cs-contours{opacity:.13}
 #organic-opening .opener{padding:37px 0 34px;width:90%}
 #organic-opening .kicker{gap:10px;font-size:clamp(10px,2.77vw,12px);letter-spacing:.1em}
@@ -61,7 +63,7 @@
 #organic-opening .kicker{letter-spacing:.06em}
 #organic-opening .opener{width:92%}
 #organic-opening .nav{font-size:11px}
-#organic-opening .logo{width:106px}
+#organic-opening .logo{width:28vw}
 }
 @media (prefers-reduced-motion:reduce){
 #organic-opening *{transition:none!important}
@@ -110,8 +112,8 @@
 #organic-opening .cs-cover p{font-size:13.5px}
 #organic-opening .approved .opener{padding-block:23px}
 }
-@media (min-width:320px) and (max-width:510px){
-#organic-opening .approved .worth{white-space:nowrap}
+@media (min-width:761px){
+#organic-opening .approved .worth{display:block}
 }
 #organic-opening .organic-rating{display:flex;justify-content:center;padding:20px 16px 0}
 #organic-opening .organic-rating .social{margin:0;color:#c9d5f0}
