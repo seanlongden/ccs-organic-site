@@ -86,8 +86,6 @@
 #organic-opening .cs-emblem{position:absolute;display:block;width:clamp(48px,7.2vw,66px);height:auto;top:50%;left:clamp(14px,2vw,22px);transform:translateY(-50%);filter:drop-shadow(0 6px 7px #1247b43b)}
 #organic-opening .cs-cover h2{font-size:24px;letter-spacing:-.04em;line-height:1.16;text-wrap:balance}
 #organic-opening .cs-cover p{margin:7px auto 0;font-size:15.5px;line-height:1.48;color:#405375;text-wrap:balance}
-#organic-opening .cs-cover a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#8da2cc}
-#organic-opening .cs-cover a:hover{color:var(--cobalt);text-decoration-color:currentColor}
 #organic-opening .cs-cover strong{font-weight:690}
 #organic-opening .approved .apply{margin-top:22px}
 @media (min-width:761px) and (max-height:810px){
@@ -121,10 +119,4 @@
 #organic-opening .organic-rating .social:hover .rate span:last-child{text-decoration:underline}
 #organic-opening .approved .opener{padding-bottom:0}
 #organic-opening .approved{padding-bottom:30px}
-#refund{max-width:min(92vw,560px);max-height:85dvh;background:white;color:var(--body);border-radius:18px;padding:28px 30px 26px;text-align:left;overflow:auto}
-#refund h2{font-size:1.52rem;line-height:1.22;text-wrap:balance;margin:0 0 16px}
-#refund p{margin-bottom:14px;font-size:1rem}
-#refund form{padding:0}
-#refund button{font:700 1rem var(--text);background:var(--cobalt);color:white;border-radius:32px;padding:12px 27px}
-body:has(#refund[open]){overflow:hidden}
-@media(max-width:640px){#organic-opening .organic-rating{padding-top:16px}#organic-opening .approved{padding-bottom:24px}#refund{padding:22px}}
+@media(max-width:640px){#organic-opening .organic-rating{padding-top:16px}#organic-opening .approved{padding-bottom:24px}}

@@ -1276,8 +1276,8 @@ body:has(#ccs-qualification[open]){overflow:hidden}
       <p class="sub">Then Once Proven, We Guarantee It Signs You <strong class="unit">10 Clients</strong> <span class="worth">Worth <strong class="gold">At Least $150,000.</strong></span></p>
       <aside class="cs-cover" aria-labelledby="guarantee-title">
         <svg class="cs-emblem" aria-hidden="true" viewBox="0 0 112 124"><use href="#cs-shield"/></svg>
-        <h2 id="guarantee-title">30-Day <span class="unit">Money-Back</span> <span class="unit">Satisfaction Guarantee</span></h2>
-        <p>If you’ve met the <a href="#refund">terms of your agreement</a> and we haven’t delivered what we promised in Phase 1, you can apply for a <strong>full refund of your starting fee.</strong></p>
+        <h2 id="guarantee-title">Your Initial Payment Is Protected By Our <span class="unit">30-Day</span> <span class="unit">Money-Back</span> Guarantee</h2>
+        <p>If we don't deliver what we've promised to build for you, <strong>you get your money back.</strong></p>
       </aside>
       <a class="apply" data-apply href="https://calendly.com/seanlongden/closing-clients-system-call" aria-haspopup="dialog">See If You Qualify <span aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#cs-next"/></svg></span></a>
     </div>
@@ -1442,8 +1442,8 @@ body:has(#ccs-qualification[open]){overflow:hidden}
       <div class="how-guarantees">
         <div class="how-guarantee">
           <svg aria-hidden="true" focusable="false" viewBox="0 0 112 124"><use href="#cs-shield"></use></svg>
-          <h4>30-Day <span class="how-keep">Money-Back</span> Guarantee</h4>
-          <p>If we don’t deliver what we’ve promised, we’ll put it right or refund your starting fee.</p>
+          <h4>Your Initial Payment Is Protected By Our <span class="how-keep">30-Day</span> <span class="how-keep">Money-Back</span> Guarantee</h4>
+          <p>If we don't deliver what we've promised to build for you, <strong>you get your money back.</strong></p>
         </div>
         <div class="how-guarantee">
           <svg aria-hidden="true" focusable="false" viewBox="0 0 112 124"><use href="#cs-shield"></use></svg>
@@ -1905,23 +1905,10 @@ body:has(#ccs-qualification[open]){overflow:hidden}
   <form method="dialog"><button type="submit">Close</button></form>
 </dialog>
 
-<dialog id="refund" aria-labelledby="refund-title"><h2 id="refund-title">How does the 30-day money-back guarantee work?</h2>
-        <p>If a material Phase 1 deliverable is missing or unusable and you’ve met your obligations, apply in writing with supporting evidence on days 21 to 30. We have ten days to fix the issue. If it remains unresolved and you qualify, we refund the starting fee.</p>
-        <p>The guarantee and any pending application expire once your first qualifying client signs and pays you. The full conditions are in your agreement.</p>
-      <form method="dialog"><button type="submit">Close</button></form></dialog>
 <script>
 (function(){
   const sections = [...document.querySelectorAll("main > section.band")];
   for (const [id, pos] of Object.entries({results:2,guarantees:12,faq:13})) sections[pos].id=id;
-  const dialog=document.querySelector("#refund");
-  document.querySelector(".cs-cover a").addEventListener("click",function(e){
-    e.preventDefault();
-    dialog.showModal();
-  });
-  dialog.addEventListener("click",function(e){if(e.target===dialog){
-    const box = dialog.getBoundingClientRect();
-    if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)dialog.close();
-  }});
   document.querySelectorAll("#how [data-journey-dialog]").forEach(function(opener){
     opener.addEventListener("click",function(){
       const panel=document.getElementById(opener.dataset.journeyDialog);
