@@ -1086,72 +1086,125 @@ dialog button{background:var(--white);color:var(--ink);border:0;border-radius:6p
 <link rel="preload" href="assets/CCSInter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="organic-opening.css">
 <style>
-/* Two phases, with the full automation lists available inline. */
-#how{container-type:inline-size;background:white}
-#how :is(details,li)[id]{scroll-margin-top:28px}
-#how .cs-sheet{
-  --cs-ink:#091834;--cs-text:#344361;
-  --cs-blue:#1c4de1;--cs-paper:#fff;
-  --cs-rule:#d6e0f1;--cs-wash:#f1f6ff;
-  --cs-fill:#1d4ed8;--cs-over:#fff;
-  --cs-gap:17px;
-  color:var(--cs-text);background:var(--cs-paper);font:400 16px/1.52 CCSInter,Inter,Arial,sans-serif;
-  letter-spacing:-.016em;padding:clamp(40px,4.7cqw,64px) clamp(16px,4cqw,40px);max-width:880px;margin:auto;
-  text-align:left;overflow-wrap:break-word;-webkit-font-smoothing:antialiased
+/* Two phases, using the existing deliverable cards and original automation lists. */
+#how{--cs-over:#fff}
+#how :is(details,summary,div)[id]{scroll-margin-top:28px}
+#how .merged-intro{background:#fff;text-align:center;color:var(--body);container:ccs-overview / inline-size}
+#how .ci-map{max-width:980px;margin-inline:auto;padding:clamp(26px,4.9cqi,52px) min(5cqi,48px)}
+#how .ci-map h2{font-size:clamp(28px,5.5cqi,48px);line-height:1.095;letter-spacing:-.046em}
+#how .ci-em,#how .ci-label,#how .ci-join{color:#1c4de1}
+#how .ci-map p{font:400 clamp(15px,2.28cqi,19px)/1.53 var(--text);letter-spacing:-.015em;color:var(--body)}
+#how .ci-map>p{margin:clamp(12px,1.9cqi,22px) auto 0;max-width:32em;text-wrap:balance}
+#how .ci-map>p strong{display:block;font-weight:720;text-wrap:balance}
+#how .ci-map-cols{display:grid;grid-template-columns:minmax(0,1fr) 35px minmax(0,1fr);max-width:780px;margin:clamp(20px,3.7cqi,38px) auto 0}
+#how .ci-stage{display:flex;flex-direction:column;align-items:center;gap:clamp(7px,1.1cqi,14px);padding-inline:min(1cqi,10px)}
+#how .ci-map svg{display:block;flex:none}
+#how .ci-deal{width:clamp(64px,11.2cqi,92px);height:auto;filter:drop-shadow(0 4px 5px #1d4ed820)}
+#how .ci-label{font:760 clamp(10px,1.48cqi,13px)/1.4 var(--text);letter-spacing:.145em;text-transform:uppercase}
+#how .ci-map-cols h3{margin-top:5px;font-size:clamp(19px,3.25cqi,28px);line-height:1.18;letter-spacing:-.035em}
+#how .ci-map-cols p{font-size:clamp(14px,2.04cqi,17px);max-width:20.5em;margin:8px auto 0;line-height:1.45;text-wrap:balance}
+#how .ci-join{display:flex;flex-direction:column;align-items:center;gap:8px;margin-block:5px}
+#how .ci-join::before,#how .ci-join::after{content:"";flex:1;width:1px;background:var(--rule)}
+#how .ci-join svg{width:30px}
+@container ccs-overview (max-width:575px){
+  #how .ci-map>p strong{margin-top:3px}
+  #how .ci-map-cols{grid-template-columns:1fr;gap:18px;margin-top:22px;max-width:410px}
+  #how .ci-stage{flex-direction:row;text-align:left;gap:4cqi;padding:0}
+  #how .ci-stage:last-child{border-top:1px solid var(--rule);padding-top:18px}
+  #how .ci-map-cols :is(p,h3){text-wrap:pretty;margin-inline:0}
+  #how .ci-map-cols p{max-width:none;margin-top:5px}
+  #how .ci-map-cols h3{margin-top:3px}
+  #how .ci-deal{width:clamp(48px,16cqi,78px)}
+  #how .ci-join{display:none}
 }
-#how .cs-sheet *{box-sizing:border-box}
-#how .cs-sheet :is(h2,h3,h4,p,ul,ol,li,summary,details){margin:0;padding:0}
-#how .cs-sheet :is(h2,h3,h4){font-family:CCSManrope,Manrope,CCSInter,Inter,Arial,sans-serif;font-weight:800;color:var(--cs-ink);text-wrap:balance;letter-spacing:-.04em}
-#how .cs-sheet strong{font-weight:730;color:var(--cs-ink)}
-#how .cs-sheet :is(h2,h3) span{color:var(--cs-blue)}
-#how .cs-sheet h2{font-size:clamp(30px,5.4cqw,44px);line-height:1.1;text-align:center}
-#how .cs-sheet .cs-intro{max-width:610px;text-align:center;text-wrap:balance;font-size:1.055em;line-height:1.5;margin:13px auto 32px}
-#how .cs-phase{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:start;column-gap:clamp(22px,4cqw,40px)}
-#how .cs-phase + .cs-phase{border-top:1px solid var(--cs-rule);padding-top:34px;margin-top:34px}
-#how .cs-stamp{background:var(--cs-fill);color:var(--cs-over);padding:10px 9px 11px;text-align:center;border-radius:9px;font:800 19px/1.2 CCSManrope,Manrope,CCSInter,Inter,sans-serif;letter-spacing:-.04em}
-#how .cs-stamp small{font:600 11px/1.4 CCSInter,Inter,Arial,sans-serif;letter-spacing:.035em;display:block;margin-top:3px}
-#how .cs-sheet h3{font-size:clamp(24px,3.55cqw,32px);line-height:1.16}
-#how .cs-sheet h3 span{display:block}
-#how .cs-sheet .cs-lead{margin-top:12px;line-height:1.52;text-wrap:pretty}
-#how .cs-sheet .cs-items{display:grid;gap:var(--cs-gap);list-style:none;margin-top:21px}
-#how .cs-items>li{list-style:none;position:relative;padding-left:18px;line-height:1.52;text-wrap:pretty}
-#how .cs-items>li::before{content:"";position:absolute;background:var(--cs-blue);width:6px;height:6px;top:.58em;left:0;border-radius:50%}
-#how .cs-items>li>strong{letter-spacing:-.023em}
-#how .cs-sheet .cs-example{margin-top:8px;padding:1px 0 1px 13px;border-left:2px solid var(--cs-rule);font-size:.94em;line-height:1.55}
-#how .cs-sheet .cs-example span{white-space:nowrap;color:var(--cs-blue);font-weight:700}
-#how .cs-sheet details{margin-top:8px}
-#how .cs-sheet summary{cursor:pointer;list-style:none;color:var(--cs-blue);font-size:.92em;display:inline-flex;align-items:center;gap:7px;font-weight:660;line-height:1.45;min-height:29px}
-#how .cs-sheet summary::-webkit-details-marker{display:none}
-#how .cs-sheet summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:translateY(-2px) rotate(45deg);margin-left:2px;flex:none}
-#how .cs-sheet details[open] summary::after{transform:translateY(1px) rotate(225deg)}
-#how .cs-bundle{padding:3px 0 4px 14px;border-left:2px solid var(--cs-rule);margin-top:8px;font-size:.93em}
-#how .cs-sheet .cs-bundle h4{font-size:1.08em;margin:14px 0 6px;letter-spacing:-.015em}
-#how .cs-sheet .cs-bundle h4:first-child{margin-top:1px}
-#how .cs-sheet .cs-bundle ol{list-style:decimal;padding-left:25px}
-#how .cs-sheet .cs-bundle li{line-height:1.4;padding:3px 0 3px 3px;list-style:decimal}
-#how .cs-bundle li::marker{color:var(--cs-blue);font-size:.9em}
-#how .cs-promises{margin-top:23px;padding:3px 19px;background:var(--cs-wash);border-radius:11px}
-#how .cs-promise{padding:14px 0;display:grid;grid-template-columns:22px minmax(0,1fr);gap:5px 10px;align-items:center}
-#how .cs-promise + .cs-promise{border-top:1px solid var(--cs-rule)}
-#how .cs-promise svg{color:var(--cs-blue);width:22px;height:auto;display:block}
-#how .cs-promise h4{font-size:1.065em;line-height:1.27;letter-spacing:-.025em}
-#how .cs-promise p{grid-column:2;font-size:.94em;line-height:1.48;text-wrap:pretty}
-#how .cs-sheet .cs-result{margin:21px auto 0;font:800 clamp(21px,3.2cqw,29px)/1.2 CCSManrope,Manrope,CCSInter,Inter,sans-serif;letter-spacing:-.04em;color:var(--cs-ink);text-wrap:balance;text-align:center}
-#how .cs-result span{display:block;color:var(--cs-blue)}
-@container (max-width:610px){
-  #how .cs-sheet{padding:34px 18px 36px;font-size:15.5px}
-  #how .cs-phase{grid-template-columns:minmax(0,1fr);row-gap:14px}
-  #how .cs-stamp{justify-self:start;padding:8px 13px;display:flex;align-items:center;gap:5px;font-size:16px;border-radius:7px}
-  #how .cs-stamp small{font-size:12px;line-height:1.3;letter-spacing:0;margin-top:2px}
-  #how .cs-sheet .cs-intro{font-size:1em;margin:12px auto 25px;text-wrap:pretty}
-  #how .cs-sheet .cs-items{margin-top:17px}
-  #how .cs-items>li{padding-left:14px}
-  #how .cs-sheet .cs-promises{padding-inline:14px}
-  #how .cs-promise{gap:7px 8px}
-  #how .cs-promise p{grid-column:1 / -1}
-  #how .cs-phase + .cs-phase{margin-top:27px;padding-top:27px}
+@container ccs-overview (max-width:324px){
+  #how .ci-stage{gap:3cqi}
+  #how .ci-deal{width:13cqi}
 }
-@media (pointer:coarse){#how .cs-sheet summary{min-height:44px}}
+#how :is(.merged-tasks,.merged-cost,.merged-protect)>p{font-size:1.12rem;line-height:1.55;text-wrap:balance;max-width:655px;margin-inline:auto}
+#how .ds{gap:1.5rem}
+#how .ds+.ds{padding-top:0}
+#how .ds+.ds .merged-head{padding-top:clamp(2.4rem,4.5vw,3.75rem);border-top:1px solid #ccd9f3}
+#how .merged-head{display:grid;text-align:center;justify-items:center;gap:1rem;width:100%}
+#how .merged-phase{display:flex;align-items:center;justify-content:center;gap:1rem;letter-spacing:.14em;font-size:.88rem;font-weight:750;text-transform:uppercase;color:var(--cobalt)}
+#how .merged-phase::before,#how .merged-phase::after{content:"";height:1px;width:clamp(32px,5vw,68px);background:#9ebbf6}
+#how .merged-head h2{max-width:905px;line-height:1.15;text-wrap:balance;letter-spacing:-.041em}
+#how .merged-head .dssub{max-width:690px;color:var(--body)}
+#how .merged-head .dssub+.dssub{margin-top:-.3rem}
+#how .dstot{font-size:clamp(1.07rem,2vw,1.32rem);line-height:1.35;text-wrap:balance}
+#how .dstot span{white-space:nowrap}
+#how .dsc :is(p,li){text-wrap:pretty}
+#how :is(.merged-tasks,.merged-cost,.merged-protect){width:100%;text-align:center;padding:clamp(1.55rem,3.2vw,2.5rem) clamp(1.35rem,3.45vw,2.8rem);border-radius:20px;background:white;box-shadow:0 1px 2px rgba(10,24,56,.06),0 22px 44px -30px rgba(10,24,56,.45)}
+#how :is(.merged-tasks,.merged-cost,.merged-protect)>h3{font-size:clamp(1.55rem,2.7vw,2.08rem);line-height:1.18;letter-spacing:-.036em;max-width:720px;margin:0 auto;text-wrap:balance}
+#how :is(.merged-tasks,.merged-cost,.merged-protect)>p{margin-top:.85rem}
+#how .merged-tasks{color:#dce7ff;background:linear-gradient(112deg,#091935,#152d62)}
+#how .merged-tasks h3{color:white}
+#how .merged-tasks .hl{color:#98c6ff}
+#how .merged-tasks details{margin-top:1.45rem}
+#how .merged-tasks summary{display:flex;align-items:center;justify-content:center;gap:1rem;width:fit-content;max-width:100%;min-height:48px;padding:.85rem 1.5rem;border-radius:999px;margin:auto;background:#fff;color:var(--cobalt-deep);font:800 1.04rem/1.35 var(--display);letter-spacing:-.015em;cursor:pointer;list-style:none}
+#how .merged-tasks summary::-webkit-details-marker{display:none}
+#how .merged-tasks summary::after{content:"";width:9px;height:9px;flex:none;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#how .merged-tasks details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+#how .merged-tasks summary:hover{background:#eaf2ff}
+#how .merged-tasks summary:focus-visible{outline:3px solid #96c1ff;outline-offset:4px}
+#how .cs-bundle{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:1.6rem 2.2rem;text-align:left;background:white;border-radius:14px;margin-top:1.65rem;padding:clamp(1.15rem,3vw,2.1rem);color:var(--body);font-size:1rem}
+#how .cs-bundle h4{font:800 1.19rem/1.26 var(--display);letter-spacing:-.024em;color:var(--ink);margin:0 0 .65rem}
+#how .cs-bundle ol{list-style:decimal outside;padding-left:1.7rem}
+#how .cs-bundle li{line-height:1.44;padding:.19rem 0 .19rem .24rem;text-wrap:pretty}
+#how .cs-bundle li::marker{color:var(--cobalt);font-weight:700}
+#how .merged-rates{margin:1.65rem auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--pale);border-radius:15px;padding:1.45rem 0}
+#how .merged-rates div{padding:0 1.25rem}
+#how .merged-rates div+div{border-left:1px solid #c1d1f0}
+#how .merged-rates dt{font:800 1.13rem/1.35 var(--display);letter-spacing:-.027em;color:var(--ink)}
+#how .merged-rates dd{margin:0;font-size:1rem;line-height:1.45;text-wrap:balance}
+#how .merged-rates b{display:block;font:800 clamp(2rem,3.2vw,2.65rem)/1.16 var(--display);letter-spacing:-.048em;color:var(--cobalt);margin:.55rem 0;white-space:nowrap}
+#how .merged-rates small{font-size:.58em;letter-spacing:-.025em}
+#how .merged-cost p.merged-total{font:800 clamp(1.2rem,2vw,1.45rem)/1.38 var(--display);color:var(--ink);letter-spacing:-.022em}
+#how .merged-total strong{font-weight:800;color:var(--cobalt);white-space:nowrap}
+#how .cs-promises{margin-top:1.5rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;text-align:left}
+#how .cs-promise{display:grid;align-content:start;align-items:center;grid-template-columns:32px minmax(0,1fr);gap:.75rem .8rem;border:1px solid #c9dcff;border-radius:15px;padding:1.55rem;background:linear-gradient(112deg,#e5f0ff,#f3f7ff)}
+#how .cs-promise h4{margin:0;font:800 1.25rem/1.22 var(--display);letter-spacing:-.032em;color:var(--ink);text-wrap:balance}
+#how .cs-promise p{grid-column:1/-1;font-size:1.045rem;line-height:1.48;text-wrap:pretty}
+#how .cs-promise p+p{margin-top:-.2rem}
+#how .cs-promise svg{color:var(--cobalt);display:block;width:32px;height:35px}
+#how .cs-promise:only-child{grid-column:1/-1}
+#how .cs-promise:only-child p{grid-column:2}
+#how .merged-last p.merged-result{font:800 clamp(1.8rem,3.5vw,2.5rem)/1.17 var(--display);letter-spacing:-.042em;color:var(--ink);max-width:none;margin-top:2.1rem}
+#how .merged-result .hl{display:block;margin:.1em 0}
+@media(max-width:860px){
+  #how .ds{gap:1.23rem}
+  #how .merged-head{gap:.9rem}
+  #how .merged-head h2{max-width:680px}
+  #how :is(.merged-tasks,.merged-cost,.merged-protect)>p{font-size:1.04rem}
+  #how .merged-rates div{padding-inline:.8rem}
+  #how .cs-promises{grid-template-columns:1fr}
+  #how .cs-promise p{grid-column:2}
+  #how .merged-tasks summary{font-size:1rem;gap:.8rem;padding:.85rem 1.2rem}
+}
+@media(max-width:740px){
+  #how .cs-bundle{grid-template-columns:1fr;gap:1.3rem}
+  #how .merged-rates{grid-template-columns:1fr;padding:.1rem 1rem;margin-block:1.2rem}
+  #how .merged-rates div{padding:1rem .2rem}
+  #how .merged-rates div+div{border:0;border-top:1px solid #c1d1f0}
+  #how .merged-rates b{margin:.22rem 0 .32rem}
+}
+@media(max-width:560px){
+  #how .merged-phase{font-size:.78rem}
+  #how .dstot{padding:.9rem 1rem;border-radius:16px;margin:0}
+  #how .merged-head h2{font-size:clamp(1.48rem,6.55vw,1.75rem);line-height:1.19}
+  #how .merged-head h2 .hl{display:block;margin-top:.16rem}
+  #how :is(.merged-tasks,.merged-cost,.merged-protect){padding:1.55rem 1.12rem}
+  #how :is(.merged-tasks,.merged-cost,.merged-protect)>h3{font-size:1.4rem}
+  #how .merged-cost p.merged-total{font-size:1.17rem}
+  #how .cs-promise{padding:1.08rem;grid-template-columns:26px minmax(0,1fr);gap:.65rem}
+  #how .cs-promise svg{width:26px;height:28px}
+  #how .cs-promise h4{font-size:1.14rem}
+  #how .cs-promise p,#how .cs-promise:only-child p{grid-column:1/-1;font-size:1rem}
+  #how .merged-tasks summary{width:100%;text-wrap:balance;padding:.75rem 1rem}
+  #how .cs-bundle{margin:1.25rem -.45rem -.45rem;padding:1rem .85rem}
+  #how .merged-last p.merged-result{font-size:1.7rem;margin-top:1.65rem}
+}
+
 #ccs-qualification{max-width:min(92vw,570px);max-height:86vh;max-height:86dvh;background:white;color:var(--body);border-radius:18px;padding:clamp(22px,4vw,30px);text-align:left;overflow:auto;overscroll-behavior:contain}
 #ccs-qualification h2{font-size:1.52rem;line-height:1.22;text-wrap:balance;margin:0 0 16px}
 #ccs-qualification p{margin-bottom:14px;font-size:1rem;line-height:1.5}
@@ -1356,236 +1409,497 @@ body:has(#ccs-qualification[open]){overflow:hidden}
 </section>
 
 <!-- How the two phases work -->
-<section id="how" aria-labelledby="ccs-how-title">
-  <div class="cs-sheet">
-    <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<section class="band pale" id="how" aria-labelledby="ccs-how-title">
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
       <symbol id="ccs-walkthrough-shield" viewBox="0 0 24 26">
         <path d="M12 1.5C8.4 3.6 5.7 4.3 2 5v7c0 6.4 5.4 10.4 10 12.5C16.6 22.4 22 18.4 22 12V5c-3.7-.7-6.4-1.4-10-3.5Z" fill="currentColor"/>
         <path d="m7.4 12.6 3.1 3.2 6.3-6.5" fill="none" stroke="var(--cs-over)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
       </symbol>
     </defs></svg>
-    <h2 id="ccs-how-title">How Does <span>This Work?</span></h2>
-    <p class="cs-intro">We’ve split the programme into two phases so you <strong>get paid for your first $15K+ acquisition system</strong> before you pay us in full.</p>
-    <article class="cs-phase" aria-labelledby="ccs-first-title">
-      <div class="cs-stamp">Phase 1 <small>of 2</small></div>
-      <div>
-        <h3 id="ccs-first-title">We’ll Build Your Business And Guarantee You <span>Sign Your First Paying Client</span></h3>
-        <p class="cs-lead">You start with a <strong>small one-off fee.</strong> Here’s what we’ll put together for you.</p>
-        <ul class="cs-items">
-          <li><strong>Who can afford to pay you $15K+?</strong> We’ll identify mid-market companies where one new customer could cover your fee and show you who to approach.</li>
-          <li><strong>Your $15K+ offer.</strong> We’ll build your pitch around an acquisition system your client owns. You get paid upfront to build it and prove it works by booking qualified sales calls.</li>
-          <li><strong>Three ways to get paid by the same client.</strong> We’ll set your fees and agree what triggers each payment.
-            <p class="cs-example">For example, you could charge <span>$7,500</span> to build it, <span>$3,500 a month</span> to run it and <span>$10,000</span> to bring it in-house.</p>
-          </li>
-          <li><strong>Your cold email and follow-up.</strong> We’ll help you write both. The first pitches the outcome. The second offers to show buyers who you’d target and the exact emails you’d send.</li>
-          <li id="automation"><strong id="automation-title">Your automated outreach.</strong> You supply the prospect data and launch the campaigns. We’ll help you set up your AI with our files to research buyers, personalise emails, handle replies and book calls.
-            <details id="automation-phase-1">
-              <summary id="auto-acquire">See all 47 tasks you can automate</summary>
-              <div class="cs-bundle">
-                <h4>Finding the right buyers</h4>
-                <ol start="1">
-                  <li>Researching your target markets</li>
-                  <li>Identifying the problems your prospects want solved</li>
-                  <li>Identifying buying signals</li>
-                  <li>Scraping company websites</li>
-                  <li>Researching individual companies</li>
-                  <li>Scoring companies against your targeting criteria</li>
-                  <li>Identifying relevant decision-makers</li>
-                  <li>Qualifying individual prospects</li>
-                </ol>
-                <h4>Preparing your prospect lists</h4>
-                <ol start="9">
-                  <li>Building targeted prospect lists from your data</li>
-                  <li>Removing duplicate prospects</li>
-                  <li>Removing unsuitable prospects</li>
-                  <li>Verifying email addresses</li>
-                </ol>
-                <h4>Emails and follow-ups</h4>
-                <ol start="13">
-                  <li>Writing your cold email campaigns</li>
-                  <li>Personalising emails for each prospect</li>
-                  <li>Writing your follow-up sequences</li>
-                </ol>
-                <h4>Campaign setup and monitoring</h4>
-                <ol start="16">
-                  <li>Setting up your sending inboxes</li>
-                  <li>Uploading prospect lists</li>
-                  <li>Building your campaigns</li>
-                  <li>Configuring campaign settings</li>
-                  <li>Launching approved campaigns</li>
-                  <li>Monitoring campaign performance</li>
-                  <li>Identifying your best-performing campaigns</li>
-                  <li>Identifying when you need fresh leads</li>
-                </ol>
-                <h4>LinkedIn prospecting</h4>
-                <ol start="24">
-                  <li>Researching buying signals on LinkedIn</li>
-                  <li>Finding active decision-makers on LinkedIn</li>
-                  <li>Building LinkedIn prospect lists</li>
-                  <li>Writing personalised connection requests</li>
-                  <li>Writing LinkedIn outreach messages</li>
-                  <li>Tracking LinkedIn outreach results</li>
-                </ol>
-                <h4>Replies and booked calls</h4>
-                <ol start="30">
-                  <li>Reading incoming email replies</li>
-                  <li>Categorising responses</li>
-                  <li>Qualifying interested prospects</li>
-                  <li>Drafting answers to prospect questions</li>
-                  <li>Drafting responses to objections</li>
-                  <li>Following up with interested leads</li>
-                  <li>Reactivating old sales conversations</li>
-                  <li>Checking your calendar availability</li>
-                  <li>Sending authorised responses</li>
-                  <li>Booking qualified sales calls</li>
-                </ol>
-                <h4>Sales calls and proposals</h4>
-                <ol start="40">
-                  <li>Researching prospects before your sales calls</li>
-                  <li>Preparing personalised sales call briefs</li>
-                  <li>Creating bespoke pre-call presentations</li>
-                  <li>Analysing discovery call transcripts</li>
-                  <li>Identifying agreed next steps</li>
-                  <li>Writing post-call follow-up emails</li>
-                  <li>Generating bespoke client proposals</li>
-                  <li>Preparing you for proposal review calls</li>
-                </ol>
-              </div>
-            </details>
-          </li>
-          <li><strong>What to say when they ask, “Can we just pay per call?”</strong> You get our sales scripts, discovery questions and proposal template. We’ll review your calls and help you close the deal.</li>
-        </ul>
-        <div class="cs-promises">
-          <div class="cs-promise">
-            <svg viewBox="0 0 24 26" aria-hidden="true"><use href="#ccs-walkthrough-shield"/></svg>
-            <h4>30-Day Money-Back Guarantee</h4>
-            <p>Your initial payment is protected. If we don’t deliver what we’ve promised to build for you, <strong>you get your money back.</strong></p>
+  <div class="merged-intro">
+    <div class="ci-map">
+      <h2 id="ccs-how-title">How Does <span class="ci-em">This Work?</span></h2>
+      <p>You start with a small one-time fee. <strong>Your first client pays you before you pay us again.</strong></p>
+      <div class="ci-map-cols">
+        <div class="ci-stage">
+          <svg class="ci-deal" viewBox="0 0 94 80" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="ci-paper1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dfebff"/></linearGradient>
+              <linearGradient id="ci-cap1" x1=".1" y1=".05" x2=".5" y2="1"><stop stop-color="#80acff"/><stop offset=".5" stop-color="#2e62f4"/><stop offset="1" stop-color="#143ec5"/></linearGradient>
+            </defs>
+            <g transform="rotate(-7 43 39)">
+              <rect x="19" y="9" width="49" height="62" rx="6" fill="#b5ccff" stroke="#82a8ff"/>
+              <rect x="19" y="6" width="49" height="62" rx="6" fill="url(#ci-paper1)" stroke="#9abaff"/>
+              <path d="M28 18H44" stroke="#3868ed" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M28 28H58 M28 34H53 M28 40H56 M28 59H58" stroke="#b1c8f6" stroke-width="2.3" stroke-linecap="round"/>
+              <path d="M28 55C34 53 40 40 36 45C32 50 31 63 40 51C41 59 45 46 46 53C47 55 50 53 53 52" stroke="#244ecc" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <circle cx="67" cy="56" r="15.5" fill="url(#ci-cap1)" stroke="white" stroke-width="2.4"/>
+            <path d="M60.5 56L65.2 60.7L74.2 51.2" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="ci-side">
+            <div class="ci-label">Phase 1</div>
+            <h3>Your First $15K+ Deal</h3>
+            <p>We’ll build your offer and help you sell your first acquisition system.</p>
           </div>
-          <div class="cs-promise">
-            <svg viewBox="0 0 24 26" aria-hidden="true"><use href="#ccs-walkthrough-shield"/></svg>
-            <h4>First Paying Client Guarantee</h4>
-            <p>We’ll work with you at no extra charge until you sign your first $15K+ deal and get paid. <strong>Only then is your next payment to us due.</strong></p>
+        </div>
+        <div class="ci-join" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15.5" fill="#fff" stroke="#c3d4fd"/><path d="M9 16H23M17 10L23 16L17 22" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="ci-stage">
+          <svg class="ci-deal" viewBox="0 0 94 80" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="ci-paper2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d8e8ff"/></linearGradient>
+              <linearGradient id="ci-cap2" x1=".15" y1=".02" x2=".47" y2="1"><stop stop-color="#80acff"/><stop offset=".5" stop-color="#2e62f4"/><stop offset="1" stop-color="#143ec5"/></linearGradient>
+            </defs>
+            <g transform="rotate(-15 44 53)"><rect x="12" y="8" width="43" height="56" rx="5" fill="#94b9ff" stroke="#6496fb"/><path d="M18 17H41M18 24H41" stroke="#dceaff" stroke-width="2.5" stroke-linecap="round"/></g>
+            <g transform="rotate(-3 46 39)"><rect x="22" y="5" width="45" height="60" rx="5" fill="#c8dfff" stroke="#7ca5fb"/><path d="M29 15H46M29 24H58" stroke="#f5f9ff" stroke-width="2.5" stroke-linecap="round"/></g>
+            <g transform="rotate(10 55 39)">
+              <rect x="32" y="9" width="45" height="60" rx="5" fill="#adcbff" stroke="#89b0ff"/>
+              <rect x="32" y="7" width="45" height="60" rx="5" fill="url(#ci-paper2)" stroke="#9abaff"/>
+              <path d="M40 19H55" stroke="#3868ed" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M40 29H68M40 35H63M40 41H66M40 58H66" stroke="#b1c8f6" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M40 54C46 52 52 40 48 45C44 50 43 62 52 50C53 59 57 47 58 53" stroke="#244ecc" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <circle cx="71" cy="56" r="15.5" fill="url(#ci-cap2)" stroke="white" stroke-width="2.4"/>
+            <path d="M64.5 56L69.2 60.7L78.2 51.2" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="ci-side">
+            <div class="ci-label">Phase 2</div>
+            <h3>From 1 To 10 Clients</h3>
+            <p>We’ll help you automate delivery and sign nine more clients worth $15K+ each.</p>
           </div>
         </div>
       </div>
-    </article>
-    <article class="cs-phase" aria-labelledby="ccs-ten-title">
-      <div class="cs-stamp">Phase 2 <small>of 2</small></div>
-      <div>
-        <h3 id="ccs-ten-title">We’ll Help You Automate Delivery And Go <span>From 1 To 10 Paying Clients</span></h3>
-        <p class="cs-lead">Once your first client pays you, you join the full programme. We’ll help you automate the work you’ve just sold so <strong>you have time to sell it again.</strong></p>
-        <ul class="cs-items">
-          <li><strong>Find more buyers like your client’s best customers.</strong> We’ll help you use our files with your AI to find similar companies, qualify prospects and verify emails.</li>
-          <li><strong>Launch their campaigns.</strong> Your AI sets up inboxes, writes personalised emails and follow-ups, then launches the campaigns you approve.</li>
-          <li><strong>Turn replies into qualified calls.</strong> Your AI qualifies buyers, drafts replies, follows up and books calls in your client’s calendar.</li>
-          <li><strong>Catch problems early.</strong> Your AI flags drops in deliverability, blacklisted domains and campaigns running low on prospects.</li>
-          <li><strong>Your AI Client Success Manager.</strong> It tracks each account and prepares the weekly reports you’d otherwise spend Friday pulling together.
-            <details id="automation-phase-2">
-              <summary id="auto-deliver">See all 38 tasks you can automate</summary>
-              <div class="cs-bundle">
-                <h4>Researching your client’s buyers</h4>
-                <ol start="1">
-                  <li>Researching your client’s target market</li>
-                  <li>Identifying their ideal customers</li>
-                  <li>Researching potential buyers</li>
-                  <li>Identifying relevant buying signals</li>
-                  <li>Scraping company information</li>
-                </ol>
-                <h4>Prospect lists and verification</h4>
-                <ol start="6">
-                  <li>Building targeted prospect lists</li>
-                  <li>Qualifying prospects against client requirements</li>
-                  <li>Cleaning prospect data</li>
-                  <li>Verifying email addresses</li>
-                </ol>
-                <h4>Personalised campaigns</h4>
-                <ol start="10">
-                  <li>Writing client campaigns</li>
-                  <li>Personalising individual emails</li>
-                  <li>Creating follow-up sequences</li>
-                </ol>
-                <h4>Setup and launch</h4>
-                <ol start="13">
-                  <li>Configuring sending inboxes</li>
-                  <li>Uploading campaign data</li>
-                  <li>Building campaigns</li>
-                  <li>Configuring campaign settings</li>
-                  <li>Launching approved campaigns</li>
-                </ol>
-                <h4>Campaign performance and deliverability</h4>
-                <ol start="18">
-                  <li>Monitoring campaign performance</li>
-                  <li>Identifying winning campaigns</li>
-                  <li>Monitoring remaining prospect lists</li>
-                  <li>Monitoring email deliverability</li>
-                  <li>Checking domain health</li>
-                  <li>Identifying blacklisted domains</li>
-                  <li>Flagging campaigns requiring attention</li>
-                </ol>
-                <h4>Inbox management and bookings</h4>
-                <ol start="25">
-                  <li>Managing incoming replies</li>
-                  <li>Categorising prospect responses</li>
-                  <li>Qualifying interested buyers</li>
-                  <li>Drafting personalised responses</li>
-                  <li>Following up with interested prospects</li>
-                  <li>Reactivating previous conversations</li>
-                  <li>Checking client calendar availability</li>
-                  <li>Booking sales calls for your clients</li>
-                </ol>
-                <h4>Client success and reporting</h4>
-                <ol start="33">
-                  <li>Monitoring individual client performance</li>
-                  <li>Maintaining context for each client account</li>
-                  <li>Identifying accounts requiring attention</li>
-                  <li>Preparing client updates</li>
-                  <li>Generating weekly performance reports</li>
-                  <li>Highlighting issues that need resolving</li>
-                </ol>
-              </div>
-            </details>
-          </li>
-          <li><strong>A handover you can charge for.</strong> Once the campaigns work, you can install the system in your client’s business and train their team to run it.</li>
-          <li><strong>180 days with Sean and Matt to sign the next 9.</strong> We’ll help you scale the outreach that won your first client and refine your pitch. You get three live group calls a week and individual feedback in your private Slack channel.</li>
-        </ul>
-        <div class="cs-promises">
-          <div class="cs-promise">
-            <svg viewBox="0 0 24 26" aria-hidden="true"><use href="#ccs-walkthrough-shield"/></svg>
-            <h4>10-Client Guarantee</h4>
-            <p><strong>Your first client counts.</strong> We guarantee you’ll sign 9 more $15K+ clients in 180 days or we’ll keep coaching you for free until you do.</p>
-          </div>
-        </div>
-        <p class="cs-result">10 Paying Clients Worth <span>At Least $150,000 Combined.</span></p>
-      </div>
-    </article>
+    </div>
   </div>
+
+  <article class="ds" aria-labelledby="ccs-first-title">
+    <div class="merged-head">
+      <div class="merged-phase">Phase 1 of 2</div>
+      <h2 id="ccs-first-title">We’ll Build Your Business, Automate The Work With AI And <span class="hl">Guarantee You Sign Your First Paying Client.</span></h2>
+      <p class="dssub">Whilst you continue serving the clients paying you today, we’ll build everything you need to start selling <strong>$15K+ acquisition systems.</strong></p>
+    </div>
+    <p class="dstot"><span><b>6</b> Parts.</span> <b>31</b> Things We’ll Build, Automate And Set Up With You.</p>
+    <ol class="dslist" role="list">
+      <li class="dsc">
+        <div class="dsl">
+          <span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span>
+          <span class="dsp">Part 1 of 6</span>
+          <h3>Your New Target Markets</h3>
+          <p>Know exactly who to approach and why they can afford to pay you $15K+.</p>
+        </div>
+        <ul aria-label="What We’ll Do For You" role="list">
+          <li>Identify the most attractive industries for your experience.</li>
+          <li>Identify companies where one new customer could cover your entire fee.</li>
+          <li>Define exactly what makes a company worth approaching.</li>
+          <li>Identify the decision-makers you need to reach.</li>
+        </ul>
+      </li>
+      <li class="dsc">
+        <div class="dsl">
+          <span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></span>
+          <span class="dsp">Part 2 of 6</span>
+          <h3>Your $15K+ Acquisition System Offer</h3>
+          <p>Give businesses a compelling reason to pay you thousands upfront.</p>
+        </div>
+        <ul aria-label="What We’ll Do For You" role="list">
+          <li>Build your offer around the outcome your buyers want.</li>
+          <li>Write the exact offer you’ll put in front of them.</li>
+          <li>Define what you’ll build and deliver.</li>
+          <li>Establish how you’ll prove it works.</li>
+          <li>Position ownership of the system as a reason to buy.</li>
+        </ul>
+      </li>
+      <li class="dsc">
+        <div class="dsl">
+          <span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v11"/><path d="M14.8 9.4c0-1.1-1.2-1.9-2.8-1.9s-2.8.8-2.8 2 1.100 1.800 2.800 2.100 2.800.9 2.800 2.100-1.200 2-2.800 2-2.800-.800-2.800-1.900"/></svg></span>
+          <span class="dsp">Part 3 of 6</span>
+          <h3>Your Pricing &amp; Deal Structure</h3>
+          <p>Get paid three times by the same client.</p>
+        </div>
+        <ul aria-label="What We’ll Do For You" role="list">
+          <li>Set your upfront build fee.</li>
+          <li>Set your monthly management fee.</li>
+          <li>Set your installation and handover fee.</li>
+          <li>Structure your payments and milestones.</li>
+          <li>Create your guarantee and commercial terms.</li>
+        </ul>
+      </li>
+      <li class="dsc">
+        <div class="dsl">
+          <span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.500 7.500l8.500 6 8.500-6"/></svg></span>
+          <span class="dsp">Part 4 of 6</span>
+          <h3>Your Automated Client Acquisition Campaigns</h3>
+          <p>Get your new offer in front of companies that can afford to buy it.</p>
+        </div>
+        <ul aria-label="What We’ll Do For You" role="list">
+          <li>Develop your outreach strategy.</li>
+          <li>Automate prospect research and qualification.</li>
+          <li>Automate list building using your prospect data.</li>
+          <li>Write your cold emails and follow-ups with you.</li>
+          <li>Help you build and configure your campaigns.</li>
+          <li>Automate inbox management and lead follow-up.</li>
+          <li>Automate qualified sales call bookings.</li>
+        </ul>
+      </li>
+      <li class="dsc">
+        <div class="dsl">
+          <span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg></span>
+          <span class="dsp">Part 5 of 6</span>
+          <h3>Your Entire Sales Process</h3>
+          <p>Know exactly what to say on a sales call and how to justify charging $15K+.</p>
+        </div>
+        <ul aria-label="What We’ll Do For You" role="list">
+          <li>Give you our sales scripts and recorded call examples.</li>
+          <li>Give you our discovery framework.</li>
+          <li>Build your sales pitch.</li>
+          <li>Give you your proposal template.</li>
+          <li>Show you how to present your pricing and deal structure.</li>
+        </ul>
+      </li>
+      <li class="dsc">
+        <div class="dsl">
+          <span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.200V16c0 1.500 2.700 3 6 3s6-1.500 6-3v-4.800"/><path d="M22 9v5"/></svg></span>
+          <span class="dsp">Part 6 of 6</span>
+          <h3>Your Personal Sales Coaching</h3>
+          <p>Get direct feedback from Sean and Matt on the conversations that could make you thousands.</p>
+        </div>
+        <ul aria-label="What We’ll Do For You" role="list">
+          <li>Train you to sell acquisition systems.</li>
+          <li>Show you how to present higher fees confidently.</li>
+          <li>Coach you through price and performance objections.</li>
+          <li>Review your actual sales calls.</li>
+          <li>Tell you exactly what to improve before your next one.</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="merged-tasks" id="automation" role="group" aria-labelledby="automation-title">
+      <h3 id="automation-title"><span class="hl">47 Tasks You Can Automate With AI</span> Before You Even Sign Your First Client.</h3>
+      <p>We’ll give you our Closing Clients System files and help you set up your AI to handle everything from prospect research and personalised outreach to follow-ups, sales call preparation and proposals.</p>
+      <details id="automation-phase-1">
+        <summary id="auto-acquire">See All 47 Tasks You Can Automate</summary>
+        <div class="cs-bundle">
+          <div>
+            <h4>Finding the right buyers</h4>
+            <ol start="1">
+              <li>Researching your target markets</li>
+              <li>Identifying the problems your prospects want solved</li>
+              <li>Identifying buying signals</li>
+              <li>Scraping company websites</li>
+              <li>Researching individual companies</li>
+              <li>Scoring companies against your targeting criteria</li>
+              <li>Identifying relevant decision-makers</li>
+              <li>Qualifying individual prospects</li>
+            </ol>
+          </div>
+          <div>
+            <h4>Preparing your prospect lists</h4>
+            <ol start="9">
+              <li>Building targeted prospect lists from your data</li>
+              <li>Removing duplicate prospects</li>
+              <li>Removing unsuitable prospects</li>
+              <li>Verifying email addresses</li>
+            </ol>
+          </div>
+          <div>
+            <h4>Emails and follow-ups</h4>
+            <ol start="13">
+              <li>Writing your cold email campaigns</li>
+              <li>Personalising emails for each prospect</li>
+              <li>Writing your follow-up sequences</li>
+            </ol>
+          </div>
+          <div>
+            <h4>Campaign setup and monitoring</h4>
+            <ol start="16">
+              <li>Setting up your sending inboxes</li>
+              <li>Uploading prospect lists</li>
+              <li>Building your campaigns</li>
+              <li>Configuring campaign settings</li>
+              <li>Launching approved campaigns</li>
+              <li>Monitoring campaign performance</li>
+              <li>Identifying your best-performing campaigns</li>
+              <li>Identifying when you need fresh leads</li>
+            </ol>
+          </div>
+          <div>
+            <h4>LinkedIn prospecting</h4>
+            <ol start="24">
+              <li>Researching buying signals on LinkedIn</li>
+              <li>Finding active decision-makers on LinkedIn</li>
+              <li>Building LinkedIn prospect lists</li>
+              <li>Writing personalised connection requests</li>
+              <li>Writing LinkedIn outreach messages</li>
+              <li>Tracking LinkedIn outreach results</li>
+            </ol>
+          </div>
+          <div>
+            <h4>Replies and booked calls</h4>
+            <ol start="30">
+              <li>Reading incoming email replies</li>
+              <li>Categorising responses</li>
+              <li>Qualifying interested prospects</li>
+              <li>Drafting answers to prospect questions</li>
+              <li>Drafting responses to objections</li>
+              <li>Following up with interested leads</li>
+              <li>Reactivating old sales conversations</li>
+              <li>Checking your calendar availability</li>
+              <li>Sending authorised responses</li>
+              <li>Booking qualified sales calls</li>
+            </ol>
+          </div>
+          <div>
+            <h4>Sales calls and proposals</h4>
+            <ol start="40">
+              <li>Researching prospects before your sales calls</li>
+              <li>Preparing personalised sales call briefs</li>
+              <li>Creating bespoke pre-call presentations</li>
+              <li>Analysing discovery call transcripts</li>
+              <li>Identifying agreed next steps</li>
+              <li>Writing post-call follow-up emails</li>
+              <li>Generating bespoke client proposals</li>
+              <li>Preparing you for proposal review calls</li>
+            </ol>
+          </div>
+        </div>
+      </details>
+    </div>
+    <div class="merged-cost">
+      <h3>Your First Client Alone Could <span class="hl">Cover The Cost Of The Entire Programme.</span></h3>
+      <p>Here’s an example of what you could charge just one client.</p>
+      <dl class="merged-rates">
+        <div><dt>Build &amp; Prove</dt><dd><b>$7,500</b> To build their system and prove it works</dd></div>
+        <div><dt>Run &amp; Manage</dt><dd><b>$3,500<small>/mo</small></b> To run it on their behalf</dd></div>
+        <div><dt>Install &amp; Handover</dt><dd><b>$10,000</b> To install it and train their team</dd></div>
+      </dl>
+      <p class="merged-total">The build fee and just three months of management alone would be worth <strong>$18,000 to you.</strong></p>
+      <p>That’s enough to cover the entire programme, before you even charge them to bring it in-house.</p>
+    </div>
+    <div class="merged-protect">
+      <h3>And You’re Protected By <span class="hl">Two Guarantees.</span></h3>
+      <div class="cs-promises">
+        <div class="cs-promise">
+          <svg viewBox="0 0 24 26" aria-hidden="true"><use href="#ccs-walkthrough-shield"/></svg>
+          <h4>30-Day Money-Back Guarantee</h4>
+          <p>Your initial payment is protected. If we don’t deliver what we’ve promised to build for you, <strong>you get your money back.</strong></p>
+        </div>
+        <div class="cs-promise">
+          <svg viewBox="0 0 24 26" aria-hidden="true"><use href="#ccs-walkthrough-shield"/></svg>
+          <h4>First Paying Client Guarantee</h4>
+          <p>We’ll work with you at no extra charge until you sign your first $15K+ acquisition system deal and get paid.</p>
+          <p><strong>Only then is your next payment to us due.</strong></p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="ds" aria-labelledby="ccs-ten-title">
+    <div class="merged-head">
+      <div class="merged-phase">Phase 2 of 2</div>
+      <h2 id="ccs-ten-title">Now We’ve Proven You Can Sell It, We’ll Automate Delivery And <span class="hl">Guarantee You Go From 1 To 10 Paying Clients.</span></h2>
+      <p class="dssub">You’ve signed your first client. You’ve been paid. You know the business model works for you.</p>
+      <p class="dssub">Now, the last thing you want is to spend all your time delivering for that client and have no time left to sign the next one.</p>
+      <p class="dssub"><strong>That’s why we’ll help you automate the work you’ve just sold.</strong></p>
+    </div>
+    <ol class="dslist" role="list">
+      <li class="dsc">
+        <div class="dsl">
+          <span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1" fill="var(--cobalt)"/><path d="m9 14 2 2 4-5"/></svg></span>
+          <span class="dsp">Part 1 of 6</span>
+          <h3>Your Client Onboarding &amp; Fulfilment System</h3>
+          <p>Know exactly what to do the moment a new client pays you.</p>
+        </div>
+        <ul aria-label="What We’ll Do For You" role="list">
+          <li>Give you our client fulfilment files.</li>
+          <li>Help you establish your client’s target market and ideal customers.</li>
+          <li>Identify companies similar to their best existing customers.</li>
+          <li>Help you configure your AI around their business and offer.</li>
+        </ul>
+      </li>
+      <li class="dsc">
+        <div class="dsl">
+          <span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l7 3 3.5 7L21 3ZM10 13.5 21 3"/></svg></span>
+          <span class="dsp">Part 2 of 6</span>
+          <h3>Your Automated Campaign Delivery</h3>
+          <p>Launch campaigns for new clients without rebuilding everything from scratch.</p>
+        </div>
+        <ul aria-label="What We’ll Do For You" role="list">
+          <li>Automate prospect research.</li>
+          <li>Automate list building and email verification.</li>
+          <li>Automate personalised campaign writing.</li>
+          <li>Automate follow-up sequences.</li>
+          <li>Automate campaign setup and approved launches.</li>
+        </ul>
+      </li>
+      <li class="dsc">
+        <div class="dsl">
+          <span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h5l2 3h4l2-3h5M4 20h16a1 1 0 0 0 1-1v-6L18 5H6l-3 8v6a1 1 0 0 0 1 1Z"/></svg></span>
+          <span class="dsp">Part 3 of 6</span>
+          <h3>Your AI Inbox Manager</h3>
+          <p>Turn interested replies into booked sales calls without spending your day inside client inboxes.</p>
+        </div>
+        <ul aria-label="What We’ll Do For You" role="list">
+          <li>Categorise incoming replies.</li>
+          <li>Qualify interested prospects.</li>
+          <li>Draft personalised responses.</li>
+          <li>Follow up with interested buyers.</li>
+          <li>Reactivate old conversations.</li>
+          <li>Book qualified calls into your clients’ calendars.</li>
+        </ul>
+      </li>
+      <li class="dsc">
+        <div class="dsl">
+          <span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 16v-4m5 4V7m5 9V9"/></svg></span>
+          <span class="dsp">Part 4 of 6</span>
+          <h3>Your AI Client Success Manager</h3>
+          <p>Manage more clients without spending every Friday putting together reports.</p>
+        </div>
+        <ul aria-label="What We’ll Do For You" role="list">
+          <li>Monitor campaign performance.</li>
+          <li>Identify campaigns that need attention.</li>
+          <li>Monitor inbox and domain health.</li>
+          <li>Flag deliverability issues.</li>
+          <li>Prepare client updates.</li>
+          <li>Generate weekly performance reports.</li>
+        </ul>
+      </li>
+      <li class="dsc">
+        <div class="dsl">
+          <span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4m-3.6-10.5 2.4 2.4 4.8-5"/></svg></span>
+          <span class="dsp">Part 5 of 6</span>
+          <h3>Your System Installation &amp; Handover Process</h3>
+          <p>Get paid again when your client wants to bring acquisition in-house.</p>
+        </div>
+        <ul aria-label="What We’ll Do For You" role="list">
+          <li>Help you structure your installation offer.</li>
+          <li>Show you how to price the handover.</li>
+          <li>Help you deploy the proven system inside their business.</li>
+          <li>Show you how to train their team to run it independently.</li>
+        </ul>
+      </li>
+      <li class="dsc">
+        <div class="dsl">
+          <span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-12.2 5.3 2.2 2.2 4.5-4.5"/></svg></span>
+          <span class="dsp">Part 6 of 6</span>
+          <h3>180 Days Of Coaching With Sean &amp; Matt</h3>
+          <p>Take what signed your first client and use it to sign the next nine.</p>
+        </div>
+        <ul aria-label="What We’ll Do For You" role="list">
+          <li>Scale the outreach that generated your first deal.</li>
+          <li>Refine your offer and campaigns.</li>
+          <li>Review your sales calls and improve your pitch.</li>
+          <li>Attend three live group coaching calls every week.</li>
+          <li>Get individual feedback through your private Slack channel.</li>
+          <li>Get help resolving fulfilment and automation issues as you grow.</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="merged-tasks">
+      <h3>Another <span class="hl">38 Tasks You Can Automate</span> For Every Client You Sign.</h3>
+      <p>We’ll give you the fulfilment files and help you implement them with your AI, so you can take on more clients without having to do everything yourself.</p>
+      <details id="automation-phase-2">
+        <summary id="auto-deliver">See All 38 Fulfilment Tasks You Can Automate</summary>
+        <div class="cs-bundle">
+          <div>
+            <h4>Researching your client’s buyers</h4>
+            <ol start="1">
+              <li>Researching your client’s target market</li>
+              <li>Identifying their ideal customers</li>
+              <li>Researching potential buyers</li>
+              <li>Identifying relevant buying signals</li>
+              <li>Scraping company information</li>
+            </ol>
+          </div>
+          <div>
+            <h4>Prospect lists and verification</h4>
+            <ol start="6">
+              <li>Building targeted prospect lists</li>
+              <li>Qualifying prospects against client requirements</li>
+              <li>Cleaning prospect data</li>
+              <li>Verifying email addresses</li>
+            </ol>
+          </div>
+          <div>
+            <h4>Personalised campaigns</h4>
+            <ol start="10">
+              <li>Writing client campaigns</li>
+              <li>Personalising individual emails</li>
+              <li>Creating follow-up sequences</li>
+            </ol>
+          </div>
+          <div>
+            <h4>Setup and launch</h4>
+            <ol start="13">
+              <li>Configuring sending inboxes</li>
+              <li>Uploading campaign data</li>
+              <li>Building campaigns</li>
+              <li>Configuring campaign settings</li>
+              <li>Launching approved campaigns</li>
+            </ol>
+          </div>
+          <div>
+            <h4>Campaign performance and deliverability</h4>
+            <ol start="18">
+              <li>Monitoring campaign performance</li>
+              <li>Identifying winning campaigns</li>
+              <li>Monitoring remaining prospect lists</li>
+              <li>Monitoring email deliverability</li>
+              <li>Checking domain health</li>
+              <li>Identifying blacklisted domains</li>
+              <li>Flagging campaigns requiring attention</li>
+            </ol>
+          </div>
+          <div>
+            <h4>Inbox management and bookings</h4>
+            <ol start="25">
+              <li>Managing incoming replies</li>
+              <li>Categorising prospect responses</li>
+              <li>Qualifying interested buyers</li>
+              <li>Drafting personalised responses</li>
+              <li>Following up with interested prospects</li>
+              <li>Reactivating previous conversations</li>
+              <li>Checking client calendar availability</li>
+              <li>Booking sales calls for your clients</li>
+            </ol>
+          </div>
+          <div>
+            <h4>Client success and reporting</h4>
+            <ol start="33">
+              <li>Monitoring individual client performance</li>
+              <li>Maintaining context for each client account</li>
+              <li>Identifying accounts requiring attention</li>
+              <li>Preparing client updates</li>
+              <li>Generating weekly performance reports</li>
+              <li>Highlighting issues that need resolving</li>
+            </ol>
+          </div>
+        </div>
+      </details>
+    </div>
+    <div class="merged-protect merged-last">
+      <h3>And We’ll Guarantee You <span class="hl">Sign The Next Nine.</span></h3>
+      <p>You’ve already signed your first paying client.</p>
+      <p>We’ll now work with you to sign <strong>another nine clients worth at least $15,000 each within 180 days.</strong></p>
+      <div class="cs-promises">
+        <div class="cs-promise">
+          <svg viewBox="0 0 24 26" aria-hidden="true"><use href="#ccs-walkthrough-shield"/></svg>
+          <h4>10-Client Guarantee</h4>
+          <p>If you haven’t signed all nine additional clients within 180 days, we’ll continue coaching and supporting you <strong>for free until you do.</strong></p>
+        </div>
+      </div>
+      <p class="merged-result">10 Paying Clients. <span class="hl">At Least $150,000 In Combined Deal Value.</span> Guaranteed.</p>
+    </div>
+  </article>
 </section>
 
 <!-- Automation walkthrough -->
 <section class="band navy mh" id="automation-demo" aria-labelledby="auto-demo-title">
   <div class="col auv">
-    <h2 class="mhh" id="auto-demo-title">Imagine How Much More Money You Could Make <em>With All of That Automated.</em></h2>
+    <h2 class="mhh" id="auto-demo-title">Imagine How Much More Money You Could Make <em>With All Of That Automated.</em></h2>
     <video class="auvid" controls preload="metadata" playsinline poster="/assets/autoposter.jpg" src="/assets/automation.mp4"></video>
-    <a class="btn light" href="https://calendly.com/seanlongden/closing-clients-system-call" target="_blank" rel="noopener" data-apply>Schedule a Call</a>
+    <a class="btn light" href="https://calendly.com/seanlongden/closing-clients-system-call" target="_blank" rel="noopener" data-apply>See If You Qualify</a>
   </div>
 </section>
 
-<!-- 07 HOW WE SET YOU UP -->
-<section class="band pale">
-  <div class="ds">
-    <h2>How We’ll Set You Up to Sell <span class="hl">Acquisition Systems.</span></h2>
-    <p class="dssub">Instead of spending months figuring it out, we’ll build and launch your new business model for you, whilst you keep serving the clients paying you today.</p>
-    <p class="dstot"><b>6</b> Parts. <b>31</b> Things Built and Automated for You.</p>
-    <ol class="dslist">
-      <li class="dsc"><div class="dsl"><span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span><span class="dsp">Part 1 of 6</span><h3>Your New Target Markets</h3><p>Know exactly who to sell to instead of wasting months testing different markets.</p></div><ul><li>We identify the mid-market industries that are commercially attractive.</li><li>We determine which companies can justify paying you higher fees.</li><li>We define your ideal customer and decision-maker profiles.</li><li>We match those markets to your existing skills and experience.</li></ul></li>
-      <li class="dsc"><div class="dsl"><span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></span><span class="dsp">Part 2 of 6</span><h3>Your High-Value Acquisition System Offer</h3><p>Have an offer ready to sell that differentiates you from other agencies.</p></div><ul><li>We build your acquisition system proposition.</li><li>We write your new positioning.</li><li>We define the scope of what you’re selling.</li><li>We show you how to demonstrate that it works.</li><li>We position eventual ownership as a reason to buy.</li></ul></li>
-      <li class="dsc"><div class="dsl"><span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v11"/><path d="M14.8 9.4c0-1.1-1.2-1.9-2.8-1.9s-2.8.8-2.8 2 1.100 1.800 2.800 2.100 2.800.9 2.800 2.100-1.200 2-2.800 2-2.800-.800-2.800-1.900"/></svg></span><span class="dsp">Part 3 of 6</span><h3>Your High-Ticket Deal Structure</h3><p>Get paid upfront, monthly and again when your client brings the system in-house.</p></div><ul><li>We set your upfront build fee.</li><li>We set your monthly management fees.</li><li>We set your system integration fee.</li><li>We map out your payment milestones.</li><li>We write your commercial terms and buyer risk reversal.</li></ul></li>
-      <li class="dsc"><div class="dsl"><span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="dsp">Part 4 of 6</span><h3>Your Entire Sales Process</h3><p>Walk into sales calls knowing what to say, what to pitch and how to justify the investment.</p></div><ul><li>We write your sales script.</li><li>We structure your sales calls.</li><li>We build your commercial pitch.</li><li>We create your proposal.</li><li>We show you how to present your pricing and deal structure.</li></ul></li>
-      <li class="dsc"><div class="dsl"><span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.500 7.500l8.500 6 8.500-6"/></svg></span><span class="dsp">Part 5 of 6</span><h3>Your Client Acquisition Campaigns</h3><p>We’ll build and automate the campaigns that put your new offer in front of mid-market buyers.</p></div><ul><li>We automate your prospect research.</li><li>We automate your targeted list building.</li><li>We automate your cold email writing.</li><li>We automate your follow-up sequences.</li><li>We build and configure your campaigns.</li><li>We automate your campaign launch and management.</li><li>We automate outreach and follow-up with interested prospects.</li></ul></li>
-      <li class="dsc"><div class="dsl"><span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.200V16c0 1.500 2.700 3 6 3s6-1.500 6-3v-4.800"/><path d="M22 9v5"/></svg></span><span class="dsp">Part 6 of 6</span><h3>Your One-to-One Sales Training</h3><p>Become confident selling bigger deals without months of trial and error.</p></div><ul><li>We train you to sell acquisition systems.</li><li>We train you to present higher fees.</li><li>We coach you through price and ownership objections.</li><li>We review your actual sales calls.</li><li>We give you feedback to improve your pitch and conversion.</li></ul></li>
-    </ol>
-  </div>
-</section>
 <section class="band navy mh">
   <div class="yb">
     <h2>We’ll Build the Business. <span>You Focus on Closing the Deals.</span></h2>
@@ -1613,24 +1927,6 @@ body:has(#ccs-qualification[open]){overflow:hidden}
       <li><a class="vt" href="https://vimeo.com/1222094636" target="_blank" rel="noopener" data-vimeo="1222094636" aria-label="Watch Edem’s video"><img src="/assets/vt_edem.jpg" alt="" loading="lazy"></a><div class="vtx"><p class="pclaim">Edem generated 3,500 sales opportunities and <em>$2M in revenue</em> for one client in six months.</p><blockquote>“The system works. It’s very effective.”</blockquote><p class="vwho"><span class="vtp" aria-hidden="true"></span>2:14 · Edem</p></div></li>
     </ul>
     <div class="wall2"><button class="wshot shot" type="button" aria-haspopup="dialog"><img src="/assets/x_jose4.png" alt="Jose Coronel closed four clients in five weeks." width="1206" height="776" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_billy104k.jpg" alt="Billy's stats showing $104,859.94 gross revenue for the month" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_joe70k.jpg" alt="Joe Milnes: closed two deals in two days, one at £70K plus 10% rev share and one at £8200 set-up and £8200 per month" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_kevina.jpg" alt="Kevin Alsterda: we just pulled off our biggest month ever, next up a $500k month" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_martin45k.jpg" alt="Martin: highest MRR month to date, around 45K" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_matt100k.jpg" alt="Matt: closed a deal resulting in $100k in billings, and a second client at $5k upfront plus 10% of revenue" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_ken50k.jpg" alt="Ken Causey: just over 50k in cash collected in the past six weeks" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_kristian4.jpg" alt="Kristian: signed 4 clients today, 100% close rate" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_vlad2.jpg" alt="Vlad Mihu: 2 clients at €2,900 and €3,600 a month for 3 months, rising to €4.5k and €5.5k a month for 12 months" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_jackson20k.jpg" alt="Jackson: 4 new clients signed this week, $20K cash collected" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_niyyah80k.jpg" alt="Niyyah Edge: roughly £80,000 in revenue in 11 months with 40+ B2B clients" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_james8.jpg" alt="James Alberts: solid week, 8 new clients" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_konrad20k.jpg" alt="Konrad: close to hitting $20K a month at 18" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_matt15k.jpg" alt="Matt: a $15,000 wire received" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_willem.jpg" alt="Willem: client closed on a rev share deal plus a $5.5k set up fee" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_veeti4.jpg" alt="Veeti Kämäri: 4 clients, first month" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_kristian19k.jpg" alt="Kristian: had a record month in January with 19k in revenue" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_danny17k.jpg" alt="Danny Buckley: second recruitment client signed, deal worth £17,500" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_ben16k.jpg" alt="Ben: closed a new client and just hit $16k MRR" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_matas.jpg" alt="Matas: all of last week was crazy, signed 4 to 5 new clients" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_justin15k.jpg" alt="Justin Kim: two deals for 2500 a month for 6 months, a $15000 deal, plus 10% commission" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_mj5k.jpg" alt="MJ: 2 new clients signed, £5k per month total" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_caiden12k.jpg" alt="Caiden: cash collected 12.5k in new deals these past 3 days" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_lidush.jpg" alt="Lidush: closed 4 new deals in the past 3 weeks" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_jesse5k.jpg" alt="Jesse: 5k setup package sold, $5,000 payment succeeded" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_jay12k.jpg" alt="Jay Beckham: closed a $12k paid in full 90 day pilot" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_martin8k.jpg" alt="Martin: $8,100 closed today" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_rogin3.jpg" alt="Rogin: signed 2 clients last week and 1 yesterday as well" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_justinw.jpg" alt="Justin Wood: moved away from pay per meeting and got two clients on a $3500 a month retainer" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_tom8k.jpg" alt="Tom Bristow: got paid for a new 8k a month client" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_oliver6k.jpg" alt="Oliver Ingemann: client paid $6.8K invoice today" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_brennon.jpg" alt="Brennon: closed 3 new clients today" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_roney6k.jpg" alt="Roney: signed a web dev client for £6K and a retainer client at £4K upfront and £1.5K a month" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_chrisb.jpg" alt="Christopher B: closed a 5k engagement fee plus 20% of mandate retainer, and a 1k a month tech fee plus 10% success fee" loading="lazy"></button><button class="wshot shot" type="button"><img src="/assets/x_milosh.jpg" alt="Milosh: closed a VC firm on 10% rev share plus 5k a month retainer" loading="lazy"></button></div>
-  </div>
-</section>
-
-<!-- 10 TIMELINE -->
-<section class="band">
-  <div class="tl2">
-    <h2>Here’s What Happens <span class="hl">After You Join.</span></h2>
-    <ol class="tlv">
-      <li><span class="tlw">Day 1</span><span class="tld" aria-hidden="true"></span><div class="tlc"><h3>We Build Your New Business Model</h3><p>We identify your target market, create your offer, structure your deals and show you how to sell $15K+ acquisition systems.</p></div></li>
-      <li><span class="tlw">Days 1–7</span><span class="tld" aria-hidden="true"></span><div class="tlc"><h3>We Help You Automate Your Client Acquisition</h3><p>We develop your outreach strategy, write your campaigns with you and help you set up your AI automations.</p></div></li>
-      <li><span class="tlw">Launch</span><span class="tld" aria-hidden="true"></span><div class="tlc"><h3>We Start Putting Your Offer In Front Of Buyers</h3><p>You launch your campaigns. We review your sales calls, refine your pitch and help you close your first deal.</p></div></li>
-      <li><span class="tlw">Your First Paying Client</span><span class="tld" aria-hidden="true"></span><div class="tlc"><h3>You’ve Proven You Can Sell It.</h3><p>You’ve signed your first $15K+ deal and collected your first payment. You now enter Phase 2.</p></div></li>
-      <li class="end"><span class="tlw">The Next 180&nbsp;Days</span><span class="tld" aria-hidden="true"></span><div class="tlc"><h3>We Take You From 1 To 10 Paying Clients</h3><p>We help you automate fulfilment and scale the exact outreach and sales process that won your first client.</p><strong>10 Paying Clients. Worth At Least $150,000 Combined. Guaranteed.</strong></div></li>
-    </ol>
-    <div class="tls">
-      <h3>We’re With You Throughout the Entire 180 Days.</h3>
-      <ul><li>Automated campaign management</li><li>One-to-one sales training</li><li>Sales call reviews</li><li>Three live calls every week</li><li>Private Slack support</li></ul>
-    </div>
   </div>
 </section>
 
