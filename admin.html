@@ -125,6 +125,34 @@ td small{font-size:.82rem;color:#586580}
  .empty{padding:30px 12px}
 }
 @media(max-width:375px){#csv svg,#refresh svg{display:none}.period{font-size:.8rem}.tools input{font-size:.84rem}.head h1{font-size:1.22rem}.metric{padding:12px}.metric span{font-size:.79rem}}
+/* Source totals share the main date filter. */
+.sources{margin:18px 0 0;overflow:hidden}
+.source-line{display:grid;grid-template-columns:minmax(175px,1.65fr) minmax(100px,3fr) minmax(96px,1fr) minmax(106px,1fr);align-items:center;gap:16px;padding:11px 24px;font-size:.92rem;font-variant-numeric:tabular-nums;border-top:1px solid #e8edf6}
+.source-head{border:0;padding-block:14px;background:#fbfcff}
+.source-head h2{font-size:1.08rem}
+.source-head span{color:#465776;font-size:.85rem;font-weight:600}
+.source-line>:nth-last-child(-n+2){text-align:right}
+.source-name{font-weight:600;overflow-wrap:anywhere;color:var(--navy)}
+.source-value{font-weight:700;color:var(--cobalt)}
+.source-bar{display:block;height:7px;background:#edf2fa;border-radius:10px;overflow:hidden}
+.source-bar i{display:block;height:100%;background:#3668df;border-radius:inherit}
+.earlier .source-bar i{background:#9aacca}
+.earlier .source-name{color:#546681;font-weight:500}
+#moreSources{width:100%;background:white;cursor:pointer;padding:11px 15px;color:var(--cobalt);font-size:.87rem;font-weight:600;border:0;border-top:1px solid #e8edf6}
+#moreSources:hover{background:#f5f8ff}
+.source-empty{padding:16px 24px;border-top:1px solid #e8edf6;color:var(--body);font-size:.91rem}
+@media(max-width:760px){
+ .sources{margin-top:12px}
+ .source-line{grid-template-columns:minmax(0,1fr) 60px 78px;gap:5px;padding:12px 16px;font-size:.86rem}
+ .source-line>:nth-child(2){display:none}
+ .source-head h2{font-size:.93rem}
+ .source-head span{font-size:.78rem}
+}
+@media(max-width:375px){
+ .source-line{padding-inline:11px;grid-template-columns:minmax(0,1fr) 47px 68px;font-size:.8rem}
+ .source-head h2{font-size:.85rem}
+ .source-head span{font-size:.72rem}
+}
 </style>
 </head>
 <body>
@@ -158,6 +186,16 @@ td small{font-size:.82rem;color:#586580}
         <div class="metric"><span>Qualified</span><b id="qualified"></b></div>
         <div class="metric"><span>Bookings</span><b id="booked"></b></div>
       </div>
+    </section>
+    <section class="card sources" aria-labelledby="sourceTitle">
+      <div class="source-line source-head">
+        <h2 id="sourceTitle">Traffic sources</h2>
+        <span aria-hidden="true"></span>
+        <span>Visitors</span>
+        <span>Page views</span>
+      </div>
+      <div id="sourceRows" aria-live="polite"></div>
+      <button type="button" id="moreSources" class="hide" aria-controls="sourceRows" aria-expanded="false">Show all sources</button>
     </section>
     <div class="appshead">
       <h2>Applications <span id="appSummary" class="summary" aria-live="polite"></span></h2>
@@ -194,11 +232,37 @@ td small{font-size:.82rem;color:#586580}
   function stamp(s){return dateLabel(s,{year:'numeric',hour:'2-digit',minute:'2-digit'})}
   function when(s){return stamp(s)}
   function number(n){return n.toLocaleString('en-GB')}
+  var expanded=false;
+  function drawSources(p){
+    var data=p.sources, more=$('moreSources'), list=$('sourceRows');
+    more.classList.toggle('hide',!data||data.length<=5);
+    more.setAttribute('aria-expanded',String(expanded));
+    more.textContent=expanded?'Show fewer sources':'Show all sources';
+    if(!data||!data.length){
+      list.innerHTML='<div class="source-empty">'+(data?'No views in this period.':'Source totals unavailable.')+'</div>';
+      return;
+    }
+    list.innerHTML=data.slice(0,expanded?data.length:5).map(function(s){
+      var share=p.visitors?100*s.visitors/p.visitors:0;
+      var earlier=s.channel==='Source not recorded';
+      return '<div class="source-line'+(earlier?' earlier':'')+'">'+
+        '<span class="source-name">'+esc(s.channel)+'</span>'+
+        '<span class="source-bar" aria-hidden="true"><i style="width:'+share+'%"></i></span>'+
+        '<span class="source-value">'+number(s.visitors)+'</span>'+
+        '<span>'+number(s.views)+'</span></div>';
+    }).join('');
+  }
+  $('moreSources').addEventListener('click',function(){
+    if(!snapshot)return;
+    expanded=!expanded;
+    drawSources(snapshot.periods.find(function(p){return p.label===selected}));
+  });
   function setRange(){
     if(!snapshot)return;
     var p=snapshot.periods.find(function(x){return x.label===selected});
     buttons.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.range===selected))});
     ['visitors','views','clicked','submitted','qualified','booked'].forEach(function(k){$(k).textContent=number(p[k])});
+    drawSources(p);
     rows=snapshot.rows.filter(function(r){return !p.starts||Date.parse(r.created_at)>=Date.parse(p.starts)});
     render();
   }
@@ -224,6 +288,7 @@ td small{font-size:.82rem;color:#586580}
   }
   function reset(){
     seq++;setPw('');rows=[];snapshot=null;$('pw').value='';$('q').value='';
+    expanded=false;$('sourceRows').replaceChildren();
     $('rows').replaceChildren();$('refresh').disabled=false;show('login');
   }
   function problem(e){
@@ -247,7 +312,7 @@ td small{font-size:.82rem;color:#586580}
       snapshot=j;setRange();show('dash');
     }).catch(function(e){if(ticket===seq)problem(e)}).finally(function(){if(ticket===seq)$('refresh').disabled=false});
   }
-  buttons.forEach(function(b){b.addEventListener('click',function(){selected=b.dataset.range;setRange()})});
+  buttons.forEach(function(b){b.addEventListener('click',function(){selected=b.dataset.range;expanded=false;setRange()})});
   document.addEventListener('visibilitychange',function(){
     if(!document.hidden&&snapshot&&!$('refresh').disabled&&Date.now()-Date.parse(snapshot.coverage.as_of)>60000)load();
   });

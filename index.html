@@ -2006,7 +2006,7 @@ body:has(#ccs-qualification[open]){overflow:hidden}
 (function(){
   // Only count visible loads of the public page. Keep the existing anonymous cookie.
   if (location.hostname!=='organic.closingclientssystem.com'||window.top!==window||
-      navigator.webdriver||/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|slack|discord|linkedin|embedly|headless|lighthouse|pingdom/i.test(navigator.userAgent)||
+      navigator.webdriver||/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|slack|discord|linkedinbot|embedly|headless|lighthouse|pingdom/i.test(navigator.userAgent)||
       /[?&](?:v=[ab]|preview=1)(?:&|$)/.test(location.search)) return;
   function token(n) {
     var a=crypto.getRandomValues(new Uint8Array(n));
@@ -2018,9 +2018,58 @@ body:has(#ccs-qualification[open]){overflow:hidden}
     id=stored?stored[1]:token(8);
     if(!stored)document.cookie='ccs_phases='+id+';path=/;max-age=31536000;samesite=lax;secure';
   }catch(_){id=token(8)}
+  // Pass only a source category or referring domain, never the full URL.
+  function trafficSource(){
+    try{
+      var q=new URLSearchParams(location.search),ref='';
+      var src=(q.get('utm_source')||'').trim().toLowerCase();
+      var medium=(q.get('utm_medium')||'').trim().toLowerCase();
+      if(document.referrer){
+        var from=new URL(document.referrer);
+        if(/^https?:$/.test(from.protocol)&&from.hostname!==location.hostname)ref=from.hostname;
+      }
+      var groups=[
+        ['X',/^(?:x|twitter|tw)$/,/(^|\.)(?:x\.com|t\.co|twitter\.com)$/],
+        ['LinkedIn',/^(?:linkedin|linked-in|li)$/,/(^|\.)(?:linkedin\.com|lnkd\.in)$/],
+        ['YouTube',/^(?:youtube|yt)$/,/(^|\.)(?:youtube\.com|youtu\.be)$/],
+        ['Kit',/^(?:kit|convertkit|convert_kit)$/,/(^|\.)(?:kit\.com|convertkit\.com|kit-mail\.com|convertkit-mail\.com|ck\.page)$/],
+        ['Email',/^(?:e-?mail|newsletter|gmail|outlook|mail)$/,/(^|\.)(?:mail\.google\.com|outlook\.live\.com|outlook\.office(?:365)?\.com|mail\.yahoo\.com|mail\.proton\.me)$/],
+        ['Google',/^google$/,/(^|\.)google\.(?:com|[a-z]{2}|com\.[a-z]{2}|co\.[a-z]{2})$/],
+        ['Bing',/^bing$/,/(^|\.)bing\.com$/],
+        ['DuckDuckGo',/^duckduckgo$/,/(^|\.)duckduckgo\.com$/],
+        ['Facebook',/^(?:facebook|fb|meta)$/,/(^|\.)(?:facebook\.com|fb\.com|fb\.me)$/],
+        ['Instagram',/^(?:instagram|ig)$/,/(^|\.)instagram\.com$/],
+        ['TikTok',/^tiktok$/,/(^|\.)tiktok\.com$/],
+        ['Reddit',/^reddit$/,/(^|\.)(?:reddit\.com|redd\.it)$/],
+        ['ChatGPT',/^(?:chatgpt|openai)$/,/(^|\.)(?:chatgpt\.com|chat\.openai\.com)$/],
+        ['Slack',/^slack$/,/(^|\.)slack\.com$/],
+        ['WhatsApp',/^whatsapp$/,/(^|\.)(?:whatsapp\.com|wa\.me)$/],
+        ['HighLevel',/^(?:ghl|highlevel|gohighlevel)$/,/(^|\.)gohighlevel\.com$/]
+      ];
+      function channel(value,tag){
+        for(var i=0;i<groups.length;i++){
+          var row=groups[i];
+          if((tag&&row[1].test(value))||row[2].test(value))return row[0];
+        }
+        return '';
+      }
+      var named=channel(src,true);
+      if(named)return named;
+      if(/^(?:e-?mail|newsletter)$/.test(medium))return 'Email';
+      if(src)return 'Other tagged links';
+      named=channel(ref,false);
+      if(named)return named;
+      if(!ref)return 'Direct / unknown';
+      // Omit subdomains, IP addresses and private or unusually long host names.
+      var parts=ref.split('.');
+      var domain=parts.slice(/\.(?:co|com|org|net|gov|ac)\.[a-z]{2}$/.test(ref)?-3:-2).join('.');
+      return domain.length<=80&&/^(?:[a-z0-9][a-z0-9-]*\.){1,2}[a-z]{2,24}$/.test(domain)?domain:'Other websites';
+    }catch(_){return 'Direct / unknown'}
+  }
+  var source=trafficSource();
   function record(event){
     try{
-      var body=JSON.stringify({id:id,e:event,key:token(16)});
+      var body=JSON.stringify({id:id,e:event,key:token(16),source:event==='view'?source:undefined});
       function send(){
         return fetch('/api/track',{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:body})
           .then(function(r){if(r.status>=500)throw new Error('Tracking unavailable')});
