@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Applications · Closing Clients System</title>
+<title>Organic analytics · Closing Clients System</title>
 <link rel="icon" href="/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
@@ -33,10 +33,6 @@ button,input,select{font:inherit}
 /* dashboard */
 .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
 .head h1{font-size:1.9rem}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
-.stat{padding:16px 18px}
-.stat b{display:block;font-family:var(--display);font-size:1.9rem;color:var(--ink);letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
-.stat span{font-size:.85rem;color:var(--muted);font-weight:600}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
 .seg{display:inline-flex;background:var(--white);border:1.5px solid var(--rule);border-radius:999px;padding:3px}
 .seg button{border:0;background:none;border-radius:999px;padding:.45rem .9rem;font-weight:600;color:var(--body);cursor:pointer}
@@ -59,60 +55,134 @@ td small{display:block;color:var(--muted);margin-top:2px}
 .del.sure{color:#fff;background:var(--no)}
 .empty{padding:48px 20px;text-align:center;color:var(--muted)}
 .when{white-space:nowrap;font-variant-numeric:tabular-nums}
-/* split test */
-.ab{padding:18px 20px;margin-bottom:18px}
-.ab h2{font-size:1.25rem;margin-bottom:2px}
-.ab .sub{color:var(--muted);font-size:.88rem;margin:0 0 12px}
-.ab table{min-width:0}
-.ab th,.ab td{padding:9px 12px}
-.ab td b{color:var(--ink);font-variant-numeric:tabular-nums}
-.ab td small{display:inline;margin-left:6px}
-.ab .verdict{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--pale);color:var(--ink);font-weight:600}
-.vtag{display:block;margin-top:6px;font-size:.78rem;color:var(--muted);font-weight:600;white-space:nowrap}
-@media (max-width:760px){
-  .ab thead{display:table-header-group}.ab tr{display:table-row;padding:0}.ab td{display:table-cell;padding:8px 6px}.ab th{padding:8px 6px}.ab td small{display:block;margin:0}.ab .lg{display:none}.ab th,.ab td{font-size:.86rem;padding:8px 4px}.ab th:first-child,.ab td:first-child{padding-left:0}
-  td.nm,td.ws{min-width:0}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  table{min-width:0}thead{display:none}
-  tr{display:block;padding:14px 16px;border-bottom:1px solid var(--rule)}tr:last-child{border-bottom:0}
-  td{display:block;padding:3px 0;border:0}
-  td[data-l]::before{content:attr(data-l)": ";color:var(--muted);font-weight:600}
+.topin,.wrap{max-width:1280px}
+body{background:#f4f7fc}
+.topin{padding-block:15px}
+.topin img{width:auto}
+.head{align-items:center;margin-bottom:22px}
+.head h1{font-size:1.7rem;line-height:1.22}
+.note,.asof,.summary,.help{font-size:.87rem;color:#53617c;line-height:1.52}
+.asof{margin:5px 0 0;font-variant-numeric:tabular-nums}
+.card{border:1px solid #dce4f2}
+h2{font-size:1.13rem;line-height:1.35}
+.visititle{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
+.visititle p{margin:0}
+.periods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.period{position:relative;text-align:left;padding:16px 20px;cursor:pointer;background:white;border:1px solid #d6e0ef;border-radius:14px;color:#42516d;display:flex;flex-direction:column;gap:5px;min-width:0}
+.period:hover{border-color:#5377e6}
+.period[aria-pressed=true]{background:#0c204a;color:#d9e6ff;border-color:#0c204a;box-shadow:0 6px 14px -10px #123263}
+.period[aria-pressed=true] b{color:white}
+.period[aria-pressed=true]::after{content:'✓';position:absolute;top:15px;right:16px;color:#132748;background:#b7d2ff;width:20px;height:20px;line-height:20px;border-radius:50%;text-align:center;font-weight:bold;font-size:12px}
+.period span{font-weight:600;font-size:.91rem}
+.period b{font:800 2.18rem/1.17 var(--display);letter-spacing:-.04em;color:#0b1c41;font-variant-numeric:tabular-nums}
+.period small{color:inherit;font-size:.78rem}
+:focus-visible{outline:3px solid #4a84ff;outline-offset:3px}
+.overview{padding:20px 22px 16px;margin-top:16px}
+.context{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.context .note{margin:0}
+.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:20px 0}
+.metric{padding-left:24px;border-left:1px solid #dce4f2}
+.metric:first-child{padding-left:0;border:0}
+.metric span{font-size:.87rem;font-weight:600}
+.metric b{display:block;color:#0c204a;font:800 1.65rem/1.38 var(--display);letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.metric small{display:block;font-size:.79rem;color:#586985}
+#coverage{border-radius:9px;padding:10px 13px;color:#704a0c;background:#fff5df;font-size:.87rem;margin:0 0 12px}
+#coverage strong{font-weight:700}
+summary{width:fit-content;color:var(--cobalt);font-size:.86rem;font-weight:600;cursor:pointer}
+.help p{max-width:96ch;margin:.55rem 0}
+.appshead{margin:28px 0 15px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.appshead h2{font-size:1.38rem}
+.summary{margin:3px 0 0}
+#refresh,#csv{display:inline-flex;gap:8px;align-items:center;padding:.59rem 1rem;font-size:.9rem}
+#refresh svg,#csv svg{width:16px;height:16px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;fill:none}
+button:disabled{opacity:.65;cursor:wait}
+#derr{margin:0 0 16px;padding:12px;background:#fff1ee;border-radius:9px}
+table{table-layout:fixed;width:100%;min-width:1000px;font-size:.89rem}
+th,td{padding:13px 12px;overflow-wrap:anywhere}
+th{letter-spacing:.04em;background:#fbfcfe;color:#546681}
+th:nth-child(1){width:12%}th:nth-child(2){width:19%}th:nth-child(3){width:14%}th:nth-child(4){width:15%}th:nth-child(5){width:13%}th:nth-child(6){width:11%}th:nth-child(7){width:9%}th:last-child{width:7%}
+.when{white-space:normal}
+td.nm,td.ws{min-width:0}
+td small{font-size:.82rem;color:#586580}
+@media(max-width:1050px){.metric{padding-left:13px}.period{padding:14px 15px}}
+@media(max-width:760px){
+ .wrap{padding:21px 15px 46px}.topin{padding:12px 15px}.topin img{height:25px}
+ .topin button{font-size:.85rem}
+ .head{align-items:flex-start;position:relative;margin-bottom:18px;gap:0}
+ .head h1{font-size:1.42rem}.asof{font-size:.78rem;margin-top:9px}
+ .visititle{display:block;margin:0 0 9px}.visititle p{margin-top:3px;font-size:.82rem}
+ .periods{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .period{padding:12px 14px;gap:2px}.period b{font-size:1.86rem}.period span{font-size:.86rem}
+ .period small{font-size:.74rem}.period[aria-pressed=true]::after{top:12px;right:11px;width:17px;height:17px;line-height:17px}
+ #refresh{position:absolute;right:0;top:-3px}#refresh,#csv{font-size:.8rem;padding:.53rem .8rem}
+ .overview{margin-top:12px;padding:16px 14px}
+ .context{gap:4px}.context .note{font-size:.78rem}
+ .metrics{display:block;margin:12px 0 15px}.metric,.metric:first-child{display:grid;grid-template-columns:1fr auto;align-items:center;padding:10px 0;border:0;border-bottom:1px solid #e5ebf4}
+ .metric b{grid-column:2;grid-row:1 / span 2;font-size:1.32rem}
+ .metric small{font-size:.77rem}.metric span{font-size:.86rem}
+ .appshead{position:relative;margin:24px 0 12px;display:block}
+ .appshead h2{font-size:1.2rem}.summary{margin-top:11px;font-size:.82rem}
+ #csv{position:absolute;right:0;top:-4px}
+ .tools{flex-direction:column;align-items:stretch}
+ .tools input{width:100%;min-width:0;font-size:16px}
+ .seg button{flex:1;padding:.48rem .32rem;font-size:.85rem}
+ table,tbody{display:block;min-width:0;width:100%}thead{display:none}
+ tr{display:block;padding:14px 16px;border-bottom:1px solid var(--rule)}tr:last-child{border-bottom:0}
+ td{display:block;padding:3px 0;border:0}
+ td[data-l]::before{content:attr(data-l)" ";color:#606e88;font-weight:600}
+ .empty{padding:30px 12px}
 }
+@media(max-width:375px){#csv svg,#refresh svg{display:none}.period{padding:11px}.period span{font-size:.8rem}.period[aria-pressed=true]::after{display:none}.tools input{font-size:.86rem}.head h1{font-size:1.3rem}}
 </style>
 </head>
 <body>
 <header class="top"><div class="topin"><img src="/assets/logow.png" alt="Closing Clients System"><button id="out" class="hide" type="button">Sign out</button></div></header>
 <main class="wrap">
   <form id="login" class="card login hide" autocomplete="on">
-    <h1>Applications</h1>
+    <h1>Organic analytics</h1>
     <label for="pw">Admin password</label>
     <input id="pw" type="password" autocomplete="current-password" required>
     <p id="lerr" class="err hide"></p>
     <button class="btn" type="submit">Sign in</button>
   </form>
   <section id="dash" class="hide">
-    <div class="head"><h1>Applications</h1><div style="display:flex;gap:8px"><button id="refresh" class="btn ghost" type="button">Refresh</button><button id="csv" class="btn" type="button">Export CSV</button></div></div>
-    <div id="phases" class="card ab hide">
-      <h2>Two-Phase Offer</h2>
-      <p class="sub" id="phasesStats"></p>
+    <div class="head">
+      <div><h1>Organic site</h1><p class="asof" id="asof"></p></div>
+      <button type="button" class="btn ghost" id="refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11A9 9 0 1 0 19 18M21 5v6h-6"/></svg>Refresh</button>
     </div>
-    <div id="ab" class="card ab hide">
-      <h2>Split Test: Guarantee</h2>
-      <p class="sub" id="abSub">A: $150K in 180 days · B: $75K in 90 days · each visitor counted once per step</p>
-      <div class="tablewrap"><table><thead><tr><th>Step</th><th>A<span class="lg"> · $150K / 180 days</span></th><th>B<span class="lg"> · $75K / 90 days</span></th><th>B vs A</th></tr></thead><tbody id="abRows"></tbody></table></div>
-      <p class="verdict" id="abVerdict"></p>
+    <p id="derr" class="err hide" role="alert"></p>
+    <div class="visititle"><h2 id="visititle">Unique visitors</h2><p class="note">Each browser counts once per period. Choose a period to see the details.</p></div>
+    <div class="periods" role="group" aria-labelledby="visititle">
+      <button type="button" class="period" data-range="today" aria-pressed="false"><span>Today</span><b></b><small></small></button>
+      <button type="button" class="period" data-range="7d" aria-pressed="false"><span>Last 7 days</span><b></b><small></small></button>
+      <button type="button" class="period" data-range="30d" aria-pressed="false"><span>Last 30 days</span><b></b><small></small></button>
+      <button type="button" class="period" data-range="all" aria-pressed="false"><span>All time</span><b></b><small></small></button>
     </div>
-    <div class="stats">
-      <div class="card stat"><b id="sTotal">0</b><span>Total</span></div>
-      <div class="card stat"><b id="sOk">0</b><span>Qualified</span></div>
-      <div class="card stat"><b id="sNo">0</b><span>Declined</span></div>
-      <div class="card stat"><b id="sWeek">0</b><span>Last 7 days</span></div>
+    <section class="card overview" aria-labelledby="current">
+      <div class="context"><h2 id="current" aria-live="polite"></h2><p id="last" class="note"></p></div>
+      <div class="metrics">
+        <div class="metric"><span>Recorded views</span><b id="views"></b><small id="repeat"></small></div>
+        <div class="metric"><span>Clicked to apply</span><b id="clicked"></b><small>Unique browsers</small></div>
+        <div class="metric"><span>Applications</span><b id="submitted"></b><small>Forms submitted</small></div>
+        <div class="metric"><span>Qualified</span><b id="qualified"></b><small id="declined"></small></div>
+        <div class="metric"><span>Bookings</span><b id="booked"></b><small>Confirmed on this page</small></div>
+      </div>
+      <p id="coverage"></p>
+      <details class="help"><summary>How are these counted?</summary>
+        <p id="dates"></p>
+        <p>A browser is counted once if it viewed the page in this period. Different devices and cleared cookies can count someone again. Some blockers and browsers can prevent tracking.</p>
+        <p>A page view is a visible load, reload or return from browser history. Clicks count browsers that opened the application. Bookings count confirmations from the embedded Calendly calendar. Direct links, cancellations and reschedules can make Calendly’s totals different.</p>
+        <p>Each step is counted on the day it happens. Applications include repeat submissions. Only saved forms appear below and in exports. Earlier deletions can’t be reconstructed. New deletions preserve anonymous totals.</p>
+      </details>
+    </section>
+    <div class="appshead">
+      <div><h2>Applications</h2><p id="appSummary" class="summary" aria-live="polite"></p></div>
+      <button id="csv" class="btn ghost" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export CSV</button>
     </div>
     <div class="tools">
       <div class="seg" role="group" aria-label="Filter"><button type="button" data-f="all" class="on">All</button><button type="button" data-f="ok">Qualified</button><button type="button" data-f="no">Declined</button></div>
       <input id="q" type="search" placeholder="Search name, email, website or service" aria-label="Search">
     </div>
-    <p id="derr" class="err hide"></p>
     <div class="card tablewrap">
       <table>
         <thead><tr><th>Date</th><th>Name</th><th>Website</th><th>Who they are</th><th>Monthly income</th><th>Funding</th><th>Status</th><th></th></tr></thead>
@@ -124,31 +194,9 @@ td small{display:block;color:var(--muted);margin-top:2px}
 </main>
 <script>
 (function(){
-  var KEY='ccs_admin_pw', rows=[], filter='all', GLABEL={a:'$150K / 180 days',b:'$75K / 90 days'};
-  // Two-proportion z-test: p-value that the gap between A and B is just chance.
-  function pval(x1,n1,x2,n2){if(!n1||!n2)return 1;var p=(x1+x2)/(n1+n2),se=Math.sqrt(p*(1-p)*(1/n1+1/n2));if(!se)return 1;var z=Math.abs(x1/n1-x2/n2)/se;
-    var t=1/(1+.3275911*z/Math.SQRT2),e=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-z*z/2);return 1-e}
-  function pct(x,n){return n?(100*x/n).toFixed(1)+'%':'–'}
-  function renderPhases(j){
-    var totals={view:0,cta:0,submit:0,qualified:0,booked:0};
-    (j.events||[]).forEach(function(r){totals[r.event]+=Number(r.n)});
-    (j.apps||[]).forEach(function(r){totals.submit+=Number(r.submit);totals.qualified+=Number(r.qualified)});
-    $('phasesStats').textContent=[totals.view+' visitors',totals.cta+' clicked to apply',totals.submit+' applied',totals.qualified+' qualified',totals.booked+' booked a call'].join(' · ');
-    $('phases').classList.remove('hide');
-  }
-  function renderAB(j){var c={a:{},b:{}};(j.events||[]).forEach(function(r){if(c[r.variant])c[r.variant][r.event]=r.n});
-    (j.apps||[]).forEach(function(r){if(c[r.variant]){c[r.variant].submit=r.submit;c[r.variant].qualified=r.qualified}});
-    var A=c.a,B=c.b,na=A.view||0,nb=B.view||0;$('ab').classList.toggle('hide',!(na||nb));if(!(na||nb))return;
-    var steps=[['view','Visitors'],['cta','Clicked Schedule a Call'],['submit','Submitted the form'],['qualified','Qualified'],['booked','Booked a call']];
-    $('abRows').innerHTML=steps.map(function(s){var xa=A[s[0]]||0,xb=B[s[0]]||0,cmp='';
-      if(s[0]!=='view'&&na&&nb){var ra=xa/na,rb=xb/nb,p=pval(xa,na,xb,nb);
-        cmp=(ra?((rb-ra)/ra*100>=0?'+':'')+((rb-ra)/ra*100).toFixed(0)+'%':(rb?'B only':'–'))+(p<.05?' <small>(likely real)</small>':' <small>(could be luck)</small>')}
-      return '<tr><td>'+s[1]+'</td><td><b>'+xa+'</b>'+(s[0]==='view'?'':'<small>'+pct(xa,na)+'</small>')+'</td><td><b>'+xb+'</b>'+(s[0]==='view'?'':'<small>'+pct(xb,nb)+'</small>')+'</td><td>'+cmp+'</td></tr>'}).join('');
-    var m=((A.booked||0)+(B.booked||0))>=20?['booked','booked calls']:['submit','form submissions'],xa=A[m[0]]||0,xb=B[m[0]]||0,v;
-    if(Math.min(na,nb)<100)v='Too early to call: fewer than 100 visitors on one version so far.';
-    else if(pval(xa,na,xb,nb)<.05)v=(xb/nb>xa/na?'B ($75K / 90 days)':'A ($150K / 180 days)')+' is ahead on '+m[1]+', and it’s unlikely to be luck (95% confidence).';
-    else v='No clear winner yet on '+m[1]+'. Keep it running.';
-    $('abVerdict').textContent=v}
+  var KEY='ccs_admin_pw', rows=[], filter='all', selected='all', snapshot=null, seq=0;
+  var periods={'today':'Today','7d':'Last 7 days','30d':'Last 30 days','all':'All time'};
+  var buttons=document.querySelectorAll('[data-range]');
   var $=function(id){return document.getElementById(id)};
   function getPw(){try{return sessionStorage.getItem(KEY)||''}catch(e){return ''}}
   function setPw(v){try{v?sessionStorage.setItem(KEY,v):sessionStorage.removeItem(KEY)}catch(e){}}
@@ -156,14 +204,42 @@ td small{display:block;color:var(--muted);margin-top:2px}
   function href(u){u=String(u||'').trim();return /^https?:\/\//i.test(u)?u:'https://'+u}
   function show(id){['login','dash'].forEach(function(x){$(x).classList.toggle('hide',x!==id)});$('out').classList.toggle('hide',id!=='dash')}
   function api(method,q){return fetch('/api/admin'+(q||''),{method:method,headers:{'x-admin-password':getPw()}}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw Object.assign(new Error(j.error||'Something went wrong.'),{status:r.status});return j})})}
-  function when(s){var d=new Date(s);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}
+  function dateLabel(iso,opts){
+    return new Date(iso).toLocaleString('en-GB',Object.assign({timeZone:'Europe/London',day:'numeric',month:'short'},opts||{}));
+  }
+  function stamp(s){return dateLabel(s,{year:'numeric',hour:'2-digit',minute:'2-digit'})}
+  function when(s){return stamp(s)}
+  function number(n){return n.toLocaleString('en-GB')}
+  function setRange(){
+    if(!snapshot)return;
+    var c=snapshot.coverage, p=snapshot.periods.find(function(x){return x.label===selected});
+    var end=dateLabel(c.as_of), cut=Date.parse(c.detailed_since);
+    buttons.forEach(function(b){
+      var r=snapshot.periods.find(function(x){return x.label===b.dataset.range});
+      b.setAttribute('aria-pressed',String(r.label===selected));
+      b.querySelector('b').textContent=number(r.visitors);
+      b.querySelector('small').textContent=r.label==='today'?end:r.starts?dateLabel(r.starts)+' to '+end:'Since '+dateLabel(c.first_legacy||c.detailed_since,{year:'numeric'});
+    });
+    $('current').textContent=periods[selected]+' activity';
+    $('asof').textContent='Updated '+stamp(c.as_of)+' UK time';
+    $('last').textContent=c.last_view?'Last page view '+stamp(c.last_view):'Waiting for the first new view';
+    ['views','clicked','submitted','qualified','booked'].forEach(function(k){$(k).textContent=number(p[k])});
+    $('declined').textContent=number(p.submitted-p.qualified)+' declined';
+    var partial=!p.starts||Date.parse(p.starts)<cut||p.earlier_views>0;
+    $('repeat').textContent=partial?'Partial history':'Includes repeat visits';
+    $('coverage').hidden=!partial;
+    $('coverage').textContent='Repeat views count from '+stamp(c.detailed_since)+' UK time. Earlier tracking saved only the first visit per browser for each page version. '+number(p.earlier_views)+' of these views come from those earlier records.';
+    $('dates').textContent='Dates use UK time and include today. '+(c.first_legacy?'Visitor records start on '+dateLabel(c.first_legacy,{year:'numeric'})+'. ':'')+'Full tracking started on '+stamp(c.detailed_since)+' UK time.';
+    rows=snapshot.rows.filter(function(r){return !p.starts||Date.parse(r.created_at)>=Date.parse(p.starts)});
+    render();
+  }
   function visible(){var q=$('q').value.trim().toLowerCase();return rows.filter(function(r){
     if(filter==='ok'&&!r.qualified)return false;if(filter==='no'&&r.qualified)return false;
-    return !q||[r.full_name,r.email,r.website,r.service,r.role,GLABEL[r.ab_variant]||''].join(' ').toLowerCase().indexOf(q)>-1})}
+    return !q||[r.full_name,r.email,r.website,r.service,r.role].join(' ').toLowerCase().indexOf(q)>-1})}
   function render(){
-    var week=Date.now()-7*864e5;
-    $('sTotal').textContent=rows.length;$('sOk').textContent=rows.filter(function(r){return r.qualified}).length;
-    $('sNo').textContent=rows.filter(function(r){return !r.qualified}).length;$('sWeek').textContent=rows.filter(function(r){return new Date(r.created_at)>week}).length;
+    if(!snapshot)return;
+    var p=snapshot.periods.find(function(x){return x.label===selected});
+    $('appSummary').textContent=periods[selected]+' · '+number(visible().length)+' of '+number(p.saved)+' saved · '+number(p.applicants)+' unique email'+(p.applicants===1?'':'s')+(p.removed?' · '+number(p.removed)+' removed':'');
     var v=visible();
     $('rows').innerHTML=v.map(function(r){return '<tr>'+
       '<td class="when" data-l="Date">'+esc(when(r.created_at))+'</td>'+
@@ -172,29 +248,55 @@ td small{display:block;color:var(--muted);margin-top:2px}
       '<td data-l="Who">'+esc(r.role)+(r.service?'<small>'+esc(r.service)+'</small>':'')+'</td>'+
       '<td data-l="Income">'+esc(r.monthly_income)+'</td>'+
       '<td data-l="Funding">'+esc(r.funding)+'</td>'+
-      '<td><span class="pill '+(r.qualified?'ok">Qualified':'no">Declined')+'</span>'+(r.ab_variant?'<span class="vtag">Saw '+esc(GLABEL[r.ab_variant]||r.ab_variant)+'</span>':'')+'</td>'+
+      '<td><span class="pill '+(r.qualified?'ok">Qualified':'no">Declined')+'</span></td>'+
       '<td><button class="del" type="button" data-id="'+r.id+'">Delete</button></td></tr>'}).join('');
-    $('empty').textContent=rows.length?'No applications match.':'No applications yet.';
+    $('empty').textContent=rows.length?'No applications match.':'No saved applications in this period.';
     $('empty').classList.toggle('hide',v.length>0);
   }
-  function load(){$('derr').classList.add('hide');return api('GET').then(function(j){rows=j.rows||[];show('dash');render();api('GET','?report=ab&test=two-phase').then(renderPhases).catch(function(){});api('GET','?report=ab&test=g1').then(renderAB).catch(function(){})}).catch(function(e){
-    if(e.status===401){setPw('');show('login');$('lerr').textContent=e.message;$('lerr').classList.remove('hide')}
-    else if($('dash').classList.contains('hide')){show('login');$('lerr').textContent=e.message;$('lerr').classList.remove('hide')}
-    else{$('derr').textContent=e.message;$('derr').classList.remove('hide')}})}
+  function reset(){
+    seq++;setPw('');rows=[];snapshot=null;$('pw').value='';$('q').value='';
+    $('rows').replaceChildren();$('refresh').disabled=false;show('login');
+  }
+  function problem(e){
+    if(e.status===401)reset();
+    var target=$('dash').classList.contains('hide')?'lerr':'derr';
+    if(target==='lerr')show('login');
+    $(target).textContent=target==='derr'?'Last update failed. The figures below may be out of date. '+e.message:e.message;
+    $(target).classList.remove('hide');
+  }
+  function load(){
+    var ticket=++seq;
+    $('derr').classList.add('hide');$('refresh').disabled=true;
+    return api('GET').then(function(j){
+      if(ticket!==seq)return;
+      if(!j.coverage||!j.coverage.as_of||!j.coverage.detailed_since||!Array.isArray(j.rows)||!Array.isArray(j.periods)||
+        !Object.keys(periods).every(function(k){
+          var p=j.periods.find(function(v){return v.label===k});
+          return p&&['visitors','views','earlier_views','clicked','submitted','saved','qualified','booked','applicants','removed'].every(function(key){return Number.isInteger(p[key])&&p[key]>=0})&&
+            j.rows.filter(function(r){return !p.starts||Date.parse(r.created_at)>=Date.parse(p.starts)}).length===p.saved;
+        }))throw new Error('Incomplete analytics. Refresh to try again.');
+      snapshot=j;setRange();show('dash');
+    }).catch(function(e){if(ticket===seq)problem(e)}).finally(function(){if(ticket===seq)$('refresh').disabled=false});
+  }
+  buttons.forEach(function(b){b.addEventListener('click',function(){selected=b.dataset.range;setRange()})});
+  document.addEventListener('visibilitychange',function(){
+    if(!document.hidden&&snapshot&&!$('refresh').disabled&&Date.now()-Date.parse(snapshot.coverage.as_of)>60000)load();
+  });
   $('login').addEventListener('submit',function(e){e.preventDefault();$('lerr').classList.add('hide');setPw($('pw').value);load()});
-  $('out').addEventListener('click',function(){setPw('');rows=[];$('pw').value='';show('login')});
+  $('out').addEventListener('click',reset);
   $('refresh').addEventListener('click',load);
   $('q').addEventListener('input',render);
   document.querySelector('.seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;filter=b.dataset.f;
     [].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});render()});
   $('rows').addEventListener('click',function(e){var b=e.target.closest('.del');if(!b)return;
     if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Confirm';setTimeout(function(){if(b.isConnected){b.classList.remove('sure');b.textContent='Delete'}},4000);return}
-    b.disabled=true;api('DELETE','?id='+encodeURIComponent(b.dataset.id)).then(function(){rows=rows.filter(function(r){return String(r.id)!==b.dataset.id});render()}).catch(function(e){$('derr').textContent=e.message;$('derr').classList.remove('hide');b.disabled=false})});
+    b.disabled=true;api('DELETE','?id='+encodeURIComponent(b.dataset.id)).then(function(){if(snapshot){$('rows').replaceChildren();load()}}).catch(function(e){$('derr').textContent=e.message;$('derr').classList.remove('hide');b.disabled=false})});
   $('csv').addEventListener('click',function(){
-    var cols=[['created_at','Date'],['full_name','Name'],['email','Email'],['website','Website'],['role','Who they are'],['service','Service'],['monthly_income','Monthly income'],['funding','Funding'],['qualified','Qualified'],['ab_variant','Guarantee seen']];
-    var q=function(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-    var out=[cols.map(function(c){return c[1]}).join(',')].concat(visible().map(function(r){return cols.map(function(c){return q(c[0]==='qualified'?(r.qualified?'Yes':'No'):c[0]==='ab_variant'?(GLABEL[r.ab_variant]||''):r[c[0]])}).join(',')})).join('\n');
-    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+out],{type:'text/csv'}));a.download='applications-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove()});
+    if(!snapshot)return;
+    var cols=[['created_at','Date (UTC)'],['full_name','Name'],['email','Email'],['website','Website'],['role','Who they are'],['service','Service'],['monthly_income','Monthly income'],['funding','Funding'],['qualified','Qualified']];
+    var q=function(v){v=v==null?'':String(v);if(/^[\s]*[=+\-@]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+    var out=[cols.map(function(c){return c[1]}).join(',')].concat(visible().map(function(r){return cols.map(function(c){return q(c[0]==='qualified'?(r.qualified?'Yes':'No'):r[c[0]])}).join(',')})).join('\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+out],{type:'text/csv'}));a.download='applications-'+selected+'-'+snapshot.coverage.as_of.slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)});
   if(getPw())load();else show('login');
 })();
 </script>

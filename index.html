@@ -2002,25 +2002,49 @@ body:has(#ccs-qualification[open]){overflow:hidden}
     <div id="apbody"></div>
   </div>
 </dialog>
-<script>/* Keep the previous guarantee test's data separate from the two-phase offer. */
+<script>
 (function(){
-  var test='two-phase', v='a', ua=navigator.userAgent||'';
-  var bot=navigator.webdriver||/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|slack|discord|linkedin|embedly|headless|lighthouse|pingdom/i.test(ua);
-  var track=!bot&&!/[?&]v=[ab](?:&|$)/.test(location.search);
-  var stored=document.cookie.match(/(?:^|; )ccs_phases=([a-f0-9]{16})(?:;|$)/);
-  var id=stored?stored[1]:'';
-  if(!id){
-    for(var i=0;i<16;i++)id+=Math.floor(Math.random()*16).toString(16);
-    if(track)document.cookie='ccs_phases='+id+';path=/;max-age=31536000;samesite=lax;secure';
+  // Only count visible loads of the public page. Keep the existing anonymous cookie.
+  if (location.hostname!=='organic.closingclientssystem.com'||window.top!==window||
+      navigator.webdriver||/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|slack|discord|linkedin|embedly|headless|lighthouse|pingdom/i.test(navigator.userAgent)||
+      /[?&](?:v=[ab]|preview=1)(?:&|$)/.test(location.search)) return;
+  function token(n) {
+    var a=crypto.getRandomValues(new Uint8Array(n));
+    return Array.from(a,function(b){return ('0'+b.toString(16)).slice(-2)}).join('');
   }
-  window.CCS_AB={test:test,v:v,id:id,track:track};
+  var id;
+  try{
+    var stored=document.cookie.match(/(?:^|;\s*)ccs_phases=([a-f0-9]{16})(?:;|$)/);
+    id=stored?stored[1]:token(8);
+    if(!stored)document.cookie='ccs_phases='+id+';path=/;max-age=31536000;samesite=lax;secure';
+  }catch(_){id=token(8)}
+  function record(event){
+    try{
+      var body=JSON.stringify({id:id,e:event,key:token(16)});
+      function send(){
+        return fetch('/api/track',{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:body})
+          .then(function(r){if(r.status>=500)throw new Error('Tracking unavailable')});
+      }
+      send().catch(function(){setTimeout(function(){send().catch(function(){})},1200)});
+    }catch(_){}
+  }
+  window.CCS_TRAFFIC={id:id,record:record};
+  var viewed=false;
+  function view(){
+    if(viewed||document.visibilityState!=='visible'||document.prerendering)return;
+    viewed=true;record('view');
+  }
+  document.addEventListener('visibilitychange',view);
+  document.addEventListener('prerenderingchange',view);
+  window.addEventListener('pageshow',function(e){if(e.persisted)viewed=false;view()});
+  view();
 })();
 </script>
 <script>window.CCS_FORM={embed:true,save:"/api/apply"};</script>
 <script>
 
 (function(){
-  var CFG=window.CCS_FORM, AB=window.CCS_AB;
+  var CFG=window.CCS_FORM, traffic=window.CCS_TRAFFIC, bookingCounted=false;
   var CAL='https://calendly.com/seanlongden/closing-clients-system-call';
   var NOFUNDS='I don’t have the funds right now';
   var FAKE_DOMAINS=['example.com','example.org','example.net','test.com','test.co','test.org','test.net','test.io','test.test','email.test','domain.com','mail.test','fake.com','none.com','noemail.com','nomail.com','asdf.com','abc.com','xyz.com',
@@ -2060,15 +2084,16 @@ body:has(#ccs-qualification[open]){overflow:hidden}
   function done(){
     fill.style.width='100%'; back.hidden=true;
     if(fit()){
-      var summary=A.role+(A.service?' ('+A.service+')':'')+' · Income: '+A.income+' · Funding: '+A.fund+' · '+A.site+(AB?' · Guarantee seen: '+'$150K / 180 days':'');
-      var u=CAL+'?hide_gdpr_banner=1&hide_landing_page_details=1&primary_color=1d4ed8&name='+encodeURIComponent(A.name)+'&email='+encodeURIComponent(A.email)+'&a1='+encodeURIComponent(summary)+(AB?'&utm_source=organic-site&utm_campaign='+AB.test+'&utm_content='+AB.v:'');
+      bookingCounted=false;
+      var summary=A.role+(A.service?' ('+A.service+')':'')+' · Income: '+A.income+' · Funding: '+A.fund+' · '+A.site;
+      var u=CAL+'?hide_gdpr_banner=1&hide_landing_page_details=1&primary_color=1d4ed8&name='+encodeURIComponent(A.name)+'&email='+encodeURIComponent(A.email)+'&a1='+encodeURIComponent(summary)+'&utm_source=organic-site&utm_campaign=two-phase';
       if(CFG.embed){
         d.classList.add('wide');
         body.innerHTML='<h2 id="apq" class="apcalh">Choose a time for your call</h2>'+
           '<div class="apcalwrap" id="apcal"><div class="apload" aria-live="polite"><span></span>Loading available times…</div></div>';
         var host=document.getElementById('apcal'),url=u+'&hide_event_type_details=1&background_color=ffffff&text_color=0b1226';
         var mount=function(){window.Calendly.initInlineWidget({url:url,parentElement:host})};
-        setTimeout(function(){if(host.querySelector('.apload')){host.querySelector('.apload').innerHTML='<a class="btn" href="'+CAL+'" target="_blank" rel="noopener">Open Calendly</a>';host.querySelector('.apload').style.pointerEvents='auto';}},8500);
+        setTimeout(function(){if(host.querySelector('.apload')){host.querySelector('.apload').innerHTML='<a class="btn" href="'+u+'" target="_blank" rel="noopener">Open Calendly</a>';host.querySelector('.apload').style.pointerEvents='auto';}},8500);
         if(window.Calendly)mount();else{var s=document.createElement('script');s.src='https://assets.calendly.com/assets/external/widget.js';s.async=true;s.onload=mount;
           s.onerror=function(){host.innerHTML='<a class="btn apgo" href="'+u+'" target="_blank" rel="noopener">Choose a Time</a>'};document.head.appendChild(s)}
       }else{
@@ -2080,14 +2105,11 @@ body:has(#ccs-qualification[open]){overflow:hidden}
     }
   }
 
-  function track(ev){if(!AB||!AB.track)return;var b=JSON.stringify({t:AB.test,v:AB.v,id:AB.id,e:ev});
-    try{if(navigator.sendBeacon&&navigator.sendBeacon('/api/track',new Blob([b],{type:'text/plain'})))return}catch(_){}
-    try{fetch('/api/track',{method:'POST',body:b,keepalive:true,headers:{'Content-Type':'text/plain'}})}catch(_){}}
-  track('view');
+  function track(ev){if(traffic)traffic.record(ev)}
   function save(){
     if(!CFG.save)return Promise.resolve({});
     return fetch(CFG.save,{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({role:A.role,service:A.service||'',income:A.income,fund:A.fund,name:A.name,email:A.email,site:A.site,page:location.href,company_fax:A.hp||'',ab_test:AB?AB.test:'',ab_v:AB?AB.v:'',ab_id:AB?AB.id:''})})
+      body:JSON.stringify({role:A.role,service:A.service||'',income:A.income,fund:A.fund,name:A.name,email:A.email,site:A.site,page:location.href,company_fax:A.hp||'',visitor_id:traffic?traffic.id:''})})
       .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return r.ok?j:{error:r.status===422&&j.error?j.error:'We couldn’t save your details. Please try again.'}})}).catch(function(){return {error:'We couldn’t save your details. Please check your connection and try again.'}});
   }
   body.addEventListener('click',function(e){var b=e.target.closest('.apo');if(!b)return;var q=S()[step];A[q.k]=q.o[+b.dataset.i];if(q.k==='role'&&A.role!=='I run an agency')delete A.service;step++;render()});
@@ -2102,8 +2124,11 @@ body:has(#ccs-qualification[open]){overflow:hidden}
   document.getElementById('apx').addEventListener('click',function(){d.close()});
   d.addEventListener('close',function(){d.classList.remove('wide')});
   window.addEventListener('message',function(e){if(!/(^|\.)calendly\.com$/.test((function(){try{return new URL(e.origin).hostname}catch(_){return ''}})()))return;
-    var ev=e.data&&e.data.event;if(!ev||ev.indexOf('calendly.')!==0)return;
-    var l=document.querySelector('#apcal .apload');if(l&&(ev==='calendly.event_type_viewed'||ev==='calendly.page_height'))l.remove();if(ev==='calendly.event_scheduled')track('booked');
+    var ev=e.data&&e.data.event;if(typeof ev!=='string'||ev.indexOf('calendly.')!==0)return;
+    var l=document.querySelector('#apcal .apload');if(l&&(ev==='calendly.event_type_viewed'||ev==='calendly.page_height'))l.remove();if(ev==='calendly.event_scheduled'&&!bookingCounted){
+      var frame=document.querySelector('#apcal iframe');
+      if(frame&&frame.contentWindow===e.source&&e.origin.indexOf('https://')===0){bookingCounted=true;track('booked')}
+    }
     });
   d.addEventListener('click',function(e){if(e.target===d)d.close()});
   document.addEventListener('click',function(e){var a=e.target.closest('[data-apply]');if(!a)return;e.preventDefault();track('cta');if(step>S().length){step=0;A={};d.classList.remove('wide')}render();d.showModal()});
