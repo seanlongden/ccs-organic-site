@@ -2095,6 +2095,7 @@ body:has(#ccs-qualification[open]){overflow:hidden}
 (function(){
   var CFG=window.CCS_FORM, traffic=window.CCS_TRAFFIC, bookingCounted=false;
   var CAL='https://calendly.com/seanlongden/closing-clients-system-call';
+  var DIYCAL='https://calendly.com/seanlongden/ccs-diy-install-call';
   var YESFUND='Yes, I have it available now';
   var FAKE_DOMAINS=['example.com','example.org','example.net','test.com','test.co','test.org','test.net','test.io','test.test','email.test','domain.com','mail.test','fake.com','none.com','noemail.com','nomail.com','asdf.com','abc.com','xyz.com',
     'mailinator.com','guerrillamail.com','guerrillamail.net','sharklasers.com','grr.la','10minutemail.com','10minutemail.net','tempmail.com','temp-mail.org','tempmail.net','tempmailo.com','yopmail.com','trashmail.com','maildrop.cc','getnada.com','dispostable.com','throwawaymail.com','fakeinbox.com','mailnesia.com','emailondeck.com','mintemail.com','spamgourmet.com','mohmal.com','tempinbox.com','burnermail.io','mailpoof.com','moakt.com','tmail.ws','tmpmail.org','tmpmail.net'];
@@ -2110,7 +2111,7 @@ body:has(#ccs-qualification[open]){overflow:hidden}
    {k:'role',q:'Which best describes you?',o:['I run a B2B or outbound agency','I’m a freelancer or consultant selling to businesses','I work in sales or marketing and want to build my own B2B agency','Something else']},
    {k:'service',q:'What do you sell, and who do you sell it to?',t:'e.g. Cold email lead gen for B2B SaaS companies'},
    {k:'income',q:'What’s your current monthly income?',h:'From your business or your job. A rough figure for a normal month is fine.',o:['Under $3K','$3K – $10K','$10K – $30K','$30K+']},
-   {k:'fund',q:'The initial payment to start CCS starts from $3,500, paid up front. If CCS is a fit, can you pay that now?',h:'There are no payment plans for the initial payment. Only count money you can use right now. You only pay the next phase after you sign your first $15k+ client.',o:[YESFUND,'I can pay part of it, but I’d need a payment plan','No, I don’t have the funds right now']}
+   {k:'fund',q:'The initial payment to start CCS starts from $3,500, paid up front. If CCS is a fit, can you pay that now?',h:'Only count money you can use right now. You only pay the next phase after you sign your first $15k+ client.',o:[YESFUND,'No, I don’t have the funds right now']}
   ];
   var d=document.getElementById('ap'),body=document.getElementById('apbody'),fill=document.getElementById('apfill'),back=document.getElementById('apback');
   var A={},step=0;
@@ -2130,27 +2131,52 @@ body:has(#ccs-qualification[open]){overflow:hidden}
        '<div class="sr-only" aria-hidden="true"><label for="ap-hp">Leave blank</label><input id="ap-hp" tabindex="-1" autocomplete="off"></div>'+'<p class="aperr" id="aperr" hidden></p><button class="btn apgo" type="submit">See Available Times</button></form>';
     }
   }
+  function calUrl(base,extra){
+    return base+'?hide_gdpr_banner=1&hide_landing_page_details=1&primary_color=1d4ed8&name='+encodeURIComponent(A.name)+'&email='+encodeURIComponent(A.email)+(extra||'');
+  }
+  function showCal(u,fallbackCopy){
+    bookingCounted=false;
+    if(CFG.embed){
+      d.classList.add('wide');
+      body.innerHTML='<h2 id="apq" class="apcalh">Choose a time for your call</h2>'+
+        '<div class="apcalwrap" id="apcal"><div class="apload" aria-live="polite"><span></span>Loading available times…</div></div>';
+      var host=document.getElementById('apcal'),url=u+'&hide_event_type_details=1&background_color=ffffff&text_color=0b1226';
+      var mount=function(){window.Calendly.initInlineWidget({url:url,parentElement:host})};
+      setTimeout(function(){if(host.querySelector('.apload')){host.querySelector('.apload').innerHTML='<a class="btn" href="'+u+'" target="_blank" rel="noopener">Open Calendly</a>';host.querySelector('.apload').style.pointerEvents='auto';}},8500);
+      if(window.Calendly)mount();else{var s=document.createElement('script');s.src='https://assets.calendly.com/assets/external/widget.js';s.async=true;s.onload=mount;
+        s.onerror=function(){host.innerHTML='<a class="btn apgo" href="'+u+'" target="_blank" rel="noopener">Choose a Time</a>'};document.head.appendChild(s)}
+    }else{
+      body.innerHTML='<h2 id="apq">Choose a time for your call</h2>'+(fallbackCopy?'<p class="aph">'+fallbackCopy+'</p>':'')+'<a class="btn apgo" href="'+u+'" target="_blank" rel="noopener">Choose a Time</a>';
+    }
+  }
+  function saveDiy(answer){
+    if(!CFG.save||!A.id)return Promise.resolve();
+    return fetch(CFG.save,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({id:A.id,diy_answer:answer,email:A.email,visitor_id:traffic?traffic.id:''})}).catch(function(){});
+  }
+  function showDiy(){
+    var u=calUrl(DIYCAL);
+    body.innerHTML='<h2 id="apq">You don\'t qualify for the full Closing Clients System right now.</h2>'+
+      '<p class="aph">Would you be interested in our DIY System Install? It starts from $3,000. Can you commit to this and pay it now?</p>'+
+      '<div class="apopts"><a class="btn apgo" id="diyyes" href="'+esc(u)+'">Yes, I have the amount</a>'+
+      '<button type="button" class="btn ghost apgo" id="diyno">No</button></div>';
+    document.getElementById('diyyes').addEventListener('click',function(e){
+      e.preventDefault();
+      saveDiy('yes');
+      showCal(u);
+    });
+    document.getElementById('diyno').addEventListener('click',function(){
+      saveDiy('no');
+      body.innerHTML='<p class="aph" id="apq">No problem. Keep an eye out for our next webinar.</p>';
+    });
+  }
   function done(){
     fill.style.width='100%'; back.hidden=true;
     if(fit()){
-      bookingCounted=false;
       var summary=A.role+' · Sells: '+A.service+' · Income: '+A.income+' · Funding: '+A.fund+' · '+A.site;
-      var u=CAL+'?hide_gdpr_banner=1&hide_landing_page_details=1&primary_color=1d4ed8&name='+encodeURIComponent(A.name)+'&email='+encodeURIComponent(A.email)+'&a1='+encodeURIComponent(summary)+'&utm_source=organic-site&utm_campaign=two-phase';
-      if(CFG.embed){
-        d.classList.add('wide');
-        body.innerHTML='<h2 id="apq" class="apcalh">Choose a time for your call</h2>'+
-          '<div class="apcalwrap" id="apcal"><div class="apload" aria-live="polite"><span></span>Loading available times…</div></div>';
-        var host=document.getElementById('apcal'),url=u+'&hide_event_type_details=1&background_color=ffffff&text_color=0b1226';
-        var mount=function(){window.Calendly.initInlineWidget({url:url,parentElement:host})};
-        setTimeout(function(){if(host.querySelector('.apload')){host.querySelector('.apload').innerHTML='<a class="btn" href="'+u+'" target="_blank" rel="noopener">Open Calendly</a>';host.querySelector('.apload').style.pointerEvents='auto';}},8500);
-        if(window.Calendly)mount();else{var s=document.createElement('script');s.src='https://assets.calendly.com/assets/external/widget.js';s.async=true;s.onload=mount;
-          s.onerror=function(){host.innerHTML='<a class="btn apgo" href="'+u+'" target="_blank" rel="noopener">Choose a Time</a>'};document.head.appendChild(s)}
-      }else{
-        body.innerHTML='<h2 id="apq">Choose a time for your call</h2><p class="aph">Choose a time that works for you and we’ll walk you through the system and pricing.</p><a class="btn apgo" href="'+u+'" target="_blank" rel="noopener">Choose a Time</a>';
-      }
+      showCal(calUrl(CAL,'&a1='+encodeURIComponent(summary)+'&utm_source=organic-site&utm_campaign=two-phase'),'Choose a time that works for you and we’ll walk you through the system and pricing.');
     }else{
-      body.innerHTML='<h2 id="apq">Thanks for applying.</h2><p class="aph">Based on your answers, now isn’t the right time to get started. You’re welcome to apply again when you’re ready. In the meantime, catch our next webinar.</p><button type="button" class="btn ghost apgo" id="apclose2">Close</button>';
-      document.getElementById('apclose2').addEventListener('click',function(){d.close()});
+      showDiy();
     }
   }
 
@@ -2159,7 +2185,7 @@ body:has(#ccs-qualification[open]){overflow:hidden}
     if(!CFG.save)return Promise.resolve({});
     return fetch(CFG.save,{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({role:A.role,service:A.service||'',income:A.income,fund:A.fund,name:A.name,email:A.email,site:A.site,page:location.href,company_fax:A.hp||'',visitor_id:traffic?traffic.id:''})})
-      .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return r.ok?j:{error:r.status===422&&j.error?j.error:'We couldn’t save your details. Please try again.'}})}).catch(function(){return {error:'We couldn’t save your details. Please check your connection and try again.'}});
+      .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(r.ok){if(j&&j.id)A.id=j.id;return j}return {error:r.status===422&&j.error?j.error:'We couldn’t save your details. Please try again.'}})}).catch(function(){return {error:'We couldn’t save your details. Please check your connection and try again.'}});
   }
   body.addEventListener('click',function(e){var b=e.target.closest('.apo');if(!b)return;var q=S()[step];A[q.k]=q.o[+b.dataset.i];step++;render()});
   body.addEventListener('submit',function(e){e.preventDefault();var er=document.getElementById('aperr');
