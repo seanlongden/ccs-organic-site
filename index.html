@@ -2156,8 +2156,7 @@ body:has(#ccs-qualification[open]){overflow:hidden}
   }
   function showDiy(){
     var u=calUrl(DIYCAL);
-    body.innerHTML='<h2 id="apq">You don\'t qualify for the full Closing Clients System right now.</h2>'+
-      '<p class="aph">Would you be interested in our DIY System Install? It starts from $3,000. Can you commit to this and pay it now?</p>'+
+    body.innerHTML='<p class="aph" id="apq">Would you be interested in our DIY System Install? It starts from $3,000. Could you cover that?</p>'+
       '<div class="apopts"><a class="btn apgo" id="diyyes" href="'+esc(u)+'">Yes, I have the amount</a>'+
       '<button type="button" class="btn ghost apgo" id="diyno">No</button></div>';
     document.getElementById('diyyes').addEventListener('click',function(e){
