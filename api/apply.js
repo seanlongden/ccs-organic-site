@@ -78,7 +78,8 @@ module.exports = async (req, res) => {
   const bad = await emailProblem(r.email);
   if (bad) return res.status(422).json({ error: bad, field: 'email' });
   const qualified = r.fund === YES_FUND; // decided here, not trusted from the browser
-  const diyAnswer = qualified ? null : "didn't answer";
+  const requestedDiy = clip(b.diy_answer, 20);
+  const diyAnswer = qualified ? null : (DIY_ANSWERS.includes(requestedDiy) ? requestedDiy : "didn't answer");
 
   const d = db();
   if (!d) return res.status(503).json({ error: 'Database is not configured' });

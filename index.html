@@ -2114,12 +2114,13 @@ body:has(#ccs-qualification[open]){overflow:hidden}
    {k:'fund',q:'The initial payment to start CCS starts from $3,500, paid up front. If CCS is a fit, can you pay that now?',h:'Only count money you can use right now. You only pay the next phase after you sign your first $15k+ client.',o:[YESFUND,'No, I don’t have the funds right now']}
   ];
   var d=document.getElementById('ap'),body=document.getElementById('apbody'),fill=document.getElementById('apfill'),back=document.getElementById('apback');
-  var A={},step=0;
+  var A={},step=0,diyOpen=false;
   function S(){return Q.filter(function(q){return !q.when||q.when()})}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function fit(){return A.fund===YESFUND}
   function render(){
     var s=S(); if(step>s.length)return;d.scrollTop=0;fill.style.width=Math.round((step+1)/(s.length+1)*100)+'%'; back.hidden=step===0||step>s.length;
+    if(diyOpen&&A.diy!=='yes'){showDiy();return}
     if(step<s.length){var q=s[step],h='<h2 id="apq">'+esc(q.q)+'</h2>'+(q.h?'<p class="aph">'+esc(q.h)+'</p>':'');
       if(q.o) body.innerHTML=h+'<div class="apopts">'+q.o.map(function(o,i){return '<button type="button" class="apo'+(A[q.k]===o?' on':'')+'" data-i="'+i+'">'+esc(o)+'</button>'}).join('')+'</div>';
       else { body.innerHTML=h+'<form id="apt" novalidate><label class="sr-only" for="ap-'+q.k+'">'+esc(q.q)+'</label><textarea id="ap-'+q.k+'" rows="3" maxlength="300" placeholder="'+esc(q.t)+'">'+esc(A[q.k]||'')+'</textarea><p class="aperr" id="aperr" hidden></p><button class="btn apgo" type="submit">Continue</button></form>'; setTimeout(function(){var x=body.querySelector('textarea');x&&x.focus()},30) }
@@ -2149,23 +2150,17 @@ body:has(#ccs-qualification[open]){overflow:hidden}
       body.innerHTML='<h2 id="apq">Choose a time for your call</h2>'+(fallbackCopy?'<p class="aph">'+fallbackCopy+'</p>':'')+'<a class="btn apgo" href="'+u+'" target="_blank" rel="noopener">Choose a Time</a>';
     }
   }
-  function saveDiy(answer){
-    if(!CFG.save||!A.id)return Promise.resolve();
-    return fetch(CFG.save,{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({id:A.id,diy_answer:answer,email:A.email,visitor_id:traffic?traffic.id:''})}).catch(function(){});
-  }
   function showDiy(){
-    var u=calUrl(DIYCAL);
+    diyOpen=true; fill.style.width='100%'; back.hidden=false;
     body.innerHTML='<p class="aph" id="apq">Would you be interested in our DIY System Install? It starts from $3,000. Could you cover that?</p>'+
-      '<div class="apopts"><a class="btn apgo" id="diyyes" href="'+esc(u)+'">Yes, I have the amount</a>'+
+      '<div class="apopts"><a class="btn apgo" id="diyyes" href="'+DIYCAL+'">Yes, I have the amount</a>'+
       '<button type="button" class="btn ghost apgo" id="diyno">No</button></div>';
     document.getElementById('diyyes').addEventListener('click',function(e){
       e.preventDefault();
-      saveDiy('yes');
-      showCal(u);
+      A.diy='yes'; diyOpen=false; step=S().length; render();
     });
     document.getElementById('diyno').addEventListener('click',function(){
-      saveDiy('no');
+      A.diy='no'; diyOpen=false; back.hidden=true;
       body.innerHTML='<p class="aph" id="apq">No problem. Keep an eye out for our next webinar.</p>';
     });
   }
@@ -2175,7 +2170,7 @@ body:has(#ccs-qualification[open]){overflow:hidden}
       var summary=A.role+' · Sells: '+A.service+' · Income: '+A.income+' · Funding: '+A.fund+' · '+A.site;
       showCal(calUrl(CAL,'&a1='+encodeURIComponent(summary)+'&utm_source=organic-site&utm_campaign=two-phase'),'Choose a time that works for you and we’ll walk you through the system and pricing.');
     }else{
-      showDiy();
+      showCal(calUrl(DIYCAL));
     }
   }
 
@@ -2183,10 +2178,10 @@ body:has(#ccs-qualification[open]){overflow:hidden}
   function save(){
     if(!CFG.save)return Promise.resolve({});
     return fetch(CFG.save,{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({role:A.role,service:A.service||'',income:A.income,fund:A.fund,name:A.name,email:A.email,site:A.site,page:location.href,company_fax:A.hp||'',visitor_id:traffic?traffic.id:''})})
+      body:JSON.stringify({role:A.role,service:A.service||'',income:A.income,fund:A.fund,diy_answer:A.diy||'',name:A.name,email:A.email,site:A.site,page:location.href,company_fax:A.hp||'',visitor_id:traffic?traffic.id:''})})
       .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(r.ok){if(j&&j.id)A.id=j.id;return j}return {error:r.status===422&&j.error?j.error:'We couldn’t save your details. Please try again.'}})}).catch(function(){return {error:'We couldn’t save your details. Please check your connection and try again.'}});
   }
-  body.addEventListener('click',function(e){var b=e.target.closest('.apo');if(!b)return;var q=S()[step];A[q.k]=q.o[+b.dataset.i];step++;render()});
+  body.addEventListener('click',function(e){var b=e.target.closest('.apo');if(!b)return;var q=S()[step];A[q.k]=q.o[+b.dataset.i];if(q.k==='fund'&&!fit()){step=S().length;showDiy();return}step++;render()});
   body.addEventListener('submit',function(e){e.preventDefault();var er=document.getElementById('aperr');
     if(e.target.id==='apt'){var q=S()[step],v=body.querySelector('textarea').value.trim();if(v.length<3){er.textContent='Add a few words about what you do.';er.hidden=false;return}A[q.k]=v;step++;render();return}
     var n=document.getElementById('ap-name').value.trim(),m=document.getElementById('ap-email').value.trim(),s=document.getElementById('ap-site').value.trim(),msg='';
@@ -2194,7 +2189,7 @@ body:has(#ccs-qualification[open]){overflow:hidden}
     if(msg){er.textContent=msg;er.hidden=false;return}
     A.name=n;A.email=m;A.site=s;A.hp=(document.getElementById('ap-hp')||{}).value||'';var g=body.querySelector('.apgo');g.disabled=true;g.textContent='One moment…';save().then(function(v){if(v&&v.error){er.textContent=v.error;er.hidden=false;g.disabled=false;g.textContent='See Available Times';return}step=S().length+1;done()})});
   body.addEventListener('input',function(){var er=document.getElementById('aperr');if(er)er.hidden=true});
-  back.addEventListener('click',function(){if(step>0){step--;render()}});
+  back.addEventListener('click',function(){if(diyOpen){diyOpen=false;step=S().length-1;render();return}if(A.diy==='yes'&&step===S().length){showDiy();return}if(step>0){step--;render()}});
   document.getElementById('apx').addEventListener('click',function(){d.close()});
   d.addEventListener('close',function(){d.classList.remove('wide')});
   window.addEventListener('message',function(e){if(!/(^|\.)calendly\.com$/.test((function(){try{return new URL(e.origin).hostname}catch(_){return ''}})()))return;
@@ -2205,7 +2200,7 @@ body:has(#ccs-qualification[open]){overflow:hidden}
     }
     });
   d.addEventListener('click',function(e){if(e.target===d)d.close()});
-  document.addEventListener('click',function(e){var a=e.target.closest('[data-apply]');if(!a)return;e.preventDefault();track('cta');if(step>S().length){step=0;A={};d.classList.remove('wide')}render();d.showModal()});
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-apply]');if(!a)return;e.preventDefault();track('cta');if(step>S().length||A.diy||diyOpen){step=0;A={};diyOpen=false;d.classList.remove('wide')}render();d.showModal()});
 })();
 
   document.addEventListener('click',function(e){var v=e.target.closest('a.vt[data-vimeo]');if(!v)return;e.preventDefault();
