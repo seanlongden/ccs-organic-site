@@ -11,6 +11,7 @@ create table if not exists applications (
   monthly_income text,
   funding        text not null,
   qualified      boolean not null,
+  diy_answer     text,
   source         text,
   page_url       text,
   user_agent     text

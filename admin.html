@@ -207,7 +207,7 @@ td small{font-size:.82rem;color:#586580}
     </div>
     <div class="card tablewrap">
       <table>
-        <thead><tr><th>Date</th><th>Name</th><th>Website</th><th>Who they are</th><th>Monthly income</th><th>Funding</th><th>Status</th><th></th></tr></thead>
+        <thead><tr><th>Date</th><th>Name</th><th>Website</th><th>Who they are</th><th>Monthly income</th><th>Funding</th><th>DIY</th><th>Status</th><th></th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
       <div id="empty" class="empty hide">No applications yet.</div>
@@ -281,6 +281,7 @@ td small{font-size:.82rem;color:#586580}
       '<td data-l="Who">'+esc(r.role)+(r.service?'<small>'+esc(r.service)+'</small>':'')+'</td>'+
       '<td data-l="Income">'+esc(r.monthly_income)+'</td>'+
       '<td data-l="Funding">'+esc(r.funding)+'</td>'+
+      '<td data-l="DIY">'+esc(r.diy_answer||'')+'</td>'+
       '<td><span class="pill '+(r.qualified?'ok">Qualified':'no">Declined')+'</span></td>'+
       '<td><button class="del" type="button" data-id="'+r.id+'">Delete</button></td></tr>'}).join('');
     $('empty').textContent=rows.length?'No applications match.':'No saved applications in this period.';
@@ -327,7 +328,7 @@ td small{font-size:.82rem;color:#586580}
     b.disabled=true;api('DELETE','?id='+encodeURIComponent(b.dataset.id)).then(function(){if(snapshot){$('rows').replaceChildren();load()}}).catch(function(e){$('derr').textContent=e.message;$('derr').classList.remove('hide');b.disabled=false})});
   $('csv').addEventListener('click',function(){
     if(!snapshot)return;
-    var cols=[['created_at','Date (UTC)'],['full_name','Name'],['email','Email'],['website','Website'],['role','Who they are'],['service','Service'],['monthly_income','Monthly income'],['funding','Funding'],['qualified','Qualified']];
+    var cols=[['created_at','Date (UTC)'],['full_name','Name'],['email','Email'],['website','Website'],['role','Who they are'],['service','Service'],['monthly_income','Monthly income'],['funding','Funding'],['diy_answer','DIY'],['qualified','Qualified']];
     var q=function(v){v=v==null?'':String(v);if(/^[\s]*[=+\-@]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
     var out=[cols.map(function(c){return c[1]}).join(',')].concat(visible().map(function(r){return cols.map(function(c){return q(c[0]==='qualified'?(r.qualified?'Yes':'No'):r[c[0]])}).join(',')})).join('\n');
     var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+out],{type:'text/csv'}));a.download='applications-'+selected+'-'+snapshot.coverage.as_of.slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)});

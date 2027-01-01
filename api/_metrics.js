@@ -111,7 +111,7 @@ async function report(sql) {
           select coalesce(sum(submitted),0)::int as removed, coalesce(sum(qualified),0)::int as qualified
           from removed_submission_counts where b.day_uk is null or day_uk >= b.day_uk
         ) r`,
-    sql`select id, created_at, full_name, email, website, role, service, monthly_income, funding, qualified
+    sql`select id, created_at, full_name, email, website, role, service, monthly_income, funding, qualified, diy_answer
         from applications where created_at <= now() order by created_at desc, id desc`,
     sql`select now() as as_of, started_at as detailed_since,
         (select min(created_at) from ab_events where event='view' and test in ('g1','two-phase')) as first_legacy,

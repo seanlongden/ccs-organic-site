@@ -15,7 +15,7 @@ module.exports = function db() {
         qualified boolean not null, source text, page_url text, user_agent text)`;
       await sql`create index if not exists applications_created_at_idx on applications (created_at desc)`;
       // Keep the original columns and historical events intact.
-      await sql`alter table applications add column if not exists ab_test text, add column if not exists ab_variant text, add column if not exists visitor_id text`;
+      await sql`alter table applications add column if not exists ab_test text, add column if not exists ab_variant text, add column if not exists visitor_id text, add column if not exists diy_answer text`;
       await sql`create table if not exists ab_events (
         id bigint generated always as identity primary key,
         created_at timestamptz not null default now(),

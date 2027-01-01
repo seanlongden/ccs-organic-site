@@ -30,7 +30,9 @@ async function emailProblem(email) {
 const YES_FUND = 'Yes, I have it available now';
 const ROLES = ['I run a B2B or outbound agency', 'I’m a freelancer or consultant selling to businesses', 'I work in sales or marketing and want to build my own B2B agency', 'Something else'];
 const INCOMES = ['Under $3K', '$3K – $10K', '$10K – $30K', '$30K+'];
-const FUNDING = [YES_FUND, 'I can pay part of it, but I’d need a payment plan', 'No, I don’t have the funds right now'];
+const NO_FUND = 'No, I don’t have the funds right now';
+const FUNDING = [YES_FUND, NO_FUND];
+const DIY_ANSWERS = ['yes', 'no'];
 
 const clip = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
 
@@ -42,6 +44,26 @@ module.exports = async (req, res) => {
   b = b || {};
 
   if (clip(b.company_fax, 50)) return res.status(204).end(); // hidden field only bots fill in
+
+  if (b.id && b.diy_answer) {
+    const id = Number(b.id);
+    const answer = clip(b.diy_answer, 20);
+    const email = clip(b.email, 255).toLowerCase();
+    if (!Number.isInteger(id) || id < 1 || !DIY_ANSWERS.includes(answer) || !email) return res.status(400).json({ error: 'Invalid application' });
+    const d = db();
+    if (!d) return res.status(503).json({ error: 'Database is not configured' });
+    try {
+      await d.ready;
+      const updated = await d.sql`update applications set diy_answer=${answer}
+        where id=${id} and email=${email} and qualified=false
+        returning id`;
+      if (!updated.length) return res.status(404).json({ error: 'Application not found' });
+      return res.status(200).json({ ok: true });
+    } catch (e) {
+      console.error('Saving DIY answer failed', e);
+      return res.status(502).json({ error: 'Could not save' });
+    }
+  }
 
   const r = {
     role: clip(b.role, 120), service: clip(b.service, 300) || null, income: clip(b.income, 40), fund: clip(b.fund, 120),
@@ -56,14 +78,17 @@ module.exports = async (req, res) => {
   const bad = await emailProblem(r.email);
   if (bad) return res.status(422).json({ error: bad, field: 'email' });
   const qualified = r.fund === YES_FUND; // decided here, not trusted from the browser
+  const diyAnswer = qualified ? null : "didn't answer";
 
   const d = db();
   if (!d) return res.status(503).json({ error: 'Database is not configured' });
   try {
     await d.ready;
-    await d.sql`insert into applications (full_name, email, website, role, service, monthly_income, funding, qualified, source, page_url, user_agent, visitor_id)
-            values (${r.name}, ${r.email}, ${r.site}, ${r.role}, ${r.service}, ${r.income}, ${r.fund}, ${qualified}, ${'ccs-organic-site'}, ${r.page}, ${r.ua}, ${r.visitorId})`;
-    return res.status(200).json({ ok: true, qualified });
+    const inserted = await d.sql`insert into applications (full_name, email, website, role, service, monthly_income, funding, qualified, diy_answer, source, page_url, user_agent, visitor_id)
+            values (${r.name}, ${r.email}, ${r.site}, ${r.role}, ${r.service}, ${r.income}, ${r.fund}, ${qualified}, ${diyAnswer}, ${'ccs-organic-site'}, ${r.page}, ${r.ua}, ${r.visitorId})
+            returning id`;
+    const id = inserted[0] ? Number(inserted[0].id) : null;
+    return res.status(200).json({ ok: true, qualified, id });
   } catch (e) {
     console.error('Saving application failed', e);
     return res.status(502).json({ error: 'Could not save' });
