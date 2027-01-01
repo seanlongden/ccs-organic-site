@@ -27,10 +27,10 @@ async function emailProblem(email) {
   return sane === 'ok' ? 'That email domain doesn’t seem to exist. Check for a typo.' : '';
 }
 
-const NO_FUNDS = 'I don’t have the funds right now';
-const ROLES = ['I run an agency', 'I work in sales or marketing and want to build my own', 'I’m a freelancer or consultant', 'Something else'];
+const YES_FUND = 'Yes, I have it available now';
+const ROLES = ['I run a B2B or outbound agency', 'I’m a freelancer or consultant selling to businesses', 'I work in sales or marketing and want to build my own B2B agency', 'Something else'];
 const INCOMES = ['Under $3K', '$3K – $10K', '$10K – $30K', '$30K+'];
-const FUNDING = ['Yes, I’m ready to invest now', 'I’d need to discuss a payment plan', 'I have the full amount available to invest now', 'I have part of it and would need a payment plan for the rest', NO_FUNDS];
+const FUNDING = [YES_FUND, 'I can pay part of it, but I’d need a payment plan', 'No, I don’t have the funds right now'];
 
 const clip = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
 
@@ -50,11 +50,12 @@ module.exports = async (req, res) => {
     visitorId: /^[a-f0-9]{16}$/.test(b.visitor_id || b.ab_id || '') ? (b.visitor_id || b.ab_id) : null,
   };
   const ok = ROLES.includes(r.role) && INCOMES.includes(r.income) && FUNDING.includes(r.fund)
+    && r.service && r.service.length >= 3
     && r.name.length >= 2 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email) && /\.[a-z]{2,}/i.test(r.site);
   if (!ok) return res.status(400).json({ error: 'Invalid application' });
   const bad = await emailProblem(r.email);
   if (bad) return res.status(422).json({ error: bad, field: 'email' });
-  const qualified = r.fund !== NO_FUNDS; // decided here, not trusted from the browser
+  const qualified = r.fund === YES_FUND; // decided here, not trusted from the browser
 
   const d = db();
   if (!d) return res.status(503).json({ error: 'Database is not configured' });
