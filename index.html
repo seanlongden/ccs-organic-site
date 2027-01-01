@@ -2095,7 +2095,7 @@ body:has(#ccs-qualification[open]){overflow:hidden}
 (function(){
   var CFG=window.CCS_FORM, traffic=window.CCS_TRAFFIC, bookingCounted=false;
   var CAL='https://calendly.com/seanlongden/closing-clients-system-call';
-  var NOFUNDS='I don’t have the funds right now';
+  var YESFUND='Yes, I have it available now';
   var FAKE_DOMAINS=['example.com','example.org','example.net','test.com','test.co','test.org','test.net','test.io','test.test','email.test','domain.com','mail.test','fake.com','none.com','noemail.com','nomail.com','asdf.com','abc.com','xyz.com',
     'mailinator.com','guerrillamail.com','guerrillamail.net','sharklasers.com','grr.la','10minutemail.com','10minutemail.net','tempmail.com','temp-mail.org','tempmail.net','tempmailo.com','yopmail.com','trashmail.com','maildrop.cc','getnada.com','dispostable.com','throwawaymail.com','fakeinbox.com','mailnesia.com','emailondeck.com','mintemail.com','spamgourmet.com','mohmal.com','tempinbox.com','burnermail.io','mailpoof.com','moakt.com','tmail.ws','tmpmail.org','tmpmail.net'];
   var FAKE_LOCAL=['test','tester','testing','asdf','asd','qwerty','fake','none','noemail','nomail','noreply','no-reply','abc','xyz','aaa','na','n/a','null','example','sample','spam'];
@@ -2107,16 +2107,16 @@ body:has(#ccs-qualification[open]){overflow:hidden}
     if(FAKE_LOCAL.indexOf(lp)>-1)return 'Please use a real email address. We’ll send your call details there.';
     return ''}
   var Q=[
-   {k:'role',q:'Which best describes you?',o:['I run an agency','I work in sales or marketing and want to build my own','I’m a freelancer or consultant','Something else']},
-   {k:'service',q:'What does your agency do?',h:'Briefly describe your service and who you sell it to.',t:'e.g. Cold email lead gen for B2B SaaS companies',when:function(){return A.role==='I run an agency'}},
-   {k:'income',q:'What’s your current monthly income?',h:'From your business or your job. A rough figure is fine.',o:['Under $3K','$3K – $10K','$10K – $30K','$30K+']},
-   {k:'fund',q:'If CCS is a fit, are you ready to invest in getting started?',h:'There’s an initial fee to join. The next payment is due only after your first qualifying client pays you.',o:['Yes, I’m ready to invest now','I’d need to discuss a payment plan',NOFUNDS]}
+   {k:'role',q:'Which best describes you?',o:['I run a B2B or outbound agency','I’m a freelancer or consultant selling to businesses','I work in sales or marketing and want to build my own B2B agency','Something else']},
+   {k:'service',q:'What do you sell, and who do you sell it to?',t:'e.g. Cold email lead gen for B2B SaaS companies'},
+   {k:'income',q:'What’s your current monthly income?',h:'From your business or your job. A rough figure for a normal month is fine.',o:['Under $3K','$3K – $10K','$10K – $30K','$30K+']},
+   {k:'fund',q:'The initial payment to start CCS starts from $3,500, paid up front. If CCS is a fit, can you pay that now?',h:'There are no payment plans for the initial payment. Only count money you can use right now. You only pay the next phase after you sign your first $15k+ client.',o:[YESFUND,'I can pay part of it, but I’d need a payment plan','No, I don’t have the funds right now']}
   ];
   var d=document.getElementById('ap'),body=document.getElementById('apbody'),fill=document.getElementById('apfill'),back=document.getElementById('apback');
   var A={},step=0;
   function S(){return Q.filter(function(q){return !q.when||q.when()})}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function fit(){return A.fund!==NOFUNDS}
+  function fit(){return A.fund===YESFUND}
   function render(){
     var s=S(); if(step>s.length)return;d.scrollTop=0;fill.style.width=Math.round((step+1)/(s.length+1)*100)+'%'; back.hidden=step===0||step>s.length;
     if(step<s.length){var q=s[step],h='<h2 id="apq">'+esc(q.q)+'</h2>'+(q.h?'<p class="aph">'+esc(q.h)+'</p>':'');
@@ -2134,7 +2134,7 @@ body:has(#ccs-qualification[open]){overflow:hidden}
     fill.style.width='100%'; back.hidden=true;
     if(fit()){
       bookingCounted=false;
-      var summary=A.role+(A.service?' ('+A.service+')':'')+' · Income: '+A.income+' · Funding: '+A.fund+' · '+A.site;
+      var summary=A.role+' · Sells: '+A.service+' · Income: '+A.income+' · Funding: '+A.fund+' · '+A.site;
       var u=CAL+'?hide_gdpr_banner=1&hide_landing_page_details=1&primary_color=1d4ed8&name='+encodeURIComponent(A.name)+'&email='+encodeURIComponent(A.email)+'&a1='+encodeURIComponent(summary)+'&utm_source=organic-site&utm_campaign=two-phase';
       if(CFG.embed){
         d.classList.add('wide');
@@ -2149,7 +2149,7 @@ body:has(#ccs-qualification[open]){overflow:hidden}
         body.innerHTML='<h2 id="apq">Choose a time for your call</h2><p class="aph">Choose a time that works for you and we’ll walk you through the system and pricing.</p><a class="btn apgo" href="'+u+'" target="_blank" rel="noopener">Choose a Time</a>';
       }
     }else{
-      body.innerHTML='<h2 id="apq">Thanks, '+esc(A.name.split(' ')[0])+'. It’s Not the Right Fit Right Now.</h2><p class="aph">Based on your answers, the Closing Clients System isn’t the right move for you today. If your situation changes, come back and schedule a call.</p><button type="button" class="btn ghost apgo" id="apclose2">Close</button>';
+      body.innerHTML='<h2 id="apq">Thanks for applying.</h2><p class="aph">Based on your answers, now isn’t the right time to get started. You’re welcome to apply again when you’re ready. In the meantime, catch our next webinar.</p><button type="button" class="btn ghost apgo" id="apclose2">Close</button>';
       document.getElementById('apclose2').addEventListener('click',function(){d.close()});
     }
   }
@@ -2161,7 +2161,7 @@ body:has(#ccs-qualification[open]){overflow:hidden}
       body:JSON.stringify({role:A.role,service:A.service||'',income:A.income,fund:A.fund,name:A.name,email:A.email,site:A.site,page:location.href,company_fax:A.hp||'',visitor_id:traffic?traffic.id:''})})
       .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return r.ok?j:{error:r.status===422&&j.error?j.error:'We couldn’t save your details. Please try again.'}})}).catch(function(){return {error:'We couldn’t save your details. Please check your connection and try again.'}});
   }
-  body.addEventListener('click',function(e){var b=e.target.closest('.apo');if(!b)return;var q=S()[step];A[q.k]=q.o[+b.dataset.i];if(q.k==='role'&&A.role!=='I run an agency')delete A.service;step++;render()});
+  body.addEventListener('click',function(e){var b=e.target.closest('.apo');if(!b)return;var q=S()[step];A[q.k]=q.o[+b.dataset.i];step++;render()});
   body.addEventListener('submit',function(e){e.preventDefault();var er=document.getElementById('aperr');
     if(e.target.id==='apt'){var q=S()[step],v=body.querySelector('textarea').value.trim();if(v.length<3){er.textContent='Add a few words about what you do.';er.hidden=false;return}A[q.k]=v;step++;render();return}
     var n=document.getElementById('ap-name').value.trim(),m=document.getElementById('ap-email').value.trim(),s=document.getElementById('ap-site').value.trim(),msg='';
